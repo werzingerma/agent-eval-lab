@@ -10,13 +10,14 @@ import yaml
 from rich.console import Console
 from rich.table import Table
 
+from .ollama import OPTIONS, Ollama
 from .runner import check_runtime, save_report, trial
 from .sandbox import Backend, Runtime, resolve_image
 from .snapshot import snapshot
 from .tasks import Agent, Task, discover
 
 app = typer.Typer(
-    no_args_is_help=True, help="Agent Evaluation Lab · Lokale Kontrollläufe ohne Modell"
+    no_args_is_help=True, help="Agent Evaluation Lab · Skriptkontrollen und lokale Coding-Modelle"
 )
 console = Console()
 
@@ -50,7 +51,15 @@ def show(task_id: str):
 @app.command()
 def run(
     suite: str = typer.Option("wiki-search", help="Suite aus dem Aufgabenkatalog"),
-    agents: str = typer.Option("noop,partial,reference", help="Kontrollen, durch Kommas getrennt"),
+    agents: Annotated[
+        str | None, typer.Option(help="Kontrollen, standardmäßig noop,partial,reference")
+    ] = None,
+    model: Annotated[
+        str | None, typer.Option(help="Lokales Ollama-Modell, erfordert --runtime docker")
+    ] = None,
+    agent_seconds: Annotated[
+        int, typer.Option(min=1, max=1800, help="Zeit für Modell und Beispiel pro Versuch")
+    ] = 300,
     repeat: int = typer.Option(1, min=1, max=100, help="Versuche je Aufgabe und Kontrolle"),
     runtime: Annotated[
         Runtime, typer.Option(help="Lokal für bekannte Kontrollen oder in Docker")
@@ -66,13 +75,18 @@ def run(
         ),
     ] = None,
 ):
-    """Kontrollen ausführen und die erwarteten Fehler je Fall abgleichen."""
+    """Skriptkontrollen kalibrieren oder ein Ollama-Modell bewerten."""
     root = Path.cwd()
     tasks = [t for t in load_tasks() if t.spec.suite == suite]
     if not tasks:
         raise typer.BadParameter(f"Unbekannte Suite: {suite}", param_hint="--suite")
+    if model is not None and (agents is not None or runtime != Runtime.DOCKER):
+        raise typer.BadParameter("--model erfordert --runtime docker und schließt --agents aus.")
+    selected: list[Agent | Ollama]
     try:
-        selected = [Agent(key.strip()) for key in agents.split(",")]
+        selected = (
+            list(Agent) if agents is None else [Agent(key.strip()) for key in agents.split(",")]
+        )
     except ValueError as exc:
         raise typer.BadParameter(
             "Erlaubt sind noop, partial und reference.", param_hint="--agents"
@@ -86,6 +100,9 @@ def run(
         sources = [snapshot(task, repo) for task in tasks]
         image = resolve_image() if runtime == Runtime.DOCKER else None
         backend = Backend(root, runtime, image)
+        llm = Ollama.connect(model, agent_seconds) if model is not None else None
+        if llm:
+            selected = [llm]
         if runtime == Runtime.LOCAL:
             check_runtime(root)
             (root / ".agentlab").mkdir(exist_ok=True)
@@ -95,8 +112,20 @@ def run(
         raise typer.Exit(2) from exc
 
     trials = []
-    table = Table(title="Agent Evaluation Lab · Skriptkontrollen", box=None, padding=(0, 1))
-    for title in ("Aufgabe", "Agent", "Nr.", "Verhalten", "Listen", "Gelöst", "Erwartet"):
+    table = Table(
+        title=f"Agent Evaluation Lab · {llm.name if llm else 'Skriptkontrollen'}",
+        box=None,
+        padding=(0, 1),
+    )
+    for title in (
+        "Aufgabe",
+        "Agent",
+        "Nr.",
+        "Verhalten",
+        "Listen",
+        "Gelöst",
+        "Dauer" if llm else "Erwartet",
+    ):
         table.add_column(title)
     for task, source in zip(tasks, sources, strict=True):
         for attempt in range(1, repeat + 1):
@@ -106,26 +135,37 @@ def run(
                 grades = [f"{v['passed']}/{v['total']}" for v in (row["checks"] or {}).values()]
                 table.add_row(
                     task.spec.id,
-                    agent.value,
+                    row["agent"],
                     str(attempt),
                     *(grades or ["–", "–"]),
                     {"solved": "Ja", "failed": "Nein", "error": "Fehler"}[row["outcome"]],
-                    "Nein" if row["errors"] else "Ja",
+                    f"{row['elapsed_ms'] / 1000:.1f}s"
+                    if llm
+                    else ("Nein" if row["errors"] else "Ja"),
                 )
                 for error in row["errors"]:
-                    typer.echo(f"{task.spec.id}/{agent.value}/{attempt}: {error}", err=True)
+                    typer.echo(f"{task.spec.id}/{row['agent']}/{attempt}: {error}", err=True)
     ok = not any(row["errors"] for row in trials)
     save_report(
         output,
         {
-            "schema": 2,
+            "schema": 3,
+            "model": {
+                "name": llm.name,
+                "digest": llm.digest,
+                "options": OPTIONS,
+                "agent_seconds": llm.seconds,
+            }
+            if llm
+            else None,
             "runtime": runtime.value,
             "image": image,
             "suite": suite,
             "started": start.isoformat(),
             "python": platform.python_version(),
             "node": next((row["node"] for row in trials if "node" in row), None),
-            "calibrated": ok,
+            "calibrated": None if llm else ok,
+            "solved": sum(row["outcome"] == "solved" for row in trials),
             "trials": trials,
         },
     )
@@ -133,4 +173,8 @@ def run(
     typer.echo(f"Bericht: {output.relative_to(root) / 'report.md'}")
     if not ok:
         raise typer.Exit(1)
-    typer.echo("Alle Kontrollläufe entsprechen den Erwartungen.")
+    if llm:
+        solved = sum(row["outcome"] == "solved" for row in trials)
+        typer.echo(f"{solved}/{len(trials)} Modellversuche gelöst.")
+    else:
+        typer.echo("Alle Kontrollläufe entsprechen den Erwartungen.")

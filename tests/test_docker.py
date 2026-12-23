@@ -2,11 +2,15 @@
 
 import os
 import subprocess
+from pathlib import Path
 
 import pytest
 
-from agentlab.sandbox import docker_run, resolve_image
-from agentlab.tasks import Limits
+from agentlab.ollama import Ollama
+from agentlab.runner import trial
+from agentlab.sandbox import Backend, Runtime, docker_run, resolve_image
+from agentlab.snapshot import snapshot
+from agentlab.tasks import Limits, discover
 
 pytestmark = pytest.mark.skipif(
     os.environ.get("AGENTLAB_DOCKER_TESTS") != "1", reason="requires built Docker image"
@@ -46,7 +50,7 @@ def test_timeout_removes_container():
     def containers():
         return set(
             subprocess.check_output(
-                ["docker", "ps", "-aq", "--filter", "label=agentlab.phase=02"]
+                ["docker", "ps", "-aq", "--filter", "label=agentlab.sandbox=true"]
             ).splitlines()
         )
 
@@ -55,3 +59,20 @@ def test_timeout_removes_container():
     with pytest.raises(subprocess.TimeoutExpired):
         docker_run(image, LIMITS, 2, ["node", "-e", "setTimeout(() => {}, 15000)"], b"")
     assert containers() <= previous
+
+
+@pytest.mark.parametrize("valid", [True, False])
+def test_model_path_with_real_containers(tmp_path, monkeypatch, valid):
+    task = discover(Path.cwd())[0]
+    reference = (task.folder / "solutions/reference.js").read_text(encoding="utf-8")
+    replies = [{"paths": ["src/keyword.js"]}, {"content": reference if valid else "broken ("}]
+    if not valid:
+        replies.append({"content": "still broken ("})
+    monkeypatch.setattr(Ollama, "chat", lambda *args: (replies.pop(0), {}))
+    backend = Backend(Path.cwd(), Runtime.DOCKER, resolve_image())
+    row = trial(backend, task, snapshot(task), Ollama("mock", "a" * 64, 30), 1, tmp_path)
+    assert not replies and not row["errors"], row
+    if valid:
+        assert row["outcome"] == "solved" and row["checks"]["regression"]["passed"] == 298
+    else:
+        assert row["outcome"] == "failed" and "SyntaxError" in row["candidate_error"]

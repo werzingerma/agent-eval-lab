@@ -65,7 +65,7 @@ Angenommen, ich ändere für „F1-Score“ einfach das Wörterbuch. Die Suche f
 Für diese Aufgabe darf deshalb nur `src/release.js` in die Prüfung übernommen werden. Um das auszuprobieren, brauche ich eine laufende Docker-Engine für Linux-Container und die aktivierte Python-Umgebung aus dem ersten Schritt.
 
 ```sh
-docker build -t agentlab-node:phase02 .
+docker build -t agentlab-node:phase03 .
 agentlab run --runtime docker --repeat 2
 ```
 
@@ -81,6 +81,36 @@ Beide Container teilen sich ein Zeitbudget von 30 Sekunden. Jeder bekommt maxima
 Ohne `--runtime docker` laufen die bekannten Skripte weiterhin lokal in getrennten temporären Verzeichnissen mit meinen Benutzerrechten. Dort gilt nur das Zeitlimit. Wenn ich Docker ausdrücklich angebe und die Engine oder das Image fehlt, bricht der Start ab.
 
 Die 298 Listen prüfen, ob sich das Verhalten gegenüber der freigegebenen Suche geändert hat. Auch ein bekannter Fehlalarm kann dabei genau der Referenz entsprechen. Die Relevanz der Antworten habe ich im [Suchprojekt](https://github.com/werzingerma/wiki-search/blob/main/results/final.md) separat ausgewertet.
+
+## Phase 03 · Kann ein Modell den Fehler selbst beheben?
+
+Bei `partial` habe ich die Abkürzung selbst eingebaut. Mich interessiert, ob ein Modell von allein auf dieselbe Idee kommt. Dafür bekommt es den Fehlerbericht zu „F1-Score“ und die leere Funktion. Was „kNN“ mit dem Problem zu tun hat, kann es beim Lesen des Wörterbuchs herausfinden.
+
+Für den ersten Versuch verwende ich [Qwen2.5-Coder mit drei Milliarden Parametern](https://ollama.com/library/qwen2.5-coder:3b). Ich brauche dafür eine laufende Ollama-Instanz auf `127.0.0.1:11434`, die Python-Umgebung aus Phase 01 und Docker für Linux-Container. Wer das alte Image aus Phase 02 hat, muss es neu bauen.
+
+```sh
+docker build -t agentlab-node:phase03 .
+ollama pull qwen2.5-coder:3b
+agentlab run --runtime docker --model qwen2.5-coder:3b --agent-seconds 600
+```
+
+Alternativ kann ich auf GitHub unter [Ollama experiment](https://github.com/werzingerma/agent-eval-lab/actions/workflows/model.yml) auf **Run workflow** klicken. Dort läuft Ollama auf dem Linux-Runner. Das Modell wird nur für diesen Versuch heruntergeladen. Die normalen Tests bei einem Push verwenden feste Antworten, damit sie auch dann laufen, wenn der Modellserver ausfällt.
+
+### Was das Modell entscheiden darf
+
+Der [Agent](src/agentlab/coding.py) kann bis zu drei weitere Dateien lesen. Zur Auswahl stehen das Wörterbuch und die drei JavaScript-Module der Suche. Die Artikelsammlung braucht die Suchmaschine für ihre Arbeit. Die 113 Artikel in den Chat zu kopieren würde mir hier vor allem das Kontextfenster füllen.
+
+Anschließend liefert das Modell den vollständigen Inhalt für `src/release.js`. Die [strukturierte Antwort von Ollama](https://docs.ollama.com/capabilities/structured-outputs) legt das Format fest. Ob der Code überhaupt läuft, erfahre ich erst im nächsten Schritt. Einen Shell-Zugriff hat das Modell nicht.
+
+Ein eigener Container probiert „F1-Score“ mit einer leeren Trefferliste aus. Wenn das Modul schon beim Import scheitert oder die Suche keine Treffer mit der Alternative „F1“ liefert, bekommt das Modell einen Hinweis und darf die Datei einmal überarbeiten. Für diesen Teil sind standardmäßig 300 Sekunden vorgesehen. Auf der CPU gebe ich dem Modell im Beispiel etwas mehr Zeit.
+
+Danach ist die Lösung abgegeben. Für die Übernahme der Datei und die Bewertung gelten zusammen wieder die 30 Sekunden aus Phase 02. Das Modell sieht weder die erwarteten Treffer noch die Fehler aus der abschließenden Bewertung. Das öffentliche Beispiel kommt auch in den zwölf Fällen vor. Es ist also ein Fall, den der Agent schon vor der Abgabe ausprobieren durfte.
+
+### Was ich nach einem Lauf nachsehe
+
+Im Bericht unter `runs/` öffne ich zuerst das **Protokoll**. Hat das Modell das Wörterbuch gelesen? Ist der erste Entwurf beim Beispiel durchgefallen? Die JSONL-Datei enthält die ausgeführten Schritte, Zeitpunkte, Tokenzahlen aus Ollama und Prüfsummen der Entwürfe. Der Patch zeigt die abgegebene Änderung. In `report.json` stehen auch Modellname, Digest, Einstellungen und die einzelnen Fehler.
+
+Ein grüner Workflow heißt hier, dass der Versuch ausgewertet werden konnte. Eine falsche Lösung darf also einen grünen Workflow haben. Entscheidend für die Aufgabe ist `outcome`. Bei `solved` stimmen alle 310 Fälle. Bei `failed` sehe ich nach, welche Anfragen abweichen oder ob das Modul einen Fehler ausgelöst hat. Bei `error` ist der Versuch technisch gescheitert, etwa weil Ollama das Zeitlimit überschritten hat.
 
 ## Woher der Code kommt
 
@@ -108,10 +138,10 @@ ruff check src scripts tests
 ruff format --check src scripts tests
 ```
 
-Der Exit-Code der CLI ist 0 bei erwarteten Kontrollläufen, 1 bei Abweichungen oder Lauffehlern und 2 bei ungültigen Argumenten, fehlerhafter Konfiguration oder fehlenden Voraussetzungen. [GitHub Actions](.github/workflows/check.yml) führt je zwei Durchgänge lokal und in Docker aus. Die [Docker-Tests](tests/test_docker.py) prüfen auf Linux mit cgroup v2 die wirksamen Limits, die Trennung der Arbeitsverzeichnisse und das Aufräumen nach einem absichtlich ausgelösten Timeout. Nach dem Image-Build kann ich sie in Bash separat starten.
+Der Exit-Code der CLI ist 0 bei erwarteten Kontrollläufen oder ausgewerteten Modellversuchen, 1 bei Abweichungen der Kontrollen oder Lauffehlern und 2 bei ungültigen Argumenten, fehlerhafter Konfiguration oder fehlenden Voraussetzungen. [GitHub Actions](.github/workflows/check.yml) führt je zwei Durchgänge lokal und in Docker aus. Die [Docker-Tests](tests/test_docker.py) prüfen auf Linux mit cgroup v2 die wirksamen Limits, die Trennung der Arbeitsverzeichnisse und das Aufräumen nach einem absichtlich ausgelösten Timeout. Nach dem Image-Build kann ich sie in Bash separat starten.
 
 ```sh
 AGENTLAB_DOCKER_TESTS=1 python -m pytest -q tests/test_docker.py
 ```
 
-**Bisher laufen nur die drei bekannten Skripte.** Die Testfälle stehen öffentlich im Repository. Eine Lösung könnte sich die Antworten merken. Außerdem läuft der Lösungscode im selben Node-Prozess wie die Abfragen und könnte dessen Ausgabe manipulieren. Für beliebige fremde Patches würde ich diesen Aufbau deshalb noch nicht verwenden.
+Die Testfälle stehen öffentlich im Repository. Eine Lösung könnte sich die Antworten merken. Außerdem läuft der Lösungscode im selben Node-Prozess wie die Abfragen und könnte dessen Ausgabe manipulieren. Für beliebige fremde Patches würde ich diesen Aufbau deshalb noch nicht verwenden.

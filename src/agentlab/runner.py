@@ -7,7 +7,9 @@ from typing import Any
 
 from pydantic import Field, model_validator
 
+from .coding import generate
 from .grading import Cases
+from .ollama import Ollama
 from .sandbox import Backend, Runtime
 from .snapshot import TARGET, Snapshot
 from .tasks import Agent, Schema, Task
@@ -52,9 +54,15 @@ def differences(task: Task, agent: Agent, evaluation: Evaluation) -> list[str]:
 
 
 def trial(
-    backend: Backend, task: Task, source: Snapshot, agent: Agent, attempt: int, output: Path
+    backend: Backend,
+    task: Task,
+    source: Snapshot,
+    agent: Agent | Ollama,
+    attempt: int,
+    output: Path,
 ) -> dict:
-    key = f"{task.spec.id}-{agent.value}-{attempt:03}"
+    name = agent.value if isinstance(agent, Agent) else "ollama"
+    key = f"{task.spec.id}-{name}-{attempt:03}"
     start = time.perf_counter()
     deadline = start + task.spec.timeout_seconds
     record = {
@@ -63,7 +71,7 @@ def trial(
         "snapshot": {"source": source.source, "sha256": source.digest},
         "timeout_seconds": task.spec.timeout_seconds,
         "limits": task.spec.limits.model_dump() if backend.runtime == Runtime.DOCKER else None,
-        "agent": agent.value,
+        "agent": name,
         "attempt": attempt,
         "patch": None,
         "checks": None,
@@ -73,7 +81,12 @@ def trial(
     stage = "agent"
     try:
         replacement = None
-        if agent != Agent.NOOP:
+        if isinstance(agent, Ollama):
+            trace = output / f"{key}.jsonl"
+            record["trace"] = trace.name
+            replacement = generate(agent, backend, task, source, trace)
+            deadline = time.perf_counter() + task.spec.timeout_seconds
+        elif agent != Agent.NOOP:
             replacement = (task.folder / "solutions" / f"{agent.value}.js").read_text(
                 encoding="utf-8"
             )
@@ -111,11 +124,22 @@ def trial(
         )
         if answer["node"] != record["node"]:
             raise ValueError("Unterschiedliche Node-Versionen im selben Versuch")
-        evaluation = Evaluation.model_validate(cases.grade(answer["result"]))
+        result = answer["result"]
+        if isinstance(agent, Ollama) and isinstance(result, dict) and "candidateError" in result:
+            record["candidate_error"] = str(result["candidateError"])[:500]
+            record["outcome"] = "failed"
+            record["elapsed_ms"] = round((time.perf_counter() - start) * 1000)
+            return record
+        evaluation = Evaluation.model_validate(cases.grade(result))
         if time.perf_counter() > deadline:
             raise TimeoutError("Zeitbudget für den Versuch aufgebraucht")
         record["checks"] = evaluation.model_dump()
-        record["errors"] = differences(task, agent, evaluation)
+        if isinstance(agent, Agent):
+            record["errors"] = differences(task, agent, evaluation)
+        elif any(
+            group.total != getattr(task.spec.totals, group_name) for group_name, group in evaluation
+        ):
+            raise ValueError("Unvollständige Testsuite")
         solved = all(not group.failures for _, group in evaluation)
         record["outcome"] = "solved" if solved else "failed"
     except (
@@ -147,14 +171,21 @@ def save_report(output: Path, report: dict) -> None:
     (output / "report.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
+    model = report.get("model")
     lines = [
-        "# Agent Evaluation Lab · Kontrolllauf",
+        "# Agent Evaluation Lab · " + ("Modellversuch" if model else "Kontrolllauf"),
         "",
-        "Skriptlösungen ohne Modell. Die Kalibrierung prüft auch die erwarteten Fehler.",
+        (
+            f"Ollama · `{model['name']}` · {report['solved']}/{len(report['trials'])} gelöst."
+            if model
+            else "Skriptlösungen ohne Modell. Die Kalibrierung prüft auch die erwarteten Fehler."
+        ),
         "",
         f"Modus `{report['runtime']}` · Quelle `{report['trials'][0]['snapshot']['source']}`",
         "",
-        "| Aufgabe | Agent | Versuch | Verhalten | Suchlisten | Gelöst | Wie erwartet |",
+        "| Aufgabe | Agent | Versuch | Verhalten | Suchlisten | Gelöst | "
+        + ("Schritte" if model else "Wie erwartet")
+        + " |",
         "| --- | --- | ---: | ---: | ---: | --- | --- |",
     ]
     for row in report["trials"]:
@@ -171,7 +202,9 @@ def save_report(output: Path, report: dict) -> None:
                     str(row["attempt"]),
                     *(scores or ["–", "–"]),
                     {"solved": "Ja", "failed": "Nein", "error": "Lauffehler"}[row["outcome"]],
-                    "Nein" if row["errors"] else "Ja",
+                    f"[Protokoll]({row['trace']})"
+                    if model
+                    else ("Nein" if row["errors"] else "Ja"),
                 ]
             )
             + " |"
@@ -180,12 +213,17 @@ def save_report(output: Path, report: dict) -> None:
     for row in report["trials"]:
         groups = row["checks"] or {}
         failures = [item for group in groups.values() for item in group["failures"]]
-        if not failures and not row["errors"]:
+        if not failures and not row["errors"] and "candidate_error" not in row:
             continue
         if not has_failures:
             lines += ["", "## Fehlgeschlagene Fälle", ""]
             has_failures = True
         lines += [f"### {row['task']} · {row['agent']} · Versuch {row['attempt']}", ""]
+        if "candidate_error" in row:
+            lines += [
+                "Der Lösungscode hat einen Fehler ausgelöst. Details stehen in `report.json`.",
+                "",
+            ]
         for error in row["errors"]:
             lines += ["```text", error, "```", ""]
         for name, group in groups.items():
@@ -197,5 +235,5 @@ def save_report(output: Path, report: dict) -> None:
                 lines.append("")
     if not has_failures:
         lines += ["", "Alle Prüfungen bestanden.", ""]
-    lines += ["[Erwartete und tatsächliche Treffer je Fehler](report.json)", ""]
+    lines += ["[Vollständiger Bericht](report.json)", ""]
     (output / "report.md").write_text("\n".join(lines), encoding="utf-8")

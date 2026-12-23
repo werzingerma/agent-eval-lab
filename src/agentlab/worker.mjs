@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 
 const payload = JSON.parse(readFileSync(0, 'utf8'))
-if (!['agent', 'evaluate'].includes(payload.stage)) throw Error('Unknown stage')
+if (!['agent', 'preview', 'evaluate'].includes(payload.stage)) throw Error('Unknown stage')
 mkdirSync('src')
 mkdirSync('data')
 for (const [path, content] of Object.entries(payload.files)) {
@@ -21,9 +21,23 @@ function control() {
 async function evaluate() {
   const load = name => import(pathToFileURL(resolve('src', name)).href)
   const { buildKeywordIndex, keywordSearch } = await load('keyword.js')
-  const { completeEmpty } = await load('release.js')
   const engine = buildKeywordIndex(JSON.parse(readFileSync('data/corpus.json', 'utf8')))
   const empty = buildKeywordIndex([])
+  try {
+    const { completeEmpty } = await load('release.js')
+    if (payload.stage === 'preview') {
+      const { ids, alternative } = completeEmpty(engine, 'F1-Score', 'full', [])
+      const passed = Array.isArray(ids) && ids.length > 0 && alternative === 'F1'
+      return { passed, problem: passed ? null : 'Expected hits and alternative F1 for F1-Score' }
+    }
+    return runCases(engine, empty, keywordSearch, completeEmpty)
+  } catch (error) {
+    const problem = String(error).slice(0, 500)
+    return payload.stage === 'preview' ? { passed: false, problem } : { candidateError: problem }
+  }
+}
+
+function runCases(engine, empty, keywordSearch, completeEmpty) {
   return {
     contract: payload.contract.map(({ query, profile, before, emptyIndex }) => ({
       result: completeEmpty(emptyIndex ? empty : engine, query, profile, before),

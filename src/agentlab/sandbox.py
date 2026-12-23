@@ -12,7 +12,7 @@ from uuid import uuid4
 
 from .tasks import Limits
 
-IMAGE = "agentlab-node:phase02"
+IMAGE = "agentlab-node:phase03"
 WORKER = Path(__file__).with_name("worker.mjs")
 
 
@@ -56,7 +56,7 @@ def docker_command(
         "--name",
         name,
         "--label",
-        "agentlab.phase=02",
+        "agentlab.sandbox=true",
         "--network=none",
         "--read-only",
         "--user=1000:1000",
@@ -121,7 +121,11 @@ class Backend:
         if self.runtime == Runtime.DOCKER:
             if not self.image:
                 raise ValueError("Docker-Image fehlt")
-            raw = docker_run(self.image, limits, seconds, ["node", "/lab/worker.mjs"], data)
+            # Fixed command only. Bound output before it crosses the container boundary.
+            command = ["bash", "-o", "pipefail", "-c", "node /lab/worker.mjs 2>&1 | head -c 262145"]
+            raw = docker_run(self.image, limits, seconds, command, data)
+            if len(raw) > 262144:
+                raise ValueError("Ausgabe des Workers über 256 KiB")
         else:
             with tempfile.TemporaryDirectory(dir=self.root / ".agentlab") as work:
                 proc = subprocess.run(
