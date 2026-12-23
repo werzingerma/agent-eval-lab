@@ -5,11 +5,13 @@ import json
 import platform
 from collections import Counter
 from datetime import UTC, datetime
+from itertools import product
 from pathlib import Path
 from statistics import median
 
 import typer
 
+from .coding import Strategy
 from .grading import Cases
 from .ollama import OPTIONS, Ollama
 from .runner import save_report, trial
@@ -40,6 +42,8 @@ def usage(trace: Path) -> dict:
         "input_tokens": tokens("prompt_eval_count"),
         "output_tokens": tokens("eval_count"),
         "repairs": max(0, writes - 1),
+        "previews": [e["passed"] for e in events if e["action"] == "preview"],
+        "drafts": [e["sha256"] for e in events if e["action"] == "write_file"],
         "files": next((e["paths"] for e in events if e["action"] == "read_files"), []),
     }
 
@@ -65,6 +69,7 @@ def summarize(rows: list[dict]) -> dict:
     return {
         "attempts": len(rows),
         "evaluated": len(measured),
+        "scored": sum(r["checks"] is not None for r in measured),
         "errors": len(rows) - len(measured),
         "solved": solved,
         "solve_rate": solved / len(measured) if measured else None,
@@ -82,8 +87,8 @@ def markdown(data: dict) -> str:
         "",
         f"Suite `{data['suite']}` · {data['completed']} von {data['planned']} Versuchen beendet.",
         "",
-        "| Modell | Gelöst | Lauffehler | Dauer | Eingabe | Ausgabe | Korrekturen |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Modell | Strategie | Gelöst | Testwerte | Lauffehler | Dauer | Eingabe | Ausgabe | Korrekturen |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     details = []
     for model in data["models"]:
@@ -96,10 +101,11 @@ def markdown(data: dict) -> str:
             for k in ("median_input_tokens", "median_output_tokens")
         ]
         name = model["name"]
+        strategy = model["strategy"]
         lines.append(
-            f"| `{name}` | {score} | {info['errors']} | {duration} | {inputs} | {outputs} | {info['repairs']} |"
+            f"| `{name}` | {strategy} | {score} | {info['scored']} | {info['errors']} | {duration} | {inputs} | {outputs} | {info['repairs']} |"
         )
-        details += [f"### {name}", ""]
+        details += [f"### {name} · {strategy}", ""]
         for kind, count in list(info["failures"].items())[:5]:
             details.append(f"- {count} × `{kind}`")
         if info["attempts"]:
@@ -108,6 +114,7 @@ def markdown(data: dict) -> str:
         "",
         (
             "Dauer und Tokenzahlen sind Mediane pro ausgewertetem Versuch. "
+            "Testwerte zählt Versuche mit vollständigen Ergebnissen beider Testgruppen. "
             "Korrekturen zählen die abgegebenen zweiten Entwürfe. "
             "Lauffehler stehen separat. Ein Fehler im abgegebenen Code zählt als ungelöst."
         ),
@@ -126,11 +133,20 @@ def compare(
     repeat: int,
     output: Path,
     repo: Path | None,
+    *,
+    strategies: list[Strategy] | None = None,
 ):
     if backend.runtime != Runtime.DOCKER or not backend.image:
         raise ValueError("Der Modellvergleich erfordert Docker.")
-    if len(models) < 2 or len({model.digest for model in models}) != len(models):
-        raise ValueError("Mindestens zwei unterschiedliche Modelle erforderlich.")
+    if strategies is None:
+        strategies = [Strategy.FEEDBACK]
+    if len({model.digest for model in models}) != len(models) or len(set(strategies)) != len(
+        strategies
+    ):
+        raise ValueError("Doppelte Modelle oder Strategien im Vergleich.")
+    variants = list(product(strategies, models))
+    if len(variants) < 2:
+        raise ValueError("Mindestens zwei Varianten erforderlich.")
     prepared = [(task, snapshot(task, repo), Cases.load(task)) for task in tasks]
     started = datetime.now(UTC).isoformat()
     common = {
@@ -142,10 +158,10 @@ def compare(
     }
     data = {
         **common,
-        "schema": 1,
+        "schema": 2,
         "repeat": repeat,
         "completed": 0,
-        "planned": len(tasks) * repeat * len(models),
+        "planned": len(tasks) * repeat * len(variants),
         "models": [],
         "tasks": [],
         "order": [],
@@ -162,12 +178,14 @@ def compare(
             }
         )
     output.mkdir(parents=True)
-    for i, model in enumerate(models, 1):
+    for i, (strategy, model) in enumerate(variants, 1):
         folder = f"model-{i:02}"
         (output / folder).mkdir()
         data["models"].append(
             {
                 "name": model.name,
+                "strategy": strategy.value,
+                "max_repairs": strategy.repairs,
                 "digest": model.digest,
                 "folder": folder,
                 "agent_seconds": model.seconds,
@@ -179,14 +197,18 @@ def compare(
 
     for task, source, cases in prepared:
         for attempt in range(1, repeat + 1):
-            for model, item in zip(models, data["models"], strict=True):
+            for (strategy, model), item in zip(variants, data["models"], strict=True):
                 directory = output / item["folder"]
-                typer.echo(f"{task.spec.id} · {attempt}/{repeat} · {model.name}", color=False)
-                row = trial(backend, task, source, model, attempt, directory, cases=cases)
+                typer.echo(
+                    f"{task.spec.id} · {attempt}/{repeat} · {model.name} · {strategy}", color=False
+                )
+                row = trial(
+                    backend, task, source, model, attempt, directory, cases=cases, strategy=strategy
+                )
                 row.update(usage(directory / row["trace"]))
                 item["trials"].append(row)
                 item["summary"] = summarize(item["trials"])
-                data["order"].append([task.spec.id, attempt, model.name])
+                data["order"].append([task.spec.id, attempt, model.name, strategy.value])
                 data["completed"] += 1
                 save_report(
                     directory,

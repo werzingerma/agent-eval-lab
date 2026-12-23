@@ -3,19 +3,23 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Einzelversuch oder Modellvergleich
+        description: Einzelversuch, Modellvergleich oder Strategievergleich
         type: choice
         default: single
-        options: [single, benchmark]
+        options: [single, benchmark, strategies]
 permissions:
   contents: read
 
 jobs:
   experiment:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: ${{ fromJSON(inputs.mode == 'strategies' && '["coder-small","coder","general"]' || '["standard"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     env:
-      MODEL: qwen2.5-coder:3b
+      MODEL: ${{ matrix.variant == 'coder-small' && 'qwen2.5-coder:1.5b' || matrix.variant == 'general' && 'qwen2.5:3b' || 'qwen2.5-coder:3b' }}
       MODE: ${{ inputs.mode }}
     steps:
       - uses: actions/checkout@v4
@@ -46,8 +50,11 @@ jobs:
         run: |
           agentlab compare --model qwen2.5-coder:1.5b --model "$MODEL" --model qwen2.5:3b \
             --repeat 2 --agent-seconds 600
+      - name: Compare five strategies with one fixed model
+        if: inputs.mode == 'strategies'
+        run: agentlab compare --model "$MODEL" --all-strategies --repeat 1 --agent-seconds 600
       - name: Show comparison
-        if: always() && inputs.mode == 'benchmark'
+        if: always() && inputs.mode != 'single'
         run: |
           for report in runs/*/comparison.md; do
             if [ -f "$report" ]; then sed '/^\[Versuche und Patches\]/d' "$report" >> "$GITHUB_STEP_SUMMARY"; fi
@@ -56,7 +63,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: experiment
+          name: ${{ inputs.mode == 'strategies' && format('strategies-{0}', matrix.variant) || 'experiment' }}
           path: runs/
           retention-days: 14
       - name: Stop Ollama and verify sandbox cleanup

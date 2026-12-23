@@ -11,6 +11,7 @@ from rich.console import Console
 from rich.table import Table
 
 from .benchmark import compare
+from .coding import Strategy
 from .ollama import OPTIONS, Ollama
 from .runner import check_runtime, save_report, trial
 from .sandbox import Backend, Runtime, resolve_image
@@ -52,6 +53,12 @@ def show(task_id: str):
 @app.command("compare")
 def compare_models(
     model: Annotated[list[str], typer.Option(help="Je Modell einmal --model angeben")],
+    strategy: Annotated[
+        list[Strategy] | None, typer.Option(help="Strategie auswählen, mehrfach möglich")
+    ] = None,
+    all_strategies: Annotated[
+        bool, typer.Option("--all-strategies", help="Alle fünf Strategien vergleichen")
+    ] = False,
     suite: str = "wiki-search",
     repeat: Annotated[int, typer.Option(min=1, max=100)] = 2,
     agent_seconds: Annotated[int, typer.Option(min=1, max=1800)] = 600,
@@ -59,13 +66,19 @@ def compare_models(
         Path | None, typer.Option(exists=True, file_okay=False, resolve_path=True)
     ] = None,
 ):
-    """Mindestens zwei lokale Modelle mit denselben Aufgaben in Docker vergleichen."""
+    """Lokale Modelle und Strategien mit denselben Aufgaben in Docker vergleichen."""
     tasks = [t for t in load_tasks() if t.spec.suite == suite]
     if not tasks:
         raise typer.BadParameter(f"Unbekannte Suite: {suite}", param_hint="--suite")
-    if len(set(model)) < 2 or len(set(model)) != len(model):
+    if all_strategies and strategy:
+        raise typer.BadParameter("--strategy und --all-strategies schließen sich aus.")
+    strategies = list(Strategy) if all_strategies else strategy or [Strategy.FEEDBACK]
+    if len(set(strategies)) != len(strategies):
+        raise typer.BadParameter("Doppelte Strategie. Für Wiederholungen --repeat verwenden.")
+    if len(model) * len(strategies) < 2 or len(set(model)) != len(model):
         raise typer.BadParameter(
-            "Mindestens zwei unterschiedliche Modelle erforderlich.", param_hint="--model"
+            "Mindestens zwei verschiedene Modelle oder Strategien erforderlich.",
+            param_hint="--model",
         )
     root = Path.cwd()
     name = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid4().hex[:8]
@@ -73,14 +86,14 @@ def compare_models(
     try:
         backend = Backend(root, Runtime.DOCKER, resolve_image())
         models = [Ollama.connect(key, agent_seconds) for key in model]
-        data = compare(backend, tasks, models, repeat, output, repo)
+        data = compare(backend, tasks, models, repeat, output, repo, strategies=strategies)
     except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as exc:
         typer.echo(f"Vergleich fehlgeschlagen: {exc}", err=True)
         raise typer.Exit(2) from exc
     for item in data["models"]:
         stats = item["summary"]
         typer.echo(
-            f"{item['name']} · {stats['solved']}/{stats['evaluated']} gelöst · {stats['errors']} Lauffehler"
+            f"{item['name']} · {item['strategy']} · {stats['solved']}/{stats['evaluated']} gelöst · {stats['errors']} Lauffehler"
         )
     typer.echo(f"Vergleich: {output.relative_to(root) / 'comparison.md'}")
     if any(item["summary"]["errors"] for item in data["models"]):
@@ -96,6 +109,7 @@ def run(
     model: Annotated[
         str | None, typer.Option(help="Lokales Ollama-Modell, erfordert --runtime docker")
     ] = None,
+    strategy: Annotated[Strategy | None, typer.Option(help="Strategie für --model")] = None,
     agent_seconds: Annotated[
         int, typer.Option(min=1, max=1800, help="Zeit für Modell und Beispiel pro Versuch")
     ] = 300,
@@ -121,6 +135,8 @@ def run(
         raise typer.BadParameter(f"Unbekannte Suite: {suite}", param_hint="--suite")
     if model is not None and (agents is not None or runtime != Runtime.DOCKER):
         raise typer.BadParameter("--model erfordert --runtime docker und schließt --agents aus.")
+    if model is None and strategy is not None:
+        raise typer.BadParameter("--strategy erfordert --model.")
     selected: list[Agent | Ollama]
     try:
         selected = (
@@ -169,7 +185,15 @@ def run(
     for task, source in zip(tasks, sources, strict=True):
         for attempt in range(1, repeat + 1):
             for agent in selected:
-                row = trial(backend, task, source, agent, attempt, output)
+                row = trial(
+                    backend,
+                    task,
+                    source,
+                    agent,
+                    attempt,
+                    output,
+                    strategy=strategy or Strategy.FEEDBACK,
+                )
                 trials.append(row)
                 grades = [f"{v['passed']}/{v['total']}" for v in (row["checks"] or {}).values()]
                 table.add_row(

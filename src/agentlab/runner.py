@@ -7,7 +7,7 @@ from typing import Any
 
 from pydantic import Field, model_validator
 
-from .coding import generate
+from .coding import Strategy, generate
 from .grading import Cases
 from .ollama import Ollama
 from .sandbox import Backend, Runtime
@@ -62,6 +62,7 @@ def trial(
     output: Path,
     *,
     cases: Cases | None = None,
+    strategy: Strategy = Strategy.FEEDBACK,
 ) -> dict:
     name = agent.value if isinstance(agent, Agent) else "ollama"
     key = f"{task.spec.id}-{name}-{attempt:03}"
@@ -86,7 +87,8 @@ def trial(
         if isinstance(agent, Ollama):
             trace = output / f"{key}.jsonl"
             record["trace"] = trace.name
-            replacement = generate(agent, backend, task, source, trace)
+            record["strategy"] = strategy.value
+            replacement = generate(agent, backend, task, source, trace, strategy)
             deadline = time.perf_counter() + task.spec.timeout_seconds
         elif agent != Agent.NOOP:
             replacement = (task.folder / "solutions" / f"{agent.value}.js").read_text(
@@ -179,7 +181,7 @@ def save_report(output: Path, report: dict) -> None:
         "# Agent Evaluation Lab · " + ("Modellversuch" if model else "Kontrolllauf"),
         "",
         (
-            f"Ollama · `{model['name']}` · {report['solved']}/{len(report['trials'])} gelöst."
+            f"Ollama · `{model['name']}` · `{report['trials'][0]['strategy']}` · {report['solved']}/{len(report['trials'])} gelöst."
             if model
             else "Skriptlösungen ohne Modell. Die Kalibrierung prüft auch die erwarteten Fehler."
         ),
