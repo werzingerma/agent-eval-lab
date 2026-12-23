@@ -21,9 +21,10 @@ jobs:
       - name: Start Ollama on loopback and download the model
         run: |
           docker run -d --name ollama -p 127.0.0.1:11434:11434 \
-            -e OLLAMA_NO_CLOUD=1 \
+            -e OLLAMA_NO_CLOUD=1 -e OLLAMA_HOST=0.0.0.0:11434 \
             ollama/ollama@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
-          curl --retry 10 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:11434/api/version
+          curl --retry 20 --retry-all-errors --retry-delay 2 --max-time 5 \
+            -fsS http://127.0.0.1:11434/api/version
           docker exec ollama ollama pull "$MODEL"
       - name: Solve the wiki task and report the score
         run: agentlab run --runtime docker --model "$MODEL" --agent-seconds 600
@@ -37,6 +38,7 @@ jobs:
       - name: Stop Ollama and verify sandbox cleanup
         if: always()
         run: |
+          if [ "${{ job.status }}" = failure ]; then docker logs --tail 30 ollama; fi
           docker rm --force ollama
           containers=$(docker ps -aq --filter label=agentlab.sandbox=true)
           test -z "$containers"
