@@ -7,6 +7,10 @@ repository: werzingerma/wiki-search
 commit: a14679399d091b5d96b7a030923a729b9dffc5d4
 evaluator: wiki-alias-v1
 timeout_seconds: 30
+limits:
+  cpus: 1.0
+  memory_mb: 256
+  pids: 64
 totals:
   contract: 12
   regression: 298

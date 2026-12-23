@@ -1,0 +1,40 @@
+// Both stages receive fresh input over stdin. No test verdicts are computed here.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
+import { resolve } from 'node:path'
+
+const payload = JSON.parse(readFileSync(0, 'utf8'))
+if (!['agent', 'evaluate'].includes(payload.stage)) throw Error('Unknown stage')
+mkdirSync('src')
+mkdirSync('data')
+for (const [path, content] of Object.entries(payload.files)) {
+  if (!/^(src\/[a-z]+\.js|data\/[a-z]+\.json)$/.test(path)) throw Error('Unexpected file')
+  writeFileSync(path, content, { flag: 'wx' })
+}
+
+function control() {
+  writeFileSync('prompt.md', payload.prompt)
+  if (payload.replacement !== null) writeFileSync('src/release.js', payload.replacement)
+  return readFileSync('src/release.js', 'utf8')
+}
+
+async function evaluate() {
+  const load = name => import(pathToFileURL(resolve('src', name)).href)
+  const { buildKeywordIndex, keywordSearch } = await load('keyword.js')
+  const { completeEmpty } = await load('release.js')
+  const engine = buildKeywordIndex(JSON.parse(readFileSync('data/corpus.json', 'utf8')))
+  const empty = buildKeywordIndex([])
+  return {
+    contract: payload.contract.map(({ query, profile, before, emptyIndex }) => ({
+      result: completeEmpty(emptyIndex ? empty : engine, query, profile, before),
+      input: before,
+    })),
+    regression: payload.regression.map(query => {
+      const initial = keywordSearch(engine, query, 'full')
+      return completeEmpty(engine, query, 'full', initial).ids.slice(0, 5)
+    }),
+  }
+}
+
+const result = payload.stage === 'agent' ? control() : await evaluate()
+process.stdout.write(JSON.stringify({ node: process.version, result }))

@@ -1,14 +1,15 @@
 import difflib
 import json
-import shutil
 import subprocess
-import tempfile
 import time
 from pathlib import Path
 from typing import Any
 
 from pydantic import Field, model_validator
 
+from .grading import Cases
+from .sandbox import Backend, Runtime
+from .snapshot import TARGET, Snapshot
 from .tasks import Agent, Schema, Task
 
 
@@ -50,28 +51,18 @@ def differences(task: Task, agent: Agent, evaluation: Evaluation) -> list[str]:
     return errors
 
 
-def apply_control(task: Task, agent: Agent, work: Path) -> str:
-    target = work / "src/release.js"
-    original = target.read_text(encoding="utf-8")
-    if agent != Agent.NOOP:
-        shutil.copyfile(task.folder / "solutions" / f"{agent.value}.js", target)
-    updated = target.read_text(encoding="utf-8")
-    return "".join(
-        difflib.unified_diff(
-            original.splitlines(keepends=True),
-            updated.splitlines(keepends=True),
-            fromfile="a/src/release.js",
-            tofile="b/src/release.js",
-        )
-    )
-
-
-def trial(root: Path, task: Task, agent: Agent, attempt: int, output: Path) -> dict:
+def trial(
+    backend: Backend, task: Task, source: Snapshot, agent: Agent, attempt: int, output: Path
+) -> dict:
     key = f"{task.spec.id}-{agent.value}-{attempt:03}"
     start = time.perf_counter()
+    deadline = start + task.spec.timeout_seconds
     record = {
         "task": task.spec.id,
         "commit": task.spec.commit,
+        "snapshot": {"source": source.source, "sha256": source.digest},
+        "timeout_seconds": task.spec.timeout_seconds,
+        "limits": task.spec.limits.model_dump() if backend.runtime == Runtime.DOCKER else None,
         "agent": agent.value,
         "attempt": attempt,
         "patch": None,
@@ -79,36 +70,63 @@ def trial(root: Path, task: Task, agent: Agent, attempt: int, output: Path) -> d
         "outcome": "error",
         "errors": [],
     }
+    stage = "agent"
     try:
-        # Temporary copies prevent state leaking between trusted controls.
-        # This is not a security boundary. Do not execute arbitrary patches here.
-        with tempfile.TemporaryDirectory(dir=root / ".agentlab") as temp:
-            work = Path(temp)
-            shutil.copytree(task.folder / "fixture", work, dirs_exist_ok=True)
-            patch = apply_control(task, agent, work)
-            if patch:
-                record["patch"] = f"{key}.patch"
-                (output / record["patch"]).write_text(patch, encoding="utf-8", newline="\n")
-            process = subprocess.run(
-                ["node", str(task.folder / "checks/run.mjs")],
-                check=False,
-                cwd=work,
-                capture_output=True,
-                encoding="utf-8",
-                errors="replace",
-                timeout=task.spec.timeout_seconds,
+        replacement = None
+        if agent != Agent.NOOP:
+            replacement = (task.folder / "solutions" / f"{agent.value}.js").read_text(
+                encoding="utf-8"
             )
-            if process.returncode:
-                raise RuntimeError(
-                    f"Node beendet mit {process.returncode}: {process.stderr[:1200]}"
-                )
-            evaluation = Evaluation.model_validate_json(process.stdout)
-            record["checks"] = evaluation.model_dump()
-            record["errors"] = differences(task, agent, evaluation)
-            solved = all(not group.failures for _, group in evaluation)
-            record["outcome"] = "solved" if solved else "failed"
-    except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as exc:
-        record["errors"] = [str(exc)]
+        answer = backend.execute(
+            {
+                "stage": stage,
+                "files": source.files,
+                "prompt": task.prompt,
+                "replacement": replacement,
+            },
+            task.spec.limits,
+            deadline - time.perf_counter(),
+        )
+        record["node"] = answer["node"]
+        updated = answer["result"]
+        if not isinstance(updated, str) or len(updated.encode()) > 65536:
+            raise ValueError("Ungültige oder zu große Lösungsdatei")
+        patch = "".join(
+            difflib.unified_diff(
+                source.files[TARGET].splitlines(keepends=True),
+                updated.splitlines(keepends=True),
+                fromfile=f"a/{TARGET}",
+                tofile=f"b/{TARGET}",
+            )
+        )
+        if patch:
+            record["patch"] = f"{key}.patch"
+            (output / record["patch"]).write_text(patch, encoding="utf-8", newline="\n")
+        stage = "evaluate"
+        cases = Cases.load(task)
+        answer = backend.execute(
+            {"stage": stage, "files": {**source.files, TARGET: updated}, **cases.inputs()},
+            task.spec.limits,
+            deadline - time.perf_counter(),
+        )
+        if answer["node"] != record["node"]:
+            raise ValueError("Unterschiedliche Node-Versionen im selben Versuch")
+        evaluation = Evaluation.model_validate(cases.grade(answer["result"]))
+        if time.perf_counter() > deadline:
+            raise TimeoutError("Zeitbudget für den Versuch aufgebraucht")
+        record["checks"] = evaluation.model_dump()
+        record["errors"] = differences(task, agent, evaluation)
+        solved = all(not group.failures for _, group in evaluation)
+        record["outcome"] = "solved" if solved else "failed"
+    except (
+        OSError,
+        ValueError,
+        RuntimeError,
+        subprocess.TimeoutExpired,
+        KeyError,
+        TypeError,
+    ) as exc:
+        record["errors"] = [f"{stage}: {exc}"]
     record["elapsed_ms"] = round((time.perf_counter() - start) * 1000)
     return record
 
@@ -133,6 +151,8 @@ def save_report(output: Path, report: dict) -> None:
         "# Agent Evaluation Lab · Kontrolllauf",
         "",
         "Skriptlösungen ohne Modell. Die Kalibrierung prüft auch die erwarteten Fehler.",
+        "",
+        f"Modus `{report['runtime']}` · Quelle `{report['trials'][0]['snapshot']['source']}`",
         "",
         "| Aufgabe | Agent | Versuch | Verhalten | Suchlisten | Gelöst | Wie erwartet |",
         "| --- | --- | ---: | ---: | ---: | --- | --- |",

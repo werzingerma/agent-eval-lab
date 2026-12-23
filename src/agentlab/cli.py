@@ -2,6 +2,7 @@ import platform
 import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Annotated
 from uuid import uuid4
 
 import typer
@@ -10,6 +11,8 @@ from rich.console import Console
 from rich.table import Table
 
 from .runner import check_runtime, save_report, trial
+from .sandbox import Backend, Runtime, resolve_image
+from .snapshot import snapshot
 from .tasks import Agent, Task, discover
 
 app = typer.Typer(
@@ -49,6 +52,19 @@ def run(
     suite: str = typer.Option("wiki-search", help="Suite aus dem Aufgabenkatalog"),
     agents: str = typer.Option("noop,partial,reference", help="Kontrollen, durch Kommas getrennt"),
     repeat: int = typer.Option(1, min=1, max=100, help="Versuche je Aufgabe und Kontrolle"),
+    runtime: Annotated[
+        Runtime, typer.Option(help="Lokal für bekannte Kontrollen oder in Docker")
+    ] = Runtime.LOCAL,
+    repo: Annotated[
+        Path | None,
+        typer.Option(
+            "--repo",
+            exists=True,
+            file_okay=False,
+            resolve_path=True,
+            help="Snapshot aus dem festgelegten Commit dieses Git-Repos lesen",
+        ),
+    ] = None,
 ):
     """Kontrollen ausführen und die erwarteten Fehler je Fall abgleichen."""
     root = Path.cwd()
@@ -67,10 +83,14 @@ def run(
     name = start.strftime("%Y%m%dT%H%M%SZ") + "-" + uuid4().hex[:8]
     output = root / "runs" / name
     try:
-        node = check_runtime(root)
-        (root / ".agentlab").mkdir(exist_ok=True)
+        sources = [snapshot(task, repo) for task in tasks]
+        image = resolve_image() if runtime == Runtime.DOCKER else None
+        backend = Backend(root, runtime, image)
+        if runtime == Runtime.LOCAL:
+            check_runtime(root)
+            (root / ".agentlab").mkdir(exist_ok=True)
         output.mkdir(parents=True)
-    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         typer.echo(f"Start fehlgeschlagen: {exc}", err=True)
         raise typer.Exit(2) from exc
 
@@ -78,10 +98,10 @@ def run(
     table = Table(title="Agent Evaluation Lab · Skriptkontrollen", box=None, padding=(0, 1))
     for title in ("Aufgabe", "Agent", "Nr.", "Verhalten", "Listen", "Gelöst", "Erwartet"):
         table.add_column(title)
-    for task in tasks:
+    for task, source in zip(tasks, sources, strict=True):
         for attempt in range(1, repeat + 1):
             for agent in selected:
-                row = trial(root, task, agent, attempt, output)
+                row = trial(backend, task, source, agent, attempt, output)
                 trials.append(row)
                 grades = [f"{v['passed']}/{v['total']}" for v in (row["checks"] or {}).values()]
                 table.add_row(
@@ -98,11 +118,13 @@ def run(
     save_report(
         output,
         {
-            "schema": 1,
+            "schema": 2,
+            "runtime": runtime.value,
+            "image": image,
             "suite": suite,
             "started": start.isoformat(),
             "python": platform.python_version(),
-            "node": node,
+            "node": next((row["node"] for row in trials if "node" in row), None),
             "calibrated": ok,
             "trials": trials,
         },

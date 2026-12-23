@@ -1,6 +1,7 @@
 """Import the task inputs from a local wiki-search clone, without checking out a branch."""
 
 import argparse
+import hashlib
 import json
 import subprocess
 from pathlib import Path
@@ -18,7 +19,15 @@ def main():
 
     def read(commit, path):
         return subprocess.check_output(
-            ["git", "-C", str(args.repository), "show", f"{commit}:{path}"]
+            [
+                "git",
+                "--no-replace-objects",
+                "-C",
+                str(args.repository),
+                "cat-file",
+                "blob",
+                f"{commit}:{path}",
+            ]
         )
 
     def save(name, data):
@@ -30,6 +39,7 @@ def main():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
 
+    hashes = {}
     for name in (
         "src/search.js",
         "src/german.js",
@@ -37,7 +47,13 @@ def main():
         "data/expansion.json",
         "data/corpus.json",
     ):
-        save("fixture/" + name, read(BASE, name))
+        content = read(BASE, name)
+        save("fixture/" + name, content)
+        hashes[name] = hashlib.sha256(content).hexdigest()
+    stub = (TASK / "fixture/src/release.js").read_bytes()
+    hashes["src/release.js"] = hashlib.sha256(stub).hexdigest()
+    manifest = json.dumps({"commit": BASE, "files": hashes}, sort_keys=True, indent=2)
+    save("snapshot.json", (manifest + "\n").encode())
     save("solutions/reference.js", read(SOLUTION, "src/release.js"))
     report = json.loads(read(SOLUTION, "results/final.json"))
     if not report["decisions"]["narrow"]["passed"]:

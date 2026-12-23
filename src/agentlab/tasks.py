@@ -27,6 +27,12 @@ class Failures(Schema):
     regression: list[str]
 
 
+class Limits(Schema):
+    cpus: float = Field(ge=0.1, le=4)
+    memory_mb: int = Field(ge=128, le=2048)
+    pids: int = Field(ge=16, le=256)
+
+
 class TaskSpec(Schema):
     version: Literal[1]
     id: str = Field(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -37,6 +43,7 @@ class TaskSpec(Schema):
     commit: str = Field(pattern=r"^[0-9a-f]{40}$")
     evaluator: Literal["wiki-alias-v1"]
     timeout_seconds: int = Field(ge=1, le=300)
+    limits: Limits
     totals: Totals
     expected_failures: dict[str, Failures]
 

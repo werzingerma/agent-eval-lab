@@ -22,7 +22,7 @@ Schon ohne eine Zeile zu ändern, stimmen über 97 Prozent der Listen mit der Re
 
 ## Lokal ausprobieren
 
-Ich verwende Python 3.13 und Node.js 22.15. Erforderlich sind Python ab 3.12 und Node.js ab 22.15 mit npm. Alle Befehle laufen im Stammverzeichnis des geklonten Repositories. Die Installation benötigt Internetzugriff. Danach funktionieren die Kontrollläufe offline.
+Ich verwende Python 3.13 und Node.js 22.15. Erforderlich sind Python ab 3.12 und für den lokalen Modus Node.js ab 22.15 mit npm. Im [Docker-Modus](#phase-02--zwei-container-pro-versuch) bringt das Image Node und die Pakete mit. Dort kann ich die npm-Befehle unten überspringen. Alle Befehle laufen im Stammverzeichnis des geklonten Repositories. Für die Installation und den ersten Image-Build brauche ich Internetzugriff.
 
 ```sh
 git clone https://github.com/werzingerma/agent-eval-lab.git
@@ -58,18 +58,41 @@ agentlab run --suite wiki-search --agents partial,reference --repeat 2
 
 Jeder Aufruf von `run` bekommt einen Ordner unter `runs/`. Im [Markdown-Bericht](src/agentlab/runner.py) sehe ich die betroffenen Anfragen. In `report.json` stehen zusätzlich die erwarteten und tatsächlichen Ergebnisse, die Laufzeit und die Versionen von Python und Node. Für geänderte Dateien gibt es je Versuch einen Patch. Die Berichte bleiben lokal.
 
-## Was während eines Versuchs passiert
+## Phase 02 · Zwei Container pro Versuch
 
-1. Die CLI lädt die [Aufgabenbeschreibung](tasks/wiki-search/001-alias-fallback/prompt.md) über `show`. Für den Lauf liest sie die Konfiguration aus YAML. Pydantic prüft die Felder und die erwarteten Fehler.
-2. Der Runner kopiert den vorbereiteten Stand für jeden Versuch in ein neues temporäres Verzeichnis. Die ausgewählte Kontrolle ändert dort höchstens eine Datei.
-3. Node führt [zwölf gezielte Fälle](tasks/wiki-search/001-alias-fallback/checks/contract.json) aus. Darunter sind eine bereits gefüllte Liste, die Begrenzung auf drei Vorschläge und ein leeres Wörterbuchziel. Anschließend prüft das Skript für 298 Eingaben die ersten fünf Treffer der Vollsuche ohne Modell, einschließlich ihrer Reihenfolge.
-4. Python vergleicht die Fehler-IDs mit der Erwartung. Ein abgebrochener Prozess, ein Timeout oder ein unlesbares Ergebnis gilt als Lauffehler. Die Arbeitskopie wird anschließend entfernt.
+Angenommen, ich ändere für „F1-Score“ einfach das Wörterbuch. Die Suche findet den Artikel, aber beim nächsten Versuch startet auch `noop` mit meinem geänderten Wörterbuch. Dann hätte ich ausgerechnet der Kontrolle, die gar nichts tut, den Fehler schon vorher behoben.
+
+Für diese Aufgabe darf deshalb nur `src/release.js` in die Prüfung übernommen werden. Um das auszuprobieren, brauche ich eine laufende Docker-Engine für Linux-Container und die aktivierte Python-Umgebung aus dem ersten Schritt.
+
+```sh
+docker build -t agentlab-node:phase02 .
+agentlab run --runtime docker --repeat 2
+```
+
+Bei drei Kontrollen und zwei Wiederholungen sind das sechs Versuche. Pro Versuch starte ich zwei kurzlebige Container.
+
+1. **Lösung erstellen.** Der erste Container bekommt sechs Dateien, die [Aufgabe](tasks/wiki-search/001-alias-fallback/prompt.md) und die ausgewählte Skriptänderung. Bei `noop` bleibt die Datei unverändert. Python liest die Lösungsdatei zurück und speichert bei Änderungen einen Diff.
+2. **Lösung ausführen.** Der zweite Container startet wieder mit dem ursprünglichen Stand. Python ersetzt nur die Lösungsdatei und übergibt die Testeingaben. Node führt [zwölf gezielte Fälle](tasks/wiki-search/001-alias-fallback/checks/contract.json) aus und liefert für 298 Suchanfragen die ersten fünf Treffer in ihrer Reihenfolge zurück.
+
+Die Auswertung mache ich in [Python](src/agentlab/grading.py). Die erwarteten Treffer bleiben dort. Ein Detail bei den zwölf Fällen finde ich wichtig. Wenn die Suche schon Treffer hat, prüfe ich auch die übergebene Liste nach dem Aufruf. Eine Funktion kann das richtige Ergebnis zurückgeben und gleichzeitig die ursprüngliche Reihenfolge im Aufrufer kaputtmachen.
+
+Beide Container teilen sich ein Zeitbudget von 30 Sekunden. Jeder bekommt maximal eine CPU, 256 MiB RAM und 64 Prozesse bzw. Threads. Das [Arbeitsverzeichnis](src/agentlab/sandbox.py) liegt in einem 16 MiB großen tmpfs. Das Root-Dateisystem ist schreibgeschützt. Es gibt keinen eingebundenen Projektordner und außer Loopback kein Netzwerk. Bei einem Abbruch versucht der Runner, den betroffenen Container anhand seines eindeutigen Namens zu entfernen. Ein Timeout zählt als Lauffehler.
+
+Ohne `--runtime docker` laufen die bekannten Skripte weiterhin lokal in getrennten temporären Verzeichnissen mit meinen Benutzerrechten. Dort gilt nur das Zeitlimit. Wenn ich Docker ausdrücklich angebe und die Engine oder das Image fehlt, bricht der Start ab.
 
 Die 298 Listen prüfen, ob sich das Verhalten gegenüber der freigegebenen Suche geändert hat. Auch ein bekannter Fehlalarm kann dabei genau der Referenz entsprechen. Die Relevanz der Antworten habe ich im [Suchprojekt](https://github.com/werzingerma/wiki-search/blob/main/results/final.md) separat ausgewertet.
 
 ## Woher der Code kommt
 
-Der [Ausschnitt aus Phase 09](https://github.com/werzingerma/wiki-search/tree/a14679399d091b5d96b7a030923a729b9dffc5d4) enthält die Wortsuche, 113 Dokumente und das Wörterbuch. Für die Aufgabe habe ich eine leere Implementierung von `completeEmpty` als Schnittstelle ergänzt. Die Lösung und die erwarteten Listen stammen aus [Phase 10](https://github.com/werzingerma/wiki-search/tree/5bb3358e6599de08a3837704cd2963ac130009a1). Ein zweiter Checkout wird nur benötigt, wenn ich die Herkunft der Dateien prüfen möchte.
+Der [Ausschnitt aus Phase 09](https://github.com/werzingerma/wiki-search/tree/a14679399d091b5d96b7a030923a729b9dffc5d4) enthält die Wortsuche, 113 Dokumente und das Wörterbuch. Für die Aufgabe habe ich eine leere Implementierung von `completeEmpty` als Schnittstelle ergänzt. Die Lösung und die erwarteten Listen stammen aus [Phase 10](https://github.com/werzingerma/wiki-search/tree/5bb3358e6599de08a3837704cd2963ac130009a1).
+
+Normalerweise verwende ich die mitgelieferte Kopie. Liegt das Wiki-Repository neben dem Lab, kann ich den Stand direkt aus Git laden. Dabei kann ich auf meinem aktuellen Branch bleiben. Auch ungespeicherte Änderungen im Arbeitsverzeichnis gelangen so nicht in den Versuch.
+
+```sh
+agentlab run --runtime docker --repo ../wiki-search
+```
+
+In beiden Fällen vergleicht der Runner die Dateien vor dem Start mit den [SHA-256-Prüfsummen](tasks/wiki-search/001-alias-fallback/snapshot.json). In `report.json` kann ich Quelle, Prüfsumme des Snapshots, Image-ID und Limits nachsehen. Wenn ich zusätzlich die Referenzlösung und alle 298 Listen mit der Freigabe vergleichen will, verwende ich den Import im Prüfmodus.
 
 ```sh
 python scripts/import_fixture.py ../wiki-search --check
@@ -85,6 +108,10 @@ ruff check src scripts tests
 ruff format --check src scripts tests
 ```
 
-Der Exit-Code der CLI ist 0 bei erwarteten Kontrollläufen, 1 bei Abweichungen oder Lauffehlern und 2 bei ungültigen Argumenten, fehlerhafter Konfiguration oder fehlenden Voraussetzungen. GitHub Actions führt die Tests und zwei Durchgänge pro Kontrolle aus.
+Der Exit-Code der CLI ist 0 bei erwarteten Kontrollläufen, 1 bei Abweichungen oder Lauffehlern und 2 bei ungültigen Argumenten, fehlerhafter Konfiguration oder fehlenden Voraussetzungen. [GitHub Actions](.github/workflows/check.yml) führt je zwei Durchgänge lokal und in Docker aus. Die [Docker-Tests](tests/test_docker.py) prüfen auf Linux mit cgroup v2 die wirksamen Limits, die Trennung der Arbeitsverzeichnisse und das Aufräumen nach einem absichtlich ausgelösten Timeout. Nach dem Image-Build kann ich sie in Bash separat starten.
 
-**Die Prüfungen sind offen und der Code läuft lokal mit den Rechten des aufrufenden Nutzers.** Die temporären Kopien trennen die Versuche voneinander. Für fremde Patches und echte Agenten fehlt noch die Sandbox. Die drei Kontrollen sind deterministisch. Wiederholungen prüfen hier vor allem, ob ein Versuch den nächsten beeinflusst.
+```sh
+AGENTLAB_DOCKER_TESTS=1 python -m pytest -q tests/test_docker.py
+```
+
+**Bisher laufen nur die drei bekannten Skripte.** Die Testfälle stehen öffentlich im Repository. Eine Lösung könnte sich die Antworten merken. Außerdem läuft der Lösungscode im selben Node-Prozess wie die Abfragen und könnte dessen Ausgabe manipulieren. Für beliebige fremde Patches würde ich diesen Aufbau deshalb noch nicht verwenden.

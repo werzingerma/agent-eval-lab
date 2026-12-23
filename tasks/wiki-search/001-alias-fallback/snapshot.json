@@ -1,0 +1,11 @@
+{
+  "commit": "a14679399d091b5d96b7a030923a729b9dffc5d4",
+  "files": {
+    "data/corpus.json": "2e3fd105479392585aee5c52b1e9b5fdc1b0c46f9ad6478d7344b8d268a28ec5",
+    "data/expansion.json": "81b6cffdea853079da76f8c8d7622c6eec8b058f46af92bd61012e53ac429901",
+    "src/german.js": "8ddf86fbd956da2d75bfcb85bcf3d09b72c185a5ff7864922f2609bc97907b6f",
+    "src/keyword.js": "e7a3e9755d1e52b8376a24e88bc1aa402fb3865467e498d7c3c5f491fd7a8825",
+    "src/release.js": "1f15e59b0b10a82cfa1a2affd3c29874ce2ed8892b5d6d213ceb327eb39ab45f",
+    "src/search.js": "b91278f8228cf81791f86d9a0a622c328a8e7851159433864d692aa5d7cabc10"
+  }
+}
