@@ -83,7 +83,7 @@ def summarize(rows: list[dict]) -> dict:
 
 def markdown(data: dict) -> str:
     lines = [
-        "# Modellvergleich",
+        "# Vergleich der Modelle und Strategien",
         "",
         f"Suite `{data['suite']}` · {data['completed']} von {data['planned']} Versuchen beendet.",
         "",
@@ -114,8 +114,8 @@ def markdown(data: dict) -> str:
         "",
         (
             "Dauer und Tokenzahlen sind Mediane pro ausgewertetem Versuch. "
-            "Testwerte zählt Versuche mit vollständigen Ergebnissen beider Testgruppen. "
-            "Korrekturen zählen die abgegebenen zweiten Entwürfe. "
+            "Unter Testwerte stehen die Versuche mit vollständigen Ergebnissen beider Testgruppen. "
+            "Jeder weitere Entwurf nach dem ersten zählt als Korrektur. "
             "Lauffehler stehen separat. Ein Fehler im abgegebenen Code zählt als ungelöst."
         ),
         "",

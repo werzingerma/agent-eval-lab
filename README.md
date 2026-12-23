@@ -143,7 +143,7 @@ ollama pull qwen2.5:3b
 agentlab compare --model qwen2.5-coder:1.5b --model qwen2.5-coder:3b --model qwen2.5:3b --repeat 2 --agent-seconds 600
 ```
 
-Ich kann die Modelle über `--model` austauschen. Mindestens zwei unterschiedliche Modelle müssen in Ollama installiert sein. Wenn ich dieselbe Version unter zwei Namen angebe, fällt das vor dem Start über den Digest auf.
+Ich kann die Modelle über `--model` austauschen. Für einen reinen Modellvergleich müssen mindestens zwei unterschiedliche Modelle in Ollama installiert sein. Wenn ich dieselbe Version unter zwei Namen angebe, fällt das vor dem Start über den Digest auf.
 
 Pro Runde ist jedes Modell einmal dran. Der Runner liest die Aufgabenstellung, den Snapshot und die Testfälle vorab ein. Jedes Modell startet mit einem neuen Chat und hat dieselbe Gelegenheit, das öffentliche Beispiel einmal nachzubessern. Die Ausführung des Codes erfolgt immer in Docker.
 
@@ -157,6 +157,36 @@ In `runs/<Lauf>/comparison.md` stehen die Ergebnisse nebeneinander. Über den Ei
 - **Korrekturen** gibt an, wie oft das Modell einen zweiten Entwurf abgegeben hat. Ob die Änderung geholfen hat, sehe ich erst am Ergebnis. Die vollständigen Tests laufen ausschließlich nach der letzten Abgabe.
 
 Temperatur 0 und Seed 42 bleiben für beide Runden gleich. So kann ich prüfen, ob dieselbe Aufgabe beim nächsten Durchgang wieder am selben Fehler scheitert. Für Aussagen über andere Projekte fehlen mir hier noch weitere Aufgaben.
+
+## Phase 05 · Was bringt ein weiterer Versuch?
+
+In Phase 04 hat jedes Modell den Fehlerbericht zu „F1-Score“ bekommen und durfte einmal nachbessern. Am Ende hatte ich drei kaputte Lösungen. Aber waren die ersten Entwürfe vielleicht besser? Und was passiert, wenn ich das Modell nach dem zweiten Fehler weiterarbeiten lasse?
+
+| Strategie | Was vor der Abgabe passiert | Max. Entwürfe |
+| --- | --- | ---: |
+| `direct` | Das Modell bekommt die Aufgabe und den Inhalt der zu ändernden Datei. | 1 |
+| `inspect` | Es darf zusätzlich bis zu drei Dateien aus dem Snapshot auswählen und lesen. | 1 |
+| `feedback` | Das öffentliche Beispiel läuft einmal. Bei einem Fehler darf das Modell nachbessern. Das ist der Ablauf aus Phase 04. | 2 |
+| `iterate` | Der Runner wiederholt den Test nach einer Korrektur, solange noch ein weiterer Entwurf erlaubt ist. | 4 |
+| `plan` | Wie bei `iterate`, zusätzlich schreibt das Modell vor dem ersten Entwurf bis zu drei kurze Umsetzungsschritte auf. | 4 |
+
+Bei `inspect` und `feedback` vergleiche ich zuerst die Prüfsummen der ersten Entwürfe. Stimmen sie überein, zeigen mir die Unterschiede zwischen den beiden abgegebenen Patches, was sich nach der Fehlermeldung geändert hat. In der JSON-Auswertung stehen die Prüfsummen unter `drafts` und die Ergebnisse des öffentlichen Beispiels unter `previews`.
+
+Sobald das Beispiel klappt, endet die Korrekturschleife. Das kann zu früh sein. Die Teillösung aus Phase 01 schafft „F1-Score“ und fällt bei „  f1-SCORE  “ durch. Im [Docker-Test](tests/test_docker.py) lasse ich deshalb nach einer kaputten ersten Fassung genau diese Teillösung abgeben. Der Agent soll aufhören, obwohl erst sieben der zwölf Verhaltensprüfungen bestehen. Die Ergebnisse der vollständigen Prüfung bekommt er erst gar nicht in den Chat.
+
+### Selbst ausprobieren
+
+Für den ersten Befehl reicht ein lokal installiertes Modell. Ich verwende die Umgebung aus Phase 03. Der Vergleich startet die Container automatisch.
+
+```sh
+agentlab compare --model qwen2.5-coder:3b --all-strategies --repeat 1
+agentlab compare --model qwen2.5-coder:3b --strategy inspect --strategy feedback --repeat 2
+agentlab run --runtime docker --model qwen2.5-coder:3b --strategy plan --agent-seconds 600
+```
+
+Mit mehreren `--model`-Angaben läuft jede ausgewählte Strategie mit jedem Modell. Ohne Strategie bleibt `feedback` voreingestellt. Auf [GitHub](https://github.com/werzingerma/agent-eval-lab/actions/workflows/model.yml) wähle ich **Run workflow → strategies**. Jedes der drei Modelle aus Phase 04 bekommt einen eigenen Linux-Runner, auf dem alle fünf Varianten nacheinander laufen. Die drei Artefakte enthalten jeweils einen Vergleich und die zugehörigen Patches und Protokolle.
+
+Jede Variante hat insgesamt 600 Sekunden für die Arbeit am Code. Das Zeitbudget startet bei einer Korrektur nicht neu. Die zusätzlichen Modellaufrufe kosten Tokens und Zeit. Für die Schlussprüfung gelten immer dieselben 30 Sekunden. In der Spalte **Testwerte** sehe ich, wie viele Abgaben überhaupt vollständige Zahlen für beide Testgruppen geliefert haben.
 
 ## Woher der Code kommt
 

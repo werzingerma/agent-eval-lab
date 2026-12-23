@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from agentlab.benchmark import compare
+from agentlab.coding import Strategy
 from agentlab.ollama import Ollama
 from agentlab.runner import trial
 from agentlab.sandbox import Backend, Runtime, docker_run, resolve_image
@@ -98,3 +99,35 @@ def test_comparison_recovers_known_scores(tmp_path, monkeypatch):
     assert partial["trials"][0]["checks"]["regression"]["passed"] == 292
     assert reference["summary"]["solve_rate"] == 1
     assert reference["trials"][0]["checks"]["regression"]["passed"] == 298
+
+
+def test_passing_the_example_stops_repairs_but_does_not_solve_the_task(tmp_path, monkeypatch):
+    task = discover(Path.cwd())[0]
+    partial = (task.folder / "solutions/partial.js").read_text(encoding="utf-8")
+    replies = [
+        {"paths": ["src/keyword.js"]},
+        {"steps": ["Use the search module"]},
+        {"content": "broken ("},
+        {"content": partial},
+    ]
+
+    def chat(self, messages, schema, timeout):
+        if len(replies) == 1:
+            assert "SyntaxError" in messages[-1]["content"]
+        return replies.pop(0), {}
+
+    monkeypatch.setattr(Ollama, "chat", chat)
+    backend = Backend(Path.cwd(), Runtime.DOCKER, resolve_image())
+    row = trial(
+        backend,
+        task,
+        snapshot(task),
+        Ollama("mock", "a" * 64, 30),
+        1,
+        tmp_path,
+        strategy=Strategy.PLAN,
+    )
+    assert not replies and not row["errors"], row
+    assert row["outcome"] == "failed"
+    assert row["checks"]["contract"]["passed"] == 7
+    assert row["checks"]["regression"]["passed"] == 292
