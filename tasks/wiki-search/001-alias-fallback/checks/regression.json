@@ -1,0 +1,2104 @@
+[
+  {
+    "id": "dev-001",
+    "query": "Random Forest",
+    "expected": [
+      "n28",
+      "plattform"
+    ]
+  },
+  {
+    "id": "dev-002",
+    "query": "Lernrate",
+    "expected": [
+      "n41",
+      "n29",
+      "n40",
+      "n91",
+      "n45"
+    ]
+  },
+  {
+    "id": "dev-003",
+    "query": "Overfitting",
+    "expected": [
+      "n34"
+    ]
+  },
+  {
+    "id": "dev-004",
+    "query": "Lineare Regression",
+    "expected": [
+      "n26",
+      "n27",
+      "n37"
+    ]
+  },
+  {
+    "id": "dev-005",
+    "query": "Cosinusähnlichkeit",
+    "expected": [
+      "n16"
+    ]
+  },
+  {
+    "id": "dev-006",
+    "query": "OpenTelemetry",
+    "expected": [
+      "n93",
+      "tracing"
+    ]
+  },
+  {
+    "id": "dev-007",
+    "query": "Gradient Descent",
+    "expected": [
+      "n40"
+    ]
+  },
+  {
+    "id": "dev-008",
+    "query": "Mutation Testing",
+    "expected": [
+      "n78"
+    ]
+  },
+  {
+    "id": "dev-009",
+    "query": "Quarto",
+    "expected": [
+      "osws"
+    ]
+  },
+  {
+    "id": "dev-010",
+    "query": "RAG",
+    "expected": [
+      "n82",
+      "rag-lab",
+      "n55",
+      "retrieval",
+      "n14"
+    ]
+  },
+  {
+    "id": "dev-011",
+    "query": "AGENTS.md",
+    "expected": [
+      "agents-md"
+    ]
+  },
+  {
+    "id": "dev-012",
+    "query": "Prompt Injection",
+    "expected": [
+      "n97"
+    ]
+  },
+  {
+    "id": "dev-013",
+    "query": "Quantisierung",
+    "expected": [
+      "n61",
+      "n59",
+      "llm-bench",
+      "n56"
+    ]
+  },
+  {
+    "id": "dev-014",
+    "query": "DBSCAN",
+    "expected": [
+      "n32"
+    ]
+  },
+  {
+    "id": "dev-015",
+    "query": "Naive Bayes",
+    "expected": [
+      "n31"
+    ]
+  },
+  {
+    "id": "dev-016",
+    "query": "KV-Cache",
+    "expected": [
+      "n63",
+      "n60"
+    ]
+  },
+  {
+    "id": "dev-017",
+    "query": "Data Leakage",
+    "expected": [
+      "n25"
+    ]
+  },
+  {
+    "id": "dev-018",
+    "query": "Warum ist mein Modell nur auf den Trainingsdaten gut?",
+    "expected": [
+      "n57",
+      "n85",
+      "n35",
+      "n42",
+      "n69"
+    ]
+  },
+  {
+    "id": "dev-019",
+    "query": "Wie viel Speicher braucht ein lokales Modell?",
+    "expected": [
+      "n61",
+      "tools",
+      "n60",
+      "n58",
+      "n63"
+    ]
+  },
+  {
+    "id": "dev-020",
+    "query": "Wie verhindere ich doppelte Importe?",
+    "expected": [
+      "evals",
+      "n84",
+      "n75"
+    ]
+  },
+  {
+    "id": "dev-021",
+    "query": "Was passiert, wenn zwei Nutzer gleichzeitig speichern?",
+    "expected": [
+      "n3",
+      "n93",
+      "evals",
+      "migration"
+    ]
+  },
+  {
+    "id": "dev-022",
+    "query": "Warum sind meine Testergebnisse zu gut?",
+    "expected": []
+  },
+  {
+    "id": "dev-023",
+    "query": "Wo bleibt die Antwortzeit?",
+    "expected": [
+      "tracing",
+      "n88"
+    ]
+  },
+  {
+    "id": "dev-024",
+    "query": "Wie kann ein Filter mit 99 Prozent Genauigkeit unbrauchbar sein?",
+    "expected": [
+      "n36"
+    ]
+  },
+  {
+    "id": "dev-025",
+    "query": "Wie teste ich eine Suche ohne Sprachmodell?",
+    "expected": [
+      "llm-bench",
+      "tools",
+      "n81",
+      "rag-lab",
+      "kontext"
+    ]
+  },
+  {
+    "id": "dev-026",
+    "query": "Wann nehme ich RAG und wann Fine-Tuning?",
+    "expected": [
+      "n55"
+    ]
+  },
+  {
+    "id": "dev-027",
+    "query": "Was bedeutet E17 bei Nord und Süd?",
+    "expected": [
+      "mandanten",
+      "rag-lab",
+      "tools",
+      "schema",
+      "kontext"
+    ]
+  },
+  {
+    "id": "dev-028",
+    "query": "Wie finde ich Namen vor dem Aufruf eines Sprachmodells?",
+    "expected": [
+      "tools",
+      "pii",
+      "n71"
+    ]
+  },
+  {
+    "id": "dev-029",
+    "query": "Warum ist eine gültige JSON-Antwort manchmal falsch?",
+    "expected": [
+      "schema",
+      "n66"
+    ]
+  },
+  {
+    "id": "dev-030",
+    "query": "Wie vergleiche ich lokale LLMs auf meinem Rechner?",
+    "expected": [
+      "llm-bench",
+      "n58",
+      "n60",
+      "n61"
+    ]
+  },
+  {
+    "id": "dev-031",
+    "query": "Was sagt der Median bei einem Ausreißer aus?",
+    "expected": []
+  },
+  {
+    "id": "dev-032",
+    "query": "Welche Tests brauche ich vor einer API-Migration?",
+    "expected": [
+      "migration",
+      "tools",
+      "n89"
+    ]
+  },
+  {
+    "id": "dev-033",
+    "query": "Wie erkenne ich eine Geste ohne vollständige Bilder?",
+    "expected": [
+      "gesten"
+    ]
+  },
+  {
+    "id": "dev-034",
+    "query": "Wie viele Tokens passen noch in den Prompt?",
+    "expected": [
+      "n50",
+      "n55"
+    ]
+  },
+  {
+    "id": "dev-035",
+    "query": "Warum findet die Suche die Anleitung des falschen Kunden?",
+    "expected": [
+      "rag-lab",
+      "mandanten",
+      "n55",
+      "tools",
+      "retrieval"
+    ]
+  },
+  {
+    "id": "dev-036",
+    "query": "Wie erstelle ich aus einem Notebook ein PDF und eine Word-Datei?",
+    "expected": [
+      "osws"
+    ]
+  },
+  {
+    "id": "dev-037",
+    "query": "Was passiert beim Training, wenn die Schrittweite zu groß ist?",
+    "expected": [
+      "n45",
+      "n41",
+      "n29",
+      "n43",
+      "n40"
+    ]
+  },
+  {
+    "id": "dev-038",
+    "query": "Was passiert, wenn der Modellaufruf zu lange dauert?",
+    "expected": [
+      "n94",
+      "tracing",
+      "n99",
+      "n85"
+    ]
+  },
+  {
+    "id": "dev-039",
+    "query": "Was ist der Unterschied zwischen einem Mock und einem Stub?",
+    "expected": [
+      "n77"
+    ]
+  },
+  {
+    "id": "dev-040",
+    "query": "Warum ändert sich die Antwort bei höherer Temperatur?",
+    "expected": []
+  },
+  {
+    "id": "dev-041",
+    "query": "Mein Modell lernt auswendig",
+    "expected": [
+      "n34",
+      "n57",
+      "n37",
+      "n53",
+      "n56"
+    ]
+  },
+  {
+    "id": "dev-042",
+    "query": "Die richtige Anleitung liegt erst an vierter Stelle",
+    "expected": [
+      "retrieval",
+      "n28"
+    ]
+  },
+  {
+    "id": "dev-043",
+    "query": "Beide klicken auf Speichern und ein Kommentar verschwindet",
+    "expected": [
+      "n3",
+      "migration"
+    ]
+  },
+  {
+    "id": "dev-044",
+    "query": "Zwei Programme benutzen denselben Fehlercode",
+    "expected": [
+      "n14",
+      "rag-lab",
+      "n78",
+      "mcp"
+    ]
+  },
+  {
+    "id": "dev-045",
+    "query": "Einen Text als Liste von Zahlen darstellen",
+    "expected": [
+      "n51",
+      "agents-md",
+      "n16",
+      "mcp",
+      "osws"
+    ]
+  },
+  {
+    "id": "dev-046",
+    "query": "Eine Gerade durch Messpunkte legen",
+    "expected": [
+      "n26",
+      "mcp",
+      "osws",
+      "migration"
+    ]
+  },
+  {
+    "id": "dev-047",
+    "query": "Kontaktdaten durch Platzhalter ersetzen",
+    "expected": [
+      "pii"
+    ]
+  },
+  {
+    "id": "dev-048",
+    "query": "Unbeschriftete Daten in Gruppen aufteilen",
+    "expected": [
+      "n32"
+    ]
+  },
+  {
+    "id": "dev-049",
+    "query": "Meine Gewichte springen immer über das Minimum",
+    "expected": [
+      "n41"
+    ]
+  },
+  {
+    "id": "dev-050",
+    "query": "Die Datenbank ist fertig, der Suchindex noch alt",
+    "expected": [
+      "evals",
+      "n10"
+    ]
+  },
+  {
+    "id": "dev-051",
+    "query": "Ein langes Handbuch in kleinere Abschnitte zerlegen",
+    "expected": [
+      "vektoren",
+      "tools",
+      "n50",
+      "n68"
+    ]
+  },
+  {
+    "id": "dev-052",
+    "query": "Einen Fehler nach dem Wechsel des Kontos nachstellen",
+    "expected": [
+      "kontext",
+      "schema"
+    ]
+  },
+  {
+    "id": "dev-053",
+    "query": "Eine Kamera meldet nur Änderungen der Helligkeit",
+    "expected": [
+      "gesten"
+    ]
+  },
+  {
+    "id": "dev-054",
+    "query": "Ich möchte eine frühere Trainingsrunde exakt nachvollziehen",
+    "expected": []
+  },
+  {
+    "id": "dev-055",
+    "query": "Der erste Durchlauf ist viel langsamer",
+    "expected": [
+      "pii",
+      "migration",
+      "n1",
+      "vektoren"
+    ]
+  },
+  {
+    "id": "dev-056",
+    "query": "Der Assistent behauptet fertig zu sein, aber die Änderung fehlt",
+    "expected": []
+  },
+  {
+    "id": "dev-057",
+    "query": "Alten und neuen Dienst mit der gleichen Anfrage füttern",
+    "expected": [
+      "migration"
+    ]
+  },
+  {
+    "id": "dev-058",
+    "query": "Randm Forest",
+    "expected": [
+      "n28",
+      "plattform"
+    ]
+  },
+  {
+    "id": "dev-059",
+    "query": "Lernarte",
+    "expected": [
+      "n41",
+      "n29",
+      "n40",
+      "n91",
+      "n45"
+    ]
+  },
+  {
+    "id": "dev-060",
+    "query": "Overfiting",
+    "expected": [
+      "n34"
+    ]
+  },
+  {
+    "id": "dev-061",
+    "query": "Quantiesierung",
+    "expected": [
+      "n61",
+      "n59",
+      "llm-bench"
+    ]
+  },
+  {
+    "id": "dev-062",
+    "query": "Kreuzvalidirung",
+    "expected": [
+      "n25"
+    ]
+  },
+  {
+    "id": "dev-063",
+    "query": "Embeddigns",
+    "expected": [
+      "n51",
+      "vektoren",
+      "n90",
+      "n69"
+    ]
+  },
+  {
+    "id": "dev-064",
+    "query": "OpenTelemtry",
+    "expected": [
+      "n93",
+      "tracing"
+    ]
+  },
+  {
+    "id": "dev-065",
+    "query": "Mandantentrenung",
+    "expected": [
+      "n95"
+    ]
+  },
+  {
+    "id": "dev-066",
+    "query": "Regresion",
+    "expected": [
+      "n27",
+      "n26",
+      "n80",
+      "n37",
+      "n28"
+    ]
+  },
+  {
+    "id": "dev-067",
+    "query": "Backpropogation",
+    "expected": [
+      "n40"
+    ]
+  },
+  {
+    "id": "dev-068",
+    "query": "Machine Learning mit unbalanced classes",
+    "expected": [
+      "n36"
+    ]
+  },
+  {
+    "id": "dev-069",
+    "query": "Learning Rate zu hoch",
+    "expected": []
+  },
+  {
+    "id": "dev-070",
+    "query": "Feature Engineering für Tickets",
+    "expected": [
+      "n24"
+    ]
+  },
+  {
+    "id": "dev-071",
+    "query": "LLM lokal benchmarken",
+    "expected": [
+      "llm-bench",
+      "n60"
+    ]
+  },
+  {
+    "id": "dev-072",
+    "query": "Warum brauche ich einen Holdout beim Testing?",
+    "expected": [
+      "n80",
+      "n79"
+    ]
+  },
+  {
+    "id": "dev-073",
+    "query": "JSON Schema für Quellen prüfen",
+    "expected": [
+      "n66",
+      "schema"
+    ]
+  },
+  {
+    "id": "dev-074",
+    "query": "Retrieval mit Keyword Search und Embeddings",
+    "expected": [
+      "vektoren"
+    ]
+  },
+  {
+    "id": "dev-075",
+    "query": "Wie funktioniert Early Stopping beim Training?",
+    "expected": [
+      "n44"
+    ]
+  },
+  {
+    "id": "dev-076",
+    "query": "Timeout beim Model Call",
+    "expected": [
+      "n94",
+      "tracing",
+      "n71",
+      "n100"
+    ]
+  },
+  {
+    "id": "dev-077",
+    "query": "Vektoren mit weniger Embedding Dimensions speichern",
+    "expected": [
+      "vektoren",
+      "n69"
+    ]
+  },
+  {
+    "id": "dev-078",
+    "query": "Index",
+    "expected": [
+      "n69",
+      "n68",
+      "n9",
+      "n90",
+      "n10"
+    ]
+  },
+  {
+    "id": "dev-079",
+    "query": "Cache",
+    "expected": [
+      "n63",
+      "n87",
+      "kontext",
+      "n5",
+      "n60"
+    ]
+  },
+  {
+    "id": "dev-080",
+    "query": "Gradient",
+    "expected": [
+      "n43",
+      "n40",
+      "n21",
+      "n29",
+      "n42"
+    ]
+  },
+  {
+    "id": "dev-081",
+    "query": "Speicher",
+    "expected": [
+      "n2",
+      "n56",
+      "n69",
+      "n60",
+      "n91"
+    ]
+  },
+  {
+    "id": "dev-082",
+    "query": "Agenten",
+    "expected": [
+      "n14",
+      "n72",
+      "n84",
+      "n73",
+      "n74"
+    ]
+  },
+  {
+    "id": "dev-083",
+    "query": "Precision",
+    "expected": [
+      "n36",
+      "osws"
+    ]
+  },
+  {
+    "id": "dev-084",
+    "query": "Regression",
+    "expected": [
+      "n27",
+      "n26",
+      "n80",
+      "n37",
+      "n76"
+    ]
+  },
+  {
+    "id": "dev-085",
+    "query": "Kontext",
+    "expected": [
+      "n50",
+      "n97",
+      "n63",
+      "n62",
+      "n59"
+    ]
+  },
+  {
+    "id": "dev-086",
+    "query": "Suche",
+    "expected": [
+      "n67",
+      "retrieval",
+      "mcp",
+      "rag-lab",
+      "vektoren"
+    ]
+  },
+  {
+    "id": "dev-087",
+    "query": "E17",
+    "expected": [
+      "n67",
+      "n72",
+      "rag-lab",
+      "retrieval",
+      "kontext"
+    ]
+  },
+  {
+    "id": "dev-088",
+    "query": "Wie viele Urlaubstage habe ich noch?",
+    "expected": []
+  },
+  {
+    "id": "dev-089",
+    "query": "Wie backe ich Sauerteigbrot?",
+    "expected": []
+  },
+  {
+    "id": "dev-090",
+    "query": "PDF bearbeiten",
+    "expected": []
+  },
+  {
+    "id": "dev-091",
+    "query": "Wie programmiere ich einen Schachcomputer in Java?",
+    "expected": []
+  },
+  {
+    "id": "dev-092",
+    "query": "Preise für die Lizenz von Exportsystem Nord",
+    "expected": []
+  },
+  {
+    "id": "dev-093",
+    "query": "Support Telefonnummer",
+    "expected": [
+      "pii"
+    ]
+  },
+  {
+    "id": "dev-094",
+    "query": "Angular Material",
+    "expected": []
+  },
+  {
+    "id": "dev-095",
+    "query": "Python installieren",
+    "expected": []
+  },
+  {
+    "id": "dev-096",
+    "query": "PostgreSQL auf FreeBSD installieren",
+    "expected": []
+  },
+  {
+    "id": "dev-097",
+    "query": "Welche Grafikkarte soll ich heute kaufen?",
+    "expected": []
+  },
+  {
+    "id": "dev-098",
+    "query": "GitHub Rechnung als PDF herunterladen",
+    "expected": []
+  },
+  {
+    "id": "dev-099",
+    "query": "Wie kündige ich mein Abo beim Fitnessstudio?",
+    "expected": []
+  },
+  {
+    "id": "dev-100",
+    "query": "Wetter morgen in Berlin",
+    "expected": []
+  },
+  {
+    "id": "holdout-001",
+    "query": "Logistische Regression",
+    "expected": [
+      "n27"
+    ]
+  },
+  {
+    "id": "holdout-002",
+    "query": "Dropout",
+    "expected": [
+      "n44"
+    ]
+  },
+  {
+    "id": "holdout-003",
+    "query": "LoRA",
+    "expected": [
+      "n56"
+    ]
+  },
+  {
+    "id": "holdout-004",
+    "query": "Property-based Testing",
+    "expected": [
+      "n79"
+    ]
+  },
+  {
+    "id": "holdout-005",
+    "query": "Tokenisierung",
+    "expected": [
+      "n50"
+    ]
+  },
+  {
+    "id": "holdout-006",
+    "query": "MCP",
+    "expected": [
+      "mcp",
+      "n71"
+    ]
+  },
+  {
+    "id": "holdout-007",
+    "query": "AdamW",
+    "expected": [
+      "n42"
+    ]
+  },
+  {
+    "id": "holdout-008",
+    "query": "PCA",
+    "expected": [
+      "n33"
+    ]
+  },
+  {
+    "id": "holdout-009",
+    "query": "Wie teile ich meine Daten vor dem Training auf?",
+    "expected": [
+      "n25",
+      "n37",
+      "n24",
+      "n29",
+      "n91"
+    ]
+  },
+  {
+    "id": "holdout-010",
+    "query": "Wie kann ich prüfen, ob mein Test einen kaputten Vergleich bemerkt?",
+    "expected": [
+      "agents-md",
+      "llm-bench",
+      "n66",
+      "migration",
+      "n59"
+    ]
+  },
+  {
+    "id": "holdout-011",
+    "query": "Wann lohnt sich ein zusätzlicher SQL-Index?",
+    "expected": [
+      "n9"
+    ]
+  },
+  {
+    "id": "holdout-012",
+    "query": "Wie groß ist die Unsicherheit bei nur wenigen Testfällen?",
+    "expected": []
+  },
+  {
+    "id": "holdout-013",
+    "query": "Wie funktioniert die Kettenregel beim Lernen?",
+    "expected": [
+      "n40"
+    ]
+  },
+  {
+    "id": "holdout-014",
+    "query": "Wofür brauche ich einen MCP-Adapter?",
+    "expected": [
+      "mcp"
+    ]
+  },
+  {
+    "id": "holdout-015",
+    "query": "Was bedeutet das 95. Perzentil einer Antwortzeit?",
+    "expected": [
+      "n86"
+    ]
+  },
+  {
+    "id": "holdout-016",
+    "query": "Was sollte am Ende einer langen Fehlersuche im Kontext bleiben?",
+    "expected": [
+      "kontext",
+      "n62",
+      "llm-bench"
+    ]
+  },
+  {
+    "id": "holdout-017",
+    "query": "Warum betrifft ein Rollback nicht automatisch den externen Suchindex?",
+    "expected": [
+      "n10"
+    ]
+  },
+  {
+    "id": "holdout-018",
+    "query": "Wie prüfe ich eine Antwort auf erfundene Behauptungen?",
+    "expected": [
+      "n54",
+      "tools",
+      "n66",
+      "n82",
+      "n83"
+    ]
+  },
+  {
+    "id": "holdout-019",
+    "query": "Wie unterscheide ich ein festes Programm von einem Agenten?",
+    "expected": [
+      "n72"
+    ]
+  },
+  {
+    "id": "holdout-020",
+    "query": "Warum darf kein API-Schlüssel im Frontend stehen?",
+    "expected": [
+      "n5"
+    ]
+  },
+  {
+    "id": "holdout-021",
+    "query": "Mein Netz erkennt immer dieselbe Kante an verschiedenen Stellen",
+    "expected": []
+  },
+  {
+    "id": "holdout-022",
+    "query": "Bei vielen Schichten kommt vorne kaum noch ein Lernsignal an",
+    "expected": []
+  },
+  {
+    "id": "holdout-023",
+    "query": "Der nächste Textbaustein soll zufällig ausgewählt werden",
+    "expected": []
+  },
+  {
+    "id": "holdout-024",
+    "query": "Eine zweite Maskierung soll denselben Text zurückgeben",
+    "expected": [
+      "pii",
+      "n14",
+      "n7"
+    ]
+  },
+  {
+    "id": "holdout-025",
+    "query": "Ich will nur einen Teil der Schichten auf die Grafikkarte legen",
+    "expected": [
+      "n62",
+      "n60"
+    ]
+  },
+  {
+    "id": "holdout-026",
+    "query": "Ein vollständiges Handbuch bei jeder Anfrage ist mir zu viel",
+    "expected": [
+      "tools",
+      "kontext",
+      "n63",
+      "n68",
+      "n69"
+    ]
+  },
+  {
+    "id": "holdout-027",
+    "query": "Zwei Größen verändern sich gemeinsam, aber was ist die Ursache?",
+    "expected": [
+      "n78",
+      "n32",
+      "vektoren"
+    ]
+  },
+  {
+    "id": "holdout-028",
+    "query": "Der gleiche Text taucht beim Lernen und beim Bewerten auf",
+    "expected": [
+      "agents-md",
+      "n25",
+      "n53",
+      "llm-bench"
+    ]
+  },
+  {
+    "id": "holdout-029",
+    "query": "Tokenisierng",
+    "expected": []
+  },
+  {
+    "id": "holdout-030",
+    "query": "Gradint Boosting",
+    "expected": [
+      "n29"
+    ]
+  },
+  {
+    "id": "holdout-031",
+    "query": "Aktivierungsfunktin",
+    "expected": []
+  },
+  {
+    "id": "holdout-032",
+    "query": "Transaktonen",
+    "expected": [
+      "n10"
+    ]
+  },
+  {
+    "id": "holdout-033",
+    "query": "Konfidenzintervalll",
+    "expected": []
+  },
+  {
+    "id": "holdout-034",
+    "query": "Was bringt Weight Decay beim Training?",
+    "expected": [
+      "n44"
+    ]
+  },
+  {
+    "id": "holdout-035",
+    "query": "Nearest Neighbors für neue Tickets",
+    "expected": [
+      "n30"
+    ]
+  },
+  {
+    "id": "holdout-036",
+    "query": "Cloud API oder On-Premises betreiben",
+    "expected": [
+      "n58"
+    ]
+  },
+  {
+    "id": "holdout-037",
+    "query": "Was ändert die Batch Size bei gleicher Zahl von Epochen?",
+    "expected": [
+      "n42"
+    ]
+  },
+  {
+    "id": "holdout-038",
+    "query": "Angular Requests mit switchMap abbrechen",
+    "expected": [
+      "n8"
+    ]
+  },
+  {
+    "id": "holdout-039",
+    "query": "Batch",
+    "expected": [
+      "n42",
+      "n63",
+      "n43"
+    ]
+  },
+  {
+    "id": "holdout-040",
+    "query": "Versionierung",
+    "expected": [
+      "n91"
+    ]
+  },
+  {
+    "id": "holdout-041",
+    "query": "Tests",
+    "expected": [
+      "n77",
+      "n76",
+      "n78",
+      "migration",
+      "n89"
+    ]
+  },
+  {
+    "id": "holdout-042",
+    "query": "Gewichte",
+    "expected": [
+      "n42",
+      "n56",
+      "n38",
+      "n40",
+      "n61"
+    ]
+  },
+  {
+    "id": "holdout-043",
+    "query": "Monitoring",
+    "expected": []
+  },
+  {
+    "id": "holdout-044",
+    "query": "Wie lange ist mein Paket unterwegs?",
+    "expected": []
+  },
+  {
+    "id": "holdout-045",
+    "query": "Wo beantrage ich einen neuen Reisepass?",
+    "expected": []
+  },
+  {
+    "id": "holdout-046",
+    "query": "SQL Server Lizenzkosten",
+    "expected": [
+      "kontext"
+    ]
+  },
+  {
+    "id": "holdout-047",
+    "query": "Welche Version von Angular erscheint nächste Woche?",
+    "expected": []
+  },
+  {
+    "id": "holdout-048",
+    "query": "Wie richte ich die Zweifaktoranmeldung auf GitHub ein?",
+    "expected": [
+      "plattform",
+      "osws",
+      "tools"
+    ]
+  },
+  {
+    "id": "holdout-049",
+    "query": "Handbuch für meine Waschmaschine",
+    "expected": []
+  },
+  {
+    "id": "holdout-050",
+    "query": "Kann ich eine Word-Datei digital unterschreiben?",
+    "expected": []
+  },
+  {
+    "id": "probe-001",
+    "query": "Wie finde ich mit Git den Commit, ab dem ein Test fehlschlägt?",
+    "expected": []
+  },
+  {
+    "id": "probe-002",
+    "query": "Warum zeigt meine Angular-Suche manchmal die Antwort zur vorigen Eingabe an?",
+    "expected": [
+      "n8"
+    ]
+  },
+  {
+    "id": "probe-003",
+    "query": "Warum ist eine fehlende Antwortzeit etwas anderes als null Sekunden?",
+    "expected": []
+  },
+  {
+    "id": "probe-004",
+    "query": "Woran erkenne ich im Flamegraph, wo mein Programm Zeit verbringt?",
+    "expected": [
+      "n6"
+    ]
+  },
+  {
+    "id": "probe-005",
+    "query": "Was gehört in einen Bugreport zu einer falschen Modellantwort?",
+    "expected": []
+  },
+  {
+    "id": "probe-006",
+    "query": "Wie schreibe ich nach einem Ausfall auf, was sicher ist und was nur eine Vermutung?",
+    "expected": []
+  },
+  {
+    "id": "probe-007",
+    "query": "Wie verhindere ich, dass der Compiler meinen Java-Benchmark wegoptimiert?",
+    "expected": [
+      "n87"
+    ]
+  },
+  {
+    "id": "probe-008",
+    "query": "Welche Daten kenne ich beim Eingang eines Tickets überhaupt schon?",
+    "expected": [
+      "n32",
+      "n24"
+    ]
+  },
+  {
+    "id": "probe-009",
+    "query": "Ich will alle Punkte eines Bildes um denselben Winkel drehen",
+    "expected": []
+  },
+  {
+    "id": "probe-010",
+    "query": "Ich staple zehn lineare Schichten und könnte sie doch durch eine einzige ersetzen",
+    "expected": [
+      "n38"
+    ]
+  },
+  {
+    "id": "probe-011",
+    "query": "Ein Pronomen im Satz muss sich auf das richtige Wort beziehen",
+    "expected": []
+  },
+  {
+    "id": "probe-012",
+    "query": "Ein Bild erst durch einen engen Flaschenhals schicken und dann rekonstruieren",
+    "expected": []
+  },
+  {
+    "id": "probe-013",
+    "query": "Mit jedem weiteren Nutzer wächst die Warteschlange, obwohl kaum mehr Anfragen fertig werden",
+    "expected": [
+      "n88"
+    ]
+  },
+  {
+    "id": "probe-014",
+    "query": "Nach der Pause soll der Assistent wissen, welche Schritte er schon ausgeführt hat",
+    "expected": [
+      "n73"
+    ]
+  },
+  {
+    "id": "probe-015",
+    "query": "Der Bewerter bevorzugt immer die Antwort, die ich ihm zuerst zeige",
+    "expected": [
+      "n55"
+    ]
+  },
+  {
+    "id": "probe-016",
+    "query": "Seit dem Update suchen alle etwas anderes, ist die Qualität jetzt schlechter?",
+    "expected": []
+  },
+  {
+    "id": "probe-017",
+    "query": "Wie kann ich mit einem Feature Flag ein Release absichern?",
+    "expected": [
+      "n90"
+    ]
+  },
+  {
+    "id": "probe-018",
+    "query": "Wieso wird ein Snapshot Test bei jedem geänderten Komma rot?",
+    "expected": []
+  },
+  {
+    "id": "probe-019",
+    "query": "Statt des ganzen Modells nur kleine Adapter trainieren mit LoRA",
+    "expected": [
+      "n56"
+    ]
+  },
+  {
+    "id": "probe-020",
+    "query": "Warum kann ein approximativer Vektorindex einen guten Nachbarn bei der Nearest Neighbor Search übersehen?",
+    "expected": []
+  },
+  {
+    "id": "probe-021",
+    "query": "Autoencoder",
+    "expected": [
+      "n48"
+    ]
+  },
+  {
+    "id": "probe-022",
+    "query": "F1-Score",
+    "expected": [
+      "n36"
+    ]
+  },
+  {
+    "id": "probe-023",
+    "query": "Logistishe Regression",
+    "expected": []
+  },
+  {
+    "id": "probe-024",
+    "query": "Transfomer und Attention",
+    "expected": [
+      "n47"
+    ]
+  },
+  {
+    "id": "probe-025",
+    "query": "Wie exportiere ich meine Kontakte aus Outlook?",
+    "expected": []
+  },
+  {
+    "id": "probe-026",
+    "query": "Wie viel Speicher ist auf meinem Laptop noch frei?",
+    "expected": [
+      "vektoren",
+      "n72"
+    ]
+  },
+  {
+    "id": "probe-027",
+    "query": "Welcher Drucker unterstützt doppelseitigen Druck?",
+    "expected": []
+  },
+  {
+    "id": "probe-028",
+    "query": "Wo ändere ich das Passwort für mein WLAN?",
+    "expected": []
+  },
+  {
+    "id": "probe-029",
+    "query": "Wann kommt das nächste Update für meinen Browser?",
+    "expected": [
+      "mandanten"
+    ]
+  },
+  {
+    "id": "probe-030",
+    "query": "Wie übersetze ich eine PDF-Datei ins Italienische?",
+    "expected": []
+  },
+  {
+    "id": "transfer-001",
+    "query": "F1 Maß",
+    "expected": [
+      "n36"
+    ]
+  },
+  {
+    "id": "transfer-002",
+    "query": "kNN",
+    "expected": [
+      "n30"
+    ]
+  },
+  {
+    "id": "transfer-003",
+    "query": "Principal Component Analysis",
+    "expected": [
+      "n33"
+    ]
+  },
+  {
+    "id": "transfer-004",
+    "query": "Support Vector Machine",
+    "expected": [
+      "n30"
+    ]
+  },
+  {
+    "id": "transfer-005",
+    "query": "Faltungsnetz",
+    "expected": [
+      "n45"
+    ]
+  },
+  {
+    "id": "transfer-006",
+    "query": "Position Bias bei der Bewertung zweier Antworten",
+    "expected": []
+  },
+  {
+    "id": "transfer-007",
+    "query": "Lasso Regression",
+    "expected": []
+  },
+  {
+    "id": "transfer-008",
+    "query": "E2E Test",
+    "expected": [
+      "n76",
+      "migration",
+      "evals",
+      "kontext",
+      "n84"
+    ]
+  },
+  {
+    "id": "transfer-009",
+    "query": "Was sagt das 95th percentile bei der Latenz aus?",
+    "expected": []
+  },
+  {
+    "id": "transfer-010",
+    "query": "Wie kann ich mit einem Contract Test zwei Dienste absichern?",
+    "expected": [
+      "n77",
+      "n78",
+      "migration",
+      "agents-md",
+      "llm-bench"
+    ]
+  },
+  {
+    "id": "transfer-011",
+    "query": "Warum entscheidet bei fünf Nachbarn eine andere Klasse als bei einem?",
+    "expected": [
+      "n31",
+      "n30"
+    ]
+  },
+  {
+    "id": "transfer-012",
+    "query": "Wie bekomme ich einzelne Gewichte beim Training genau auf null?",
+    "expected": [
+      "n34",
+      "n41",
+      "n35",
+      "n44"
+    ]
+  },
+  {
+    "id": "transfer-013",
+    "query": "Wie viele langsame Anfragen verschieben den p95 bei hundert Messungen?",
+    "expected": []
+  },
+  {
+    "id": "transfer-014",
+    "query": "Warum ist die Richtung mit der größten Varianz für die Klassentrennung manchmal nutzlos?",
+    "expected": []
+  },
+  {
+    "id": "transfer-015",
+    "query": "Was sagt der Kehrwert des Rangs über meine Suche aus?",
+    "expected": [
+      "n81",
+      "tools"
+    ]
+  },
+  {
+    "id": "transfer-016",
+    "query": "Warum sollte ich dem Bewerter die Modellnamen verheimlichen?",
+    "expected": [
+      "n83"
+    ]
+  },
+  {
+    "id": "transfer-017",
+    "query": "Mein Prompt ist so voll, dass kein Platz mehr für die Ausgabe bleibt",
+    "expected": [
+      "kontext"
+    ]
+  },
+  {
+    "id": "transfer-018",
+    "query": "Aus zehn gemeldeten Vorfällen sind nur sechs echte Probleme",
+    "expected": [
+      "n36"
+    ]
+  },
+  {
+    "id": "transfer-019",
+    "query": "Der Test geht schon vor meiner Fehlerkorrektur durch",
+    "expected": []
+  },
+  {
+    "id": "transfer-020",
+    "query": "Ein Filter fährt Pixel für Pixel über ein Foto",
+    "expected": [
+      "n45"
+    ]
+  },
+  {
+    "id": "transfer-021",
+    "query": "Die Erfolgsquote sinkt allein durch einen anderen Mix an Supportfällen",
+    "expected": []
+  },
+  {
+    "id": "transfer-022",
+    "query": "Ich will beim Schreiben einer Antwort keine späteren Wörter sehen",
+    "expected": [
+      "llm-bench"
+    ]
+  },
+  {
+    "id": "transfer-023",
+    "query": "Regulrisierung mit L2",
+    "expected": [
+      "n35"
+    ]
+  },
+  {
+    "id": "transfer-024",
+    "query": "Hauptkomponentenanlyse",
+    "expected": [
+      "n33"
+    ]
+  },
+  {
+    "id": "transfer-025",
+    "query": "Wer hat das letzte F1 Rennen gewonnen?",
+    "expected": []
+  },
+  {
+    "id": "transfer-026",
+    "query": "Was bedeutet E18 bei meiner Spülmaschine?",
+    "expected": []
+  },
+  {
+    "id": "transfer-027",
+    "query": "Wie ändere ich das Limit meiner Kreditkarte?",
+    "expected": []
+  },
+  {
+    "id": "transfer-028",
+    "query": "Welche Kamera soll ich für Tieraufnahmen kaufen?",
+    "expected": []
+  },
+  {
+    "id": "transfer-029",
+    "query": "Wie kann ich eine gelöschte E-Mail wiederherstellen?",
+    "expected": []
+  },
+  {
+    "id": "transfer-030",
+    "query": "Welches Modell von meinem Handy unterstützt eSIM?",
+    "expected": []
+  },
+  {
+    "id": "final-Q22245680-de",
+    "query": "Feature-Engineering",
+    "expected": [
+      "n24"
+    ]
+  },
+  {
+    "id": "final-Q541014-de",
+    "query": "Kreuzvalidierungsverfahren",
+    "expected": []
+  },
+  {
+    "id": "final-Q541014-en",
+    "query": "cross-validation",
+    "expected": [
+      "n25"
+    ]
+  },
+  {
+    "id": "final-Q85776087-en",
+    "query": "leakage",
+    "expected": [
+      "n25"
+    ]
+  },
+  {
+    "id": "final-Q10861030-en",
+    "query": "linear regression",
+    "expected": [
+      "n26",
+      "n27",
+      "n37"
+    ]
+  },
+  {
+    "id": "final-Q1132755-en",
+    "query": "logistic regression model",
+    "expected": [
+      "n27",
+      "n37",
+      "n23"
+    ]
+  },
+  {
+    "id": "final-Q16766476-de",
+    "query": "lernen des Entscheidungsbaum",
+    "expected": [
+      "n29"
+    ]
+  },
+  {
+    "id": "final-Q16766476-en",
+    "query": "decision tree learning",
+    "expected": []
+  },
+  {
+    "id": "final-Q799897-de",
+    "query": "Bootstrap aggregating",
+    "expected": []
+  },
+  {
+    "id": "final-Q5591907-en",
+    "query": "gradient boosting",
+    "expected": [
+      "n29"
+    ]
+  },
+  {
+    "id": "final-Q23793561-de",
+    "query": "XGBoost",
+    "expected": [
+      "n29"
+    ]
+  },
+  {
+    "id": "final-Q1071612-de",
+    "query": "Nächste-Nachbarn-Klassifikation",
+    "expected": [
+      "n69",
+      "n32"
+    ]
+  },
+  {
+    "id": "final-Q1071612-en",
+    "query": "k-nearest neighbors algorithm",
+    "expected": [
+      "n30"
+    ]
+  },
+  {
+    "id": "final-Q812530-de",
+    "query": "naiver Bayes-Klassifikator",
+    "expected": [
+      "n31"
+    ]
+  },
+  {
+    "id": "final-Q812530-en",
+    "query": "naive Bayes classifier",
+    "expected": [
+      "n31"
+    ]
+  },
+  {
+    "id": "final-Q310401-de",
+    "query": "k-Means-Algorithmus",
+    "expected": [
+      "n32"
+    ]
+  },
+  {
+    "id": "final-Q310401-en",
+    "query": "k-means clustering",
+    "expected": [
+      "n32"
+    ]
+  },
+  {
+    "id": "final-Q2873-de",
+    "query": "Hauptkomponentenanalyse",
+    "expected": [
+      "n33"
+    ]
+  },
+  {
+    "id": "final-Q331309-de",
+    "query": "Überanpassung",
+    "expected": [
+      "n34"
+    ]
+  },
+  {
+    "id": "final-Q17003119-de",
+    "query": "Verzerrung-Varianz-Dilemma",
+    "expected": []
+  },
+  {
+    "id": "final-Q17003119-en",
+    "query": "bias–variance tradeoff",
+    "expected": [
+      "n34"
+    ]
+  },
+  {
+    "id": "final-Q2061913-de",
+    "query": "Regularisierung",
+    "expected": [
+      "n35",
+      "n37"
+    ]
+  },
+  {
+    "id": "final-Q2061913-en",
+    "query": "regularization",
+    "expected": []
+  },
+  {
+    "id": "final-Q106091291-de",
+    "query": "Ridge-Regression",
+    "expected": []
+  },
+  {
+    "id": "final-Q20789991-en",
+    "query": "lasso",
+    "expected": [
+      "n35"
+    ]
+  },
+  {
+    "id": "final-Q1744628-de",
+    "query": "Klassifikationsverfahren",
+    "expected": []
+  },
+  {
+    "id": "final-Q1744628-en",
+    "query": "statistical classification",
+    "expected": []
+  },
+  {
+    "id": "final-Q6975395-de",
+    "query": "F-Maß",
+    "expected": []
+  },
+  {
+    "id": "final-Q48996162-de",
+    "query": "Hyperparameteroptimierung",
+    "expected": []
+  },
+  {
+    "id": "final-Q48996162-en",
+    "query": "hyperparameter optimization",
+    "expected": []
+  },
+  {
+    "id": "final-Q2991667-de",
+    "query": "Mehrschicht-Perzeptron",
+    "expected": []
+  },
+  {
+    "id": "final-Q2991667-en",
+    "query": "multilayer perceptron",
+    "expected": []
+  },
+  {
+    "id": "final-Q4677469-de",
+    "query": "Aktivierungsfunktion",
+    "expected": []
+  },
+  {
+    "id": "final-Q4677469-en",
+    "query": "activation function",
+    "expected": []
+  },
+  {
+    "id": "final-Q798503-de",
+    "query": "Backpropagation",
+    "expected": [
+      "n40"
+    ]
+  },
+  {
+    "id": "final-Q1199743-de",
+    "query": "Gradientenverfahren",
+    "expected": []
+  },
+  {
+    "id": "final-Q65121812-en",
+    "query": "learning rate",
+    "expected": [
+      "n41",
+      "n29",
+      "n40",
+      "n91",
+      "n45"
+    ]
+  },
+  {
+    "id": "final-Q7617819-de",
+    "query": "Stochastisches Gradientenverfahren",
+    "expected": []
+  },
+  {
+    "id": "final-Q7617819-en",
+    "query": "stochastic gradient descent",
+    "expected": []
+  },
+  {
+    "id": "final-Q18358230-de",
+    "query": "Problem der verschwindenden Gradienten",
+    "expected": [
+      "n43",
+      "vektoren",
+      "mandanten"
+    ]
+  },
+  {
+    "id": "final-Q18358230-en",
+    "query": "vanishing gradient problem",
+    "expected": []
+  },
+  {
+    "id": "final-Q5326898-de",
+    "query": "Early Stopping",
+    "expected": [
+      "n44"
+    ]
+  },
+  {
+    "id": "final-Q17084460-de",
+    "query": "Convolutional Neural Network",
+    "expected": [
+      "n45"
+    ]
+  },
+  {
+    "id": "final-Q1457734-de",
+    "query": "Rückgekoppeltes Neuronales Netzwerk",
+    "expected": []
+  },
+  {
+    "id": "final-Q1457734-en",
+    "query": "recurrent neural network",
+    "expected": []
+  },
+  {
+    "id": "final-Q103701642-de",
+    "query": "Attention",
+    "expected": [
+      "n47"
+    ]
+  },
+  {
+    "id": "final-Q85810444-de",
+    "query": "Transformer",
+    "expected": [
+      "n47",
+      "n17"
+    ]
+  },
+  {
+    "id": "final-Q114617315-en",
+    "query": "diffusion model",
+    "expected": []
+  },
+  {
+    "id": "final-Q907375-de",
+    "query": "Modultest",
+    "expected": [
+      "n12",
+      "pii"
+    ]
+  },
+  {
+    "id": "final-Q907375-en",
+    "query": "unit testing",
+    "expected": []
+  },
+  {
+    "id": "final-Q782466-de",
+    "query": "Integrationstest",
+    "expected": [
+      "n76",
+      "mandanten",
+      "kontext"
+    ]
+  },
+  {
+    "id": "final-Q782466-en",
+    "query": "integration testing",
+    "expected": []
+  },
+  {
+    "id": "final-Q950250-de",
+    "query": "Testgetriebene Entwicklung",
+    "expected": []
+  },
+  {
+    "id": "final-Q950250-en",
+    "query": "test-driven development",
+    "expected": []
+  },
+  {
+    "id": "final-Q917415-de",
+    "query": "Regressionstest",
+    "expected": [
+      "n76",
+      "n79",
+      "n80",
+      "migration"
+    ]
+  },
+  {
+    "id": "final-Q917415-en",
+    "query": "regression testing",
+    "expected": []
+  },
+  {
+    "id": "final-Q11319265-en",
+    "query": "test double",
+    "expected": [
+      "n77"
+    ]
+  },
+  {
+    "id": "final-Q582253-de",
+    "query": "Mock-Objekt",
+    "expected": []
+  },
+  {
+    "id": "final-Q582253-en",
+    "query": "mock object",
+    "expected": []
+  },
+  {
+    "id": "final-Q1189053-de",
+    "query": "Fuzzing",
+    "expected": [
+      "n79"
+    ]
+  },
+  {
+    "id": "final-Q3853443-en",
+    "query": "mean reciprocal rank",
+    "expected": [
+      "n67"
+    ]
+  },
+  {
+    "id": "final-Q816747-de",
+    "query": "Benchmark",
+    "expected": [
+      "n87",
+      "n76",
+      "n77",
+      "n78",
+      "n79"
+    ]
+  },
+  {
+    "id": "final-Q1771903-de",
+    "query": "Latenz",
+    "expected": [
+      "n86",
+      "tracing",
+      "n88",
+      "n69",
+      "tools"
+    ]
+  },
+  {
+    "id": "final-Q1771903-en",
+    "query": "latency",
+    "expected": [
+      "n86",
+      "tracing",
+      "n88",
+      "n69",
+      "tools"
+    ]
+  },
+  {
+    "id": "final-Q1383412-de",
+    "query": "Durchsatz",
+    "expected": [
+      "n86",
+      "n88",
+      "n63"
+    ]
+  },
+  {
+    "id": "final-Q1383412-en",
+    "query": "throughput",
+    "expected": [
+      "n86",
+      "n88",
+      "n63"
+    ]
+  },
+  {
+    "id": "final-Q2913954-de",
+    "query": "Perzentil",
+    "expected": [
+      "n86"
+    ]
+  },
+  {
+    "id": "final-Q2913954-en",
+    "query": "percentile",
+    "expected": [
+      "n86"
+    ]
+  },
+  {
+    "id": "final-Q7987-de",
+    "query": "Computermaus",
+    "expected": []
+  },
+  {
+    "id": "final-Q7987-en",
+    "query": "computer mouse",
+    "expected": []
+  },
+  {
+    "id": "final-Q95474715-de",
+    "query": "Tintenstrahldruck",
+    "expected": []
+  },
+  {
+    "id": "final-Q95474715-en",
+    "query": "inkjet printing",
+    "expected": []
+  },
+  {
+    "id": "final-Q67972035-en",
+    "query": "laser printing",
+    "expected": []
+  },
+  {
+    "id": "final-Q6398237-de",
+    "query": "Tastatur-Technologie",
+    "expected": []
+  },
+  {
+    "id": "final-Q6398237-en",
+    "query": "keyboard technology",
+    "expected": []
+  },
+  {
+    "id": "final-Q1647694-de",
+    "query": "USB-Stick",
+    "expected": []
+  },
+  {
+    "id": "final-Q1647694-en",
+    "query": "USB flash drive",
+    "expected": []
+  },
+  {
+    "id": "final-Q4343-de",
+    "query": "Soundkarte",
+    "expected": []
+  },
+  {
+    "id": "final-Q4343-en",
+    "query": "sound card",
+    "expected": []
+  },
+  {
+    "id": "final-Q125171-de",
+    "query": "Flachbildschirm",
+    "expected": []
+  },
+  {
+    "id": "final-Q125171-en",
+    "query": "flat-panel display",
+    "expected": []
+  },
+  {
+    "id": "final-Q29576-de",
+    "query": "Webcam",
+    "expected": []
+  },
+  {
+    "id": "final-Q4503-de",
+    "query": "Switch",
+    "expected": [
+      "n8"
+    ]
+  },
+  {
+    "id": "final-Q4503-en",
+    "query": "network switch",
+    "expected": []
+  },
+  {
+    "id": "final-Q4492-de",
+    "query": "optisches Laufwerk",
+    "expected": []
+  },
+  {
+    "id": "final-Q4492-en",
+    "query": "optical disc drive",
+    "expected": []
+  },
+  {
+    "id": "final-Q20140-de",
+    "query": "Trackball",
+    "expected": []
+  },
+  {
+    "id": "final-Q20137-de",
+    "query": "Touchpad",
+    "expected": []
+  }
+]

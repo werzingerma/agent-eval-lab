@@ -1,0 +1,22 @@
+version: 1
+id: wiki-search-001
+title: Alternative Schreibweisen bei leeren Trefferlisten
+suite: wiki-search
+category: bugfix
+repository: werzingerma/wiki-search
+commit: a14679399d091b5d96b7a030923a729b9dffc5d4
+evaluator: wiki-alias-v1
+timeout_seconds: 30
+totals:
+  contract: 12
+  regression: 298
+expected_failures:
+  noop:
+    contract: [example, whitespace, knn, cnn, home-limit, pca]
+    regression: [probe-022, transfer-001, transfer-002, transfer-003, transfer-004, transfer-005, transfer-008]
+  partial:
+    contract: [whitespace, knn, cnn, home-limit, pca]
+    regression: [transfer-001, transfer-002, transfer-003, transfer-004, transfer-005, transfer-008]
+  reference:
+    contract: []
+    regression: []

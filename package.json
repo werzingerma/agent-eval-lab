@@ -1,0 +1,10 @@
+{
+  "name": "agent-eval-lab",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.15.0" },
+  "dependencies": {
+    "@orama/stemmers": "3.1.18",
+    "minisearch": "7.2.0"
+  }
+}

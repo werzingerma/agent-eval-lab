@@ -1,0 +1,14 @@
+[
+  {"id":"example","query":"F1-Score","alias":"F1"},
+  {"id":"whitespace","query":"  f1-SCORE  ","alias":"F1"},
+  {"id":"knn","query":"kNN","alias":"k-NN"},
+  {"id":"cnn","query":"Faltungsnetz","alias":"CNN"},
+  {"id":"home-limit","query":"E2E Test","profile":"home","alias":"End-to-End-Test"},
+  {"id":"pca","query":"Principal Component Analysis","alias":"PCA"},
+  {"id":"keep-order","query":"F1-Score","before":["n81","n36"]},
+  {"id":"unknown-code","query":"E18"},
+  {"id":"embedded-code","query":"E17 F1-Score"},
+  {"id":"negation","query":"kein Faltungsnetz"},
+  {"id":"blank","query":"  "},
+  {"id":"missing-target","query":"F1-Score","emptyIndex":true}
+]
