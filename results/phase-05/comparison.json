@@ -1,0 +1,479 @@
+{
+  "run": "https://github.com/werzingerma/agent-eval-lab/actions/runs/51346917154",
+  "commit": "63a93ad897845e3ac3320258cb187ded66f34d40",
+  "models": [
+    {
+      "artifact_id": 17669060849,
+      "started": "2026-12-23T13:44:41.714757+00:00",
+      "image": "sha256:3aa087a79b9a6b32352521ea3a6aa8be0eadaa57b8824566e42a2d079932bed2",
+      "python": "3.13.18",
+      "trials": [
+        {
+          "strategy": "direct",
+          "outcome": "failed",
+          "elapsed_ms": 9435,
+          "input_tokens": 434,
+          "output_tokens": 93,
+          "files": [],
+          "repairs": 0,
+          "drafts": [
+            "fb1dd8a49158a3db9058871d602a5dc50ea08b3ebdac91cc50ae74191bef7ee2"
+          ],
+          "candidate_error": null,
+          "errors": [],
+          "pattern": "A",
+          "feedback": [],
+          "checks": {
+            "contract": {
+              "passed": 1,
+              "total": 12,
+              "failed": [
+                "example",
+                "whitespace",
+                "knn",
+                "cnn",
+                "home-limit",
+                "pca",
+                "unknown-code",
+                "embedded-code",
+                "negation",
+                "blank",
+                "missing-target"
+              ]
+            },
+            "regression": {
+              "passed": 291,
+              "total": 298,
+              "failed": [
+                "probe-022",
+                "transfer-001",
+                "transfer-002",
+                "transfer-003",
+                "transfer-004",
+                "transfer-005",
+                "transfer-008"
+              ]
+            }
+          }
+        },
+        {
+          "strategy": "inspect",
+          "outcome": "failed",
+          "elapsed_ms": 4184,
+          "input_tokens": 1127,
+          "output_tokens": 66,
+          "files": [
+            "src/search.js"
+          ],
+          "repairs": 0,
+          "drafts": [
+            "dd15218a73f970fc94d86c0033bedb2597e29aedcef77fa701c50727b344ff94"
+          ],
+          "candidate_error": "SyntaxError: Identifier 'completeEmpty' has already been declared",
+          "errors": [],
+          "pattern": "A",
+          "feedback": [],
+          "checks": null
+        },
+        {
+          "strategy": "feedback",
+          "outcome": "failed",
+          "elapsed_ms": 16290,
+          "input_tokens": 3916,
+          "output_tokens": 232,
+          "files": [
+            "src/german.js"
+          ],
+          "repairs": 1,
+          "drafts": [
+            "99289ae926d9c0bc44f06ad5065d085e260a62ebc14760bc747c8059cb78e585",
+            "8680eef0b91656f59a3bae71b373d8f27c30d45c9ef9b1aa78d7ef0eb8d04169"
+          ],
+          "candidate_error": "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/lab/work/src/profiles.js' imported from /lab/work/src/release.js",
+          "errors": [],
+          "pattern": "A → B",
+          "feedback": [
+            "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/lab/work/src/profiles.js' imported from /lab/work/src/release.js"
+          ],
+          "checks": null
+        },
+        {
+          "strategy": "iterate",
+          "outcome": "failed",
+          "elapsed_ms": 24449,
+          "input_tokens": 8346,
+          "output_tokens": 450,
+          "files": [
+            "src/german.js"
+          ],
+          "repairs": 3,
+          "drafts": [
+            "99289ae926d9c0bc44f06ad5065d085e260a62ebc14760bc747c8059cb78e585",
+            "8680eef0b91656f59a3bae71b373d8f27c30d45c9ef9b1aa78d7ef0eb8d04169",
+            "99289ae926d9c0bc44f06ad5065d085e260a62ebc14760bc747c8059cb78e585",
+            "8680eef0b91656f59a3bae71b373d8f27c30d45c9ef9b1aa78d7ef0eb8d04169"
+          ],
+          "candidate_error": "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/lab/work/src/profiles.js' imported from /lab/work/src/release.js",
+          "errors": [],
+          "pattern": "A → B → A → B",
+          "feedback": [
+            "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/lab/work/src/profiles.js' imported from /lab/work/src/release.js",
+            "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/lab/work/src/profiles.js' imported from /lab/work/src/release.js",
+            "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/lab/work/src/profiles.js' imported from /lab/work/src/release.js"
+          ],
+          "checks": null
+        },
+        {
+          "strategy": "plan",
+          "outcome": "failed",
+          "elapsed_ms": 22568,
+          "input_tokens": 10138,
+          "output_tokens": 339,
+          "files": [
+            "src/german.js"
+          ],
+          "repairs": 3,
+          "drafts": [
+            "b236e187e2628aded2ed053b0d9bdc5146c2b1d4d510166f640601cc402bccf9",
+            "b236e187e2628aded2ed053b0d9bdc5146c2b1d4d510166f640601cc402bccf9",
+            "b236e187e2628aded2ed053b0d9bdc5146c2b1d4d510166f640601cc402bccf9",
+            "b236e187e2628aded2ed053b0d9bdc5146c2b1d4d510166f640601cc402bccf9"
+          ],
+          "candidate_error": "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/lab/work/src/german' imported from /lab/work/src/release.js",
+          "errors": [],
+          "pattern": "A → A → A → A",
+          "feedback": [
+            "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/lab/work/src/german' imported from /lab/work/src/release.js",
+            "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/lab/work/src/german' imported from /lab/work/src/release.js",
+            "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/lab/work/src/german' imported from /lab/work/src/release.js"
+          ],
+          "checks": null
+        }
+      ],
+      "name": "qwen2.5-coder:1.5b",
+      "digest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+      "agent_seconds": 600,
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1536
+      },
+      "node": "v22.24.0",
+      "timeout_seconds": 30,
+      "limits": {
+        "cpus": 1.0,
+        "memory_mb": 256,
+        "pids": 64
+      }
+    },
+    {
+      "artifact_id": 17668796741,
+      "started": "2026-12-23T13:45:00.240862+00:00",
+      "image": "sha256:4e0118189a72d9983b07aab11e8b74f08f9bcd7636c8b08c9f2210bb743269fe",
+      "python": "3.13.18",
+      "trials": [
+        {
+          "strategy": "direct",
+          "outcome": "failed",
+          "elapsed_ms": 24170,
+          "input_tokens": 434,
+          "output_tokens": 105,
+          "files": [],
+          "repairs": 0,
+          "drafts": [
+            "fc838ab97704cbfb6bd18afd2e516f1ad563df2fff36c3041c5806d8472995fb"
+          ],
+          "candidate_error": "TypeError [ERR_IMPORT_ATTRIBUTE_MISSING]: Module \"file:///lab/work/data/expansion.json\" needs an import attribute of \"type: json\"",
+          "errors": [],
+          "pattern": "A",
+          "feedback": [],
+          "checks": null
+        },
+        {
+          "strategy": "inspect",
+          "outcome": "failed",
+          "elapsed_ms": 22880,
+          "input_tokens": 1212,
+          "output_tokens": 168,
+          "files": [
+            "data/expansion.json"
+          ],
+          "repairs": 0,
+          "drafts": [
+            "0c606a67f530b632cbf90a2821a4c0328df2e16d626bd7a139c576d5ef2acf02"
+          ],
+          "candidate_error": "TypeError [ERR_IMPORT_ATTRIBUTE_MISSING]: Module \"file:///lab/work/data/expansion.json\" needs an import attribute of \"type: json\"",
+          "errors": [],
+          "pattern": "A",
+          "feedback": [],
+          "checks": null
+        },
+        {
+          "strategy": "feedback",
+          "outcome": "failed",
+          "elapsed_ms": 31072,
+          "input_tokens": 2259,
+          "output_tokens": 265,
+          "files": [
+            "data/expansion.json"
+          ],
+          "repairs": 1,
+          "drafts": [
+            "6d0aac324dff0e4529abc02ebfb3edf6a18137745b3825d37b99840ab11e8e7f",
+            "f543cc133ea9d0bd0c958271b73b9828768f651a089baea06993f482ca22dced"
+          ],
+          "candidate_error": "TypeError: Cannot read properties of undefined (reading 'find')",
+          "errors": [],
+          "pattern": "A → B",
+          "feedback": [
+            "TypeError [ERR_IMPORT_ATTRIBUTE_MISSING]: Module \"file:///lab/work/data/expansion.json\" needs an import attribute of \"type: json\""
+          ],
+          "checks": null
+        },
+        {
+          "strategy": "iterate",
+          "outcome": "failed",
+          "elapsed_ms": 53845,
+          "input_tokens": 5083,
+          "output_tokens": 563,
+          "files": [
+            "data/expansion.json"
+          ],
+          "repairs": 3,
+          "drafts": [
+            "6d0aac324dff0e4529abc02ebfb3edf6a18137745b3825d37b99840ab11e8e7f",
+            "f543cc133ea9d0bd0c958271b73b9828768f651a089baea06993f482ca22dced",
+            "7a279d806e0ff164a961df6842dbde85e49a05b34d61d80f200f13ac223e5af5",
+            "7a279d806e0ff164a961df6842dbde85e49a05b34d61d80f200f13ac223e5af5"
+          ],
+          "candidate_error": null,
+          "errors": [],
+          "pattern": "A → B → C → C",
+          "feedback": [
+            "TypeError [ERR_IMPORT_ATTRIBUTE_MISSING]: Module \"file:///lab/work/data/expansion.json\" needs an import attribute of \"type: json\"",
+            "TypeError: Cannot read properties of undefined (reading 'find')",
+            "Expected hits and alternative F1 for F1-Score"
+          ],
+          "checks": {
+            "contract": {
+              "passed": 6,
+              "total": 12,
+              "failed": [
+                "example",
+                "whitespace",
+                "knn",
+                "cnn",
+                "home-limit",
+                "pca"
+              ]
+            },
+            "regression": {
+              "passed": 291,
+              "total": 298,
+              "failed": [
+                "probe-022",
+                "transfer-001",
+                "transfer-002",
+                "transfer-003",
+                "transfer-004",
+                "transfer-005",
+                "transfer-008"
+              ]
+            }
+          }
+        },
+        {
+          "strategy": "plan",
+          "outcome": "failed",
+          "elapsed_ms": 59618,
+          "input_tokens": 6079,
+          "output_tokens": 586,
+          "files": [
+            "data/expansion.json"
+          ],
+          "repairs": 3,
+          "drafts": [
+            "4127a6e6edf4f2bc75942702242a233ee76e7b00d5fa2452f3914cea27dff896",
+            "4127a6e6edf4f2bc75942702242a233ee76e7b00d5fa2452f3914cea27dff896",
+            "4127a6e6edf4f2bc75942702242a233ee76e7b00d5fa2452f3914cea27dff896",
+            "4127a6e6edf4f2bc75942702242a233ee76e7b00d5fa2452f3914cea27dff896"
+          ],
+          "candidate_error": "SyntaxError: Unexpected token '{'",
+          "errors": [],
+          "pattern": "A → A → A → A",
+          "feedback": [
+            "SyntaxError: Unexpected token '{'",
+            "SyntaxError: Unexpected token '{'",
+            "SyntaxError: Unexpected token '{'"
+          ],
+          "checks": null
+        }
+      ],
+      "name": "qwen2.5-coder:3b",
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "agent_seconds": 600,
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1536
+      },
+      "node": "v22.24.0",
+      "timeout_seconds": 30,
+      "limits": {
+        "cpus": 1.0,
+        "memory_mb": 256,
+        "pids": 64
+      }
+    },
+    {
+      "artifact_id": 17668994055,
+      "started": "2026-12-23T13:44:51.508410+00:00",
+      "image": "sha256:e31c7ae8721623314a9212d393ffe33eec986c8a4e16229e453a846010716a26",
+      "python": "3.13.18",
+      "trials": [
+        {
+          "strategy": "direct",
+          "outcome": "failed",
+          "elapsed_ms": 27209,
+          "input_tokens": 434,
+          "output_tokens": 157,
+          "files": [],
+          "repairs": 0,
+          "drafts": [
+            "16877e83b68d4ddbad3eec8adcc4b6380d794d6ad0c3bb31082ff0d3c833efc5"
+          ],
+          "candidate_error": "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/lab/work/src/keyword-search.js' imported from /lab/work/src/release.js",
+          "errors": [],
+          "pattern": "A",
+          "feedback": [],
+          "checks": null
+        },
+        {
+          "strategy": "inspect",
+          "outcome": "failed",
+          "elapsed_ms": 57728,
+          "input_tokens": 2778,
+          "output_tokens": 254,
+          "files": [
+            "src/keyword.js",
+            "src/search.js",
+            "data/expansion.json"
+          ],
+          "repairs": 0,
+          "drafts": [
+            "6eb3c86f7efca7127da7735cd50ecc5942ff2c79c6e08cec1484681ef79978f3"
+          ],
+          "candidate_error": "TypeError [ERR_IMPORT_ATTRIBUTE_MISSING]: Module \"file:///lab/work/data/expansion.json\" needs an import attribute of \"type: json\"",
+          "errors": [],
+          "pattern": "A",
+          "feedback": [],
+          "checks": null
+        },
+        {
+          "strategy": "feedback",
+          "outcome": "failed",
+          "elapsed_ms": 104667,
+          "input_tokens": 5539,
+          "output_tokens": 573,
+          "files": [
+            "src/keyword.js",
+            "src/search.js",
+            "data/expansion.json"
+          ],
+          "repairs": 1,
+          "drafts": [
+            "38d51ee25b078b6975e50f6ff3bf5f0b79a29d85e21b7afd876a0c5085d9e35d",
+            "b461096c390331b4903ae3b8b3e50267591e82942d91267b4b0dd11978fe0272"
+          ],
+          "candidate_error": "SyntaxError: Unexpected token '{'",
+          "errors": [],
+          "pattern": "A → B",
+          "feedback": [
+            "TypeError [ERR_IMPORT_ATTRIBUTE_MISSING]: Module \"file:///lab/work/data/expansion.json\" needs an import attribute of \"type: json\""
+          ],
+          "checks": null
+        },
+        {
+          "strategy": "iterate",
+          "outcome": "failed",
+          "elapsed_ms": 176786,
+          "input_tokens": 12198,
+          "output_tokens": 1127,
+          "files": [
+            "src/keyword.js",
+            "src/search.js",
+            "data/expansion.json"
+          ],
+          "repairs": 3,
+          "drafts": [
+            "38d51ee25b078b6975e50f6ff3bf5f0b79a29d85e21b7afd876a0c5085d9e35d",
+            "b461096c390331b4903ae3b8b3e50267591e82942d91267b4b0dd11978fe0272",
+            "b461096c390331b4903ae3b8b3e50267591e82942d91267b4b0dd11978fe0272",
+            "b461096c390331b4903ae3b8b3e50267591e82942d91267b4b0dd11978fe0272"
+          ],
+          "candidate_error": "SyntaxError: Unexpected token '{'",
+          "errors": [],
+          "pattern": "A → B → B → B",
+          "feedback": [
+            "TypeError [ERR_IMPORT_ATTRIBUTE_MISSING]: Module \"file:///lab/work/data/expansion.json\" needs an import attribute of \"type: json\"",
+            "SyntaxError: Unexpected token '{'",
+            "SyntaxError: Unexpected token '{'"
+          ],
+          "checks": null
+        },
+        {
+          "strategy": "plan",
+          "outcome": "failed",
+          "elapsed_ms": 158691,
+          "input_tokens": 14453,
+          "output_tokens": 946,
+          "files": [
+            "src/keyword.js",
+            "src/search.js",
+            "data/expansion.json"
+          ],
+          "repairs": 3,
+          "drafts": [
+            "9135dfbf96b9cea6c1a861dfcdb5133ca6bc4e0c5850adecf22398f00795d6f8",
+            "1bc4588fc7c3ea6f97a675f9adfd4dbd075ef8de9deca7fda7b4589c548d4862",
+            "1bc4588fc7c3ea6f97a675f9adfd4dbd075ef8de9deca7fda7b4589c548d4862",
+            "1bc4588fc7c3ea6f97a675f9adfd4dbd075ef8de9deca7fda7b4589c548d4862"
+          ],
+          "candidate_error": "SyntaxError: Unexpected token ':'",
+          "errors": [],
+          "pattern": "A → B → B → B",
+          "feedback": [
+            "TypeError [ERR_IMPORT_ATTRIBUTE_MISSING]: Module \"file:///lab/work/data/expansion.json\" needs an import attribute of \"type: json\"",
+            "SyntaxError: Unexpected token ':'",
+            "SyntaxError: Unexpected token ':'"
+          ],
+          "checks": null
+        }
+      ],
+      "name": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "agent_seconds": 600,
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1536
+      },
+      "node": "v22.24.0",
+      "timeout_seconds": 30,
+      "limits": {
+        "cpus": 1.0,
+        "memory_mb": 256,
+        "pids": 64
+      }
+    }
+  ],
+  "task": {
+    "id": "wiki-search-001",
+    "snapshot": "c768847086788771fd0d598bbe4f57f4b9b3dc08b76e6a24bbe893b421fe61e9",
+    "prompt_sha256": "02f88bf9990b45864dedf1dcfd3636704fa6c0ca4322e53a74c8b93acc1c28e3",
+    "checks_sha256": "4e7e0b34fa09656005cdd35bcc41e2e9ce4577826ee2b34f35e92eb703d10637"
+  }
+}

@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from agentlab.benchmark import summarize, usage
+from agentlab.benchmark import draft_pattern, summarize, usage
 from agentlab.cli import app
 from agentlab.ollama import Ollama
 
@@ -122,3 +122,9 @@ def test_interrupted_trace_never_reports_partial_token_total(tmp_path):
         encoding="utf-8",
     )
     assert usage(trace)["output_tokens"] is None
+
+
+def test_draft_pattern_distinguishes_cycles_from_unchanged_submissions():
+    assert draft_pattern(["one", "two", "one", "two"]) == "A → B → A → B"
+    assert draft_pattern(["x", "x", "y", "z"]) == "A → A → B → C"
+    assert draft_pattern([]) == ""

@@ -81,6 +81,12 @@ def summarize(rows: list[dict]) -> dict:
     }
 
 
+def draft_pattern(drafts: list[str]) -> str:
+    """Assign the same letter to byte-identical submissions within one trial."""
+    labels = {digest: chr(ord("A") + i) for i, digest in enumerate(dict.fromkeys(drafts))}
+    return " → ".join(labels[digest] for digest in drafts)
+
+
 def markdown(data: dict) -> str:
     lines = [
         "# Vergleich der Modelle und Strategien",
@@ -106,6 +112,12 @@ def markdown(data: dict) -> str:
             f"| `{name}` | {strategy} | {score} | {info['scored']} | {info['errors']} | {duration} | {inputs} | {outputs} | {info['repairs']} |"
         )
         details += [f"### {name} · {strategy}", ""]
+        for row in model["trials"]:
+            if len(row["drafts"]) > 1:
+                pattern = draft_pattern(row["drafts"])
+                details.append(
+                    f"- Entwürfe für `{row['task']}`, Versuch {row['attempt']} · {pattern}"
+                )
         for kind, count in list(info["failures"].items())[:5]:
             details.append(f"- {count} × `{kind}`")
         if info["attempts"]:
@@ -114,8 +126,9 @@ def markdown(data: dict) -> str:
         "",
         (
             "Dauer und Tokenzahlen sind Mediane pro ausgewertetem Versuch. "
-            "Unter Testwerte stehen die Versuche mit vollständigen Ergebnissen beider Testgruppen. "
+            "Die Spalte Testwerte zählt Versuche mit vollständigen Ergebnissen beider Testgruppen. "
             "Jeder weitere Entwurf nach dem ersten zählt als Korrektur. "
+            "Gleiche Buchstaben markieren identische Entwürfe innerhalb eines Versuchs. "
             "Lauffehler stehen separat. Ein Fehler im abgegebenen Code zählt als ungelöst."
         ),
         "",

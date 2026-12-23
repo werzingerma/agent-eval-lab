@@ -160,6 +160,8 @@ Temperatur 0 und Seed 42 bleiben für beide Runden gleich. So kann ich prüfen, 
 
 ## Phase 05 · Was bringt ein weiterer Versuch?
 
+**[Zum Strategievergleich mit allen 15 Abgaben](results/phase-05/README.md)** · Bei 13 von 21 Korrekturen hat das Modell eine Fassung wiederholt, die es im selben Versuch schon einmal geschrieben hatte.
+
 In Phase 04 hat jedes Modell den Fehlerbericht zu „F1-Score“ bekommen und durfte einmal nachbessern. Am Ende hatte ich drei kaputte Lösungen. Aber waren die ersten Entwürfe vielleicht besser? Und was passiert, wenn ich das Modell nach dem zweiten Fehler weiterarbeiten lasse?
 
 | Strategie | Was vor der Abgabe passiert | Max. Entwürfe |
@@ -171,6 +173,8 @@ In Phase 04 hat jedes Modell den Fehlerbericht zu „F1-Score“ bekommen und du
 | `plan` | Wie bei `iterate`, zusätzlich schreibt das Modell vor dem ersten Entwurf bis zu drei kurze Umsetzungsschritte auf. | 4 |
 
 Bei `inspect` und `feedback` vergleiche ich zuerst die Prüfsummen der ersten Entwürfe. Stimmen sie überein, zeigen mir die Unterschiede zwischen den beiden abgegebenen Patches, was sich nach der Fehlermeldung geändert hat. In der JSON-Auswertung stehen die Prüfsummen unter `drafts` und die Ergebnisse des öffentlichen Beispiels unter `previews`.
+
+Im Vergleichsbericht steht zum Beispiel **A → B → A → B**. Das bedeutet, dass der dritte Entwurf wieder mit dem ersten übereinstimmt und der vierte mit dem zweiten. Die Buchstaben beginnen bei jedem Versuch von vorn.
 
 Sobald das Beispiel klappt, endet die Korrekturschleife. Das kann zu früh sein. Die Teillösung aus Phase 01 schafft „F1-Score“ und fällt bei „  f1-SCORE  “ durch. Im [Docker-Test](tests/test_docker.py) lasse ich deshalb nach einer kaputten ersten Fassung genau diese Teillösung abgeben. Der Agent soll aufhören, obwohl erst sieben der zwölf Verhaltensprüfungen bestehen. Die Ergebnisse der vollständigen Prüfung bekommt er erst gar nicht in den Chat.
 
