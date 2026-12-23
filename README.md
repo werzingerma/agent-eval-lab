@@ -130,6 +130,8 @@ Für diesen Versuch habe ich die Dateibeschreibungen ergänzt und gleichzeitig d
 
 ## Phase 04 · Drei Modelle, dieselbe Aufgabe
 
+**[Zum ersten Vergleich mit allen sechs Messungen](results/phase-04/README.md)** · Jedes Modell hat in beiden Runden denselben Patch abgegeben. Die Fehler reichen vom falschen Importpfad bis zum Zugriff auf das Wörterbuch.
+
 Wenn Qwen2.5-Coder an einer Stelle hängen bleibt, an der die allgemeine Variante weiterkommt, möchte ich wissen, welche Dateien sich die beiden vorher angesehen haben. Deshalb liegen die Schritte und der abgegebene Patch direkt neben dem Vergleich. Die kleinere Coder-Variante nehme ich dazu, weil ich wissen will, ob mir für diese Aufgabe auch ein kleineres Modell reicht.
 
 Für den [Workflow auf GitHub](https://github.com/werzingerma/agent-eval-lab/actions/workflows/model.yml) wähle ich unter **Run workflow** den Modus **benchmark**. Der Modus **single** startet weiter den Einzelversuch aus Phase 03. Lokal verwende ich dieselbe Python-Umgebung und dasselbe Docker-Image wie dort.
@@ -152,7 +154,7 @@ In `runs/<Lauf>/comparison.md` stehen die Ergebnisse nebeneinander. Über den Ei
 - **Gelöst** zählt die vollständig gelösten Aufgaben unter den auswertbaren Versuchen. Ein Absturz im Lösungscode zählt als ungelöst. Ein Ausfall des Modellservers steht separat unter **Lauffehler**. Deshalb prüfe ich zuerst, wie viele Versuche überhaupt ausgewertet werden konnten.
 - **Dauer** läuft von der ersten Modellanfrage bis zur abgeschlossenen Bewertung, einschließlich eines möglichen Ladens des Modells. Die Downloads sind vorher fertig. Auf GitHub laufen alle Versuche nacheinander auf derselben Maschine.
 - **Eingabe und Ausgabe** sind die von Ollama gemeldeten Tokenzahlen, je Versuch über alle Antworten summiert. Ein zweiter Entwurf kostet also auch noch einmal Eingabetokens. Für Zeit und Tokens zeigt die Übersicht den Median. Bei zwei Werten ist das genau die Mitte.
-- **Korrekturen** zählt abgegebene zweite Entwürfe. Ob die Änderung geholfen hat, sehe ich erst am Ergebnis. Die vollständigen Tests laufen ausschließlich nach der letzten Abgabe.
+- **Korrekturen** gibt an, wie oft das Modell einen zweiten Entwurf abgegeben hat. Ob die Änderung geholfen hat, sehe ich erst am Ergebnis. Die vollständigen Tests laufen ausschließlich nach der letzten Abgabe.
 
 Temperatur 0 und Seed 42 bleiben für beide Runden gleich. So kann ich prüfen, ob dieselbe Aufgabe beim nächsten Durchgang wieder am selben Fehler scheitert. Für Aussagen über andere Projekte fehlen mir hier noch weitere Aufgaben.
 

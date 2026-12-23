@@ -1,0 +1,321 @@
+{
+  "suite": "wiki-search",
+  "started": "2026-12-23T13:33:25.851040+00:00",
+  "runtime": "docker",
+  "image": "sha256:0bff22ddb30848c1e5c623c6376575699c25096ba455a651653c65538db96006",
+  "python": "3.13.18",
+  "schema": 1,
+  "repeat": 2,
+  "completed": 6,
+  "planned": 6,
+  "models": [
+    {
+      "name": "qwen2.5-coder:1.5b",
+      "digest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+      "folder": "model-01",
+      "agent_seconds": 600,
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1536
+      },
+      "summary": {
+        "attempts": 2,
+        "evaluated": 2,
+        "errors": 0,
+        "solved": 0,
+        "solve_rate": 0.0,
+        "median_ms": 17361.5,
+        "median_input_tokens": 2087.0,
+        "median_output_tokens": 256.0,
+        "repairs": 2,
+        "failures": {
+          "Error": 2
+        }
+      },
+      "trials": [
+        {
+          "task": "wiki-search-001",
+          "commit": "a14679399d091b5d96b7a030923a729b9dffc5d4",
+          "snapshot": {
+            "source": "fixture",
+            "sha256": "c768847086788771fd0d598bbe4f57f4b9b3dc08b76e6a24bbe893b421fe61e9"
+          },
+          "timeout_seconds": 30,
+          "limits": {
+            "cpus": 1.0,
+            "memory_mb": 256,
+            "pids": 64
+          },
+          "agent": "ollama",
+          "attempt": 1,
+          "patch": "wiki-search-001-ollama-001.patch",
+          "checks": null,
+          "outcome": "failed",
+          "errors": [],
+          "trace": "wiki-search-001-ollama-001.jsonl",
+          "node": "v22.24.0",
+          "candidate_error": "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/lab/work/profiles' imported from /lab/work/src/release.js",
+          "elapsed_ms": 20801,
+          "input_tokens": 2087,
+          "output_tokens": 256,
+          "repairs": 1,
+          "files": [
+            "src/search.js"
+          ]
+        },
+        {
+          "task": "wiki-search-001",
+          "commit": "a14679399d091b5d96b7a030923a729b9dffc5d4",
+          "snapshot": {
+            "source": "fixture",
+            "sha256": "c768847086788771fd0d598bbe4f57f4b9b3dc08b76e6a24bbe893b421fe61e9"
+          },
+          "timeout_seconds": 30,
+          "limits": {
+            "cpus": 1.0,
+            "memory_mb": 256,
+            "pids": 64
+          },
+          "agent": "ollama",
+          "attempt": 2,
+          "patch": "wiki-search-001-ollama-002.patch",
+          "checks": null,
+          "outcome": "failed",
+          "errors": [],
+          "trace": "wiki-search-001-ollama-002.jsonl",
+          "node": "v22.24.0",
+          "candidate_error": "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/lab/work/profiles' imported from /lab/work/src/release.js",
+          "elapsed_ms": 13922,
+          "input_tokens": 2087,
+          "output_tokens": 256,
+          "repairs": 1,
+          "files": [
+            "src/search.js"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "qwen2.5-coder:3b",
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "folder": "model-02",
+      "agent_seconds": 600,
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1536
+      },
+      "summary": {
+        "attempts": 2,
+        "evaluated": 2,
+        "errors": 0,
+        "solved": 0,
+        "solve_rate": 0.0,
+        "median_ms": 31989.5,
+        "median_input_tokens": 2290.0,
+        "median_output_tokens": 327.0,
+        "repairs": 2,
+        "failures": {
+          "TypeError": 2
+        }
+      },
+      "trials": [
+        {
+          "task": "wiki-search-001",
+          "commit": "a14679399d091b5d96b7a030923a729b9dffc5d4",
+          "snapshot": {
+            "source": "fixture",
+            "sha256": "c768847086788771fd0d598bbe4f57f4b9b3dc08b76e6a24bbe893b421fe61e9"
+          },
+          "timeout_seconds": 30,
+          "limits": {
+            "cpus": 1.0,
+            "memory_mb": 256,
+            "pids": 64
+          },
+          "agent": "ollama",
+          "attempt": 1,
+          "patch": "wiki-search-001-ollama-001.patch",
+          "checks": null,
+          "outcome": "failed",
+          "errors": [],
+          "trace": "wiki-search-001-ollama-001.jsonl",
+          "node": "v22.24.0",
+          "candidate_error": "TypeError: Cannot read properties of undefined (reading 'find')",
+          "elapsed_ms": 32519,
+          "input_tokens": 2290,
+          "output_tokens": 327,
+          "repairs": 1,
+          "files": [
+            "data/expansion.json"
+          ]
+        },
+        {
+          "task": "wiki-search-001",
+          "commit": "a14679399d091b5d96b7a030923a729b9dffc5d4",
+          "snapshot": {
+            "source": "fixture",
+            "sha256": "c768847086788771fd0d598bbe4f57f4b9b3dc08b76e6a24bbe893b421fe61e9"
+          },
+          "timeout_seconds": 30,
+          "limits": {
+            "cpus": 1.0,
+            "memory_mb": 256,
+            "pids": 64
+          },
+          "agent": "ollama",
+          "attempt": 2,
+          "patch": "wiki-search-001-ollama-002.patch",
+          "checks": null,
+          "outcome": "failed",
+          "errors": [],
+          "trace": "wiki-search-001-ollama-002.jsonl",
+          "node": "v22.24.0",
+          "candidate_error": "TypeError: Cannot read properties of undefined (reading 'find')",
+          "elapsed_ms": 31460,
+          "input_tokens": 2290,
+          "output_tokens": 327,
+          "repairs": 1,
+          "files": [
+            "data/expansion.json"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "folder": "model-03",
+      "agent_seconds": 600,
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1536
+      },
+      "summary": {
+        "attempts": 2,
+        "evaluated": 2,
+        "errors": 0,
+        "solved": 0,
+        "solve_rate": 0.0,
+        "median_ms": 56361.0,
+        "median_input_tokens": 5436.0,
+        "median_output_tokens": 367.0,
+        "repairs": 2,
+        "failures": {
+          "SyntaxError": 2
+        }
+      },
+      "trials": [
+        {
+          "task": "wiki-search-001",
+          "commit": "a14679399d091b5d96b7a030923a729b9dffc5d4",
+          "snapshot": {
+            "source": "fixture",
+            "sha256": "c768847086788771fd0d598bbe4f57f4b9b3dc08b76e6a24bbe893b421fe61e9"
+          },
+          "timeout_seconds": 30,
+          "limits": {
+            "cpus": 1.0,
+            "memory_mb": 256,
+            "pids": 64
+          },
+          "agent": "ollama",
+          "attempt": 1,
+          "patch": "wiki-search-001-ollama-001.patch",
+          "checks": null,
+          "outcome": "failed",
+          "errors": [],
+          "trace": "wiki-search-001-ollama-001.jsonl",
+          "node": "v22.24.0",
+          "candidate_error": "SyntaxError: Unexpected token '{'",
+          "elapsed_ms": 56719,
+          "input_tokens": 5436,
+          "output_tokens": 367,
+          "repairs": 1,
+          "files": [
+            "src/keyword.js",
+            "src/search.js",
+            "data/expansion.json"
+          ]
+        },
+        {
+          "task": "wiki-search-001",
+          "commit": "a14679399d091b5d96b7a030923a729b9dffc5d4",
+          "snapshot": {
+            "source": "fixture",
+            "sha256": "c768847086788771fd0d598bbe4f57f4b9b3dc08b76e6a24bbe893b421fe61e9"
+          },
+          "timeout_seconds": 30,
+          "limits": {
+            "cpus": 1.0,
+            "memory_mb": 256,
+            "pids": 64
+          },
+          "agent": "ollama",
+          "attempt": 2,
+          "patch": "wiki-search-001-ollama-002.patch",
+          "checks": null,
+          "outcome": "failed",
+          "errors": [],
+          "trace": "wiki-search-001-ollama-002.jsonl",
+          "node": "v22.24.0",
+          "candidate_error": "SyntaxError: Unexpected token '{'",
+          "elapsed_ms": 56003,
+          "input_tokens": 5436,
+          "output_tokens": 367,
+          "repairs": 1,
+          "files": [
+            "src/keyword.js",
+            "src/search.js",
+            "data/expansion.json"
+          ]
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "wiki-search-001",
+      "snapshot": "c768847086788771fd0d598bbe4f57f4b9b3dc08b76e6a24bbe893b421fe61e9",
+      "prompt_sha256": "02f88bf9990b45864dedf1dcfd3636704fa6c0ca4322e53a74c8b93acc1c28e3",
+      "checks_sha256": "4e7e0b34fa09656005cdd35bcc41e2e9ce4577826ee2b34f35e92eb703d10637"
+    }
+  ],
+  "order": [
+    [
+      "wiki-search-001",
+      1,
+      "qwen2.5-coder:1.5b"
+    ],
+    [
+      "wiki-search-001",
+      1,
+      "qwen2.5-coder:3b"
+    ],
+    [
+      "wiki-search-001",
+      1,
+      "qwen2.5:3b"
+    ],
+    [
+      "wiki-search-001",
+      2,
+      "qwen2.5-coder:1.5b"
+    ],
+    [
+      "wiki-search-001",
+      2,
+      "qwen2.5-coder:3b"
+    ],
+    [
+      "wiki-search-001",
+      2,
+      "qwen2.5:3b"
+    ]
+  ]
+}
