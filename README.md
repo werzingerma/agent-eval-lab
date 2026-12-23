@@ -100,7 +100,7 @@ Alternativ kann ich auf GitHub unter [Ollama experiment](https://github.com/werz
 
 Der [Agent](src/agentlab/coding.py) kann bis zu drei weitere Dateien lesen. Zur Auswahl stehen das Wörterbuch und die drei JavaScript-Module der Suche. Die Artikelsammlung braucht die Suchmaschine für ihre Arbeit. Die 113 Artikel in den Chat zu kopieren würde mir hier vor allem das Kontextfenster füllen.
 
-Anschließend liefert das Modell den vollständigen Inhalt für `src/release.js`. Die [strukturierte Antwort von Ollama](https://docs.ollama.com/capabilities/structured-outputs) legt das Format fest. Ob der Code überhaupt läuft, erfahre ich erst im nächsten Schritt. Einen Shell-Zugriff hat das Modell nicht.
+Für die Dateiauswahl verwende ich eine [strukturierte Antwort von Ollama](https://docs.ollama.com/capabilities/structured-outputs). Den vollständigen Inhalt für `src/release.js` lasse ich als JavaScript ausgeben. Beim [ersten Versuch](https://github.com/werzingerma/agent-eval-lab/actions/runs/51341857599) hatte ich auch für den Code JSON verlangt. Nach 1.536 Tokens war die Antwort noch unvollständig. Ob der Code überhaupt läuft, erfahre ich erst im nächsten Schritt. Einen Shell-Zugriff hat das Modell nicht.
 
 Ein eigener Container probiert „F1-Score“ mit einer leeren Trefferliste aus. Wenn das Modul schon beim Import scheitert oder die Suche keine Treffer mit der Alternative „F1“ liefert, bekommt das Modell einen Hinweis und darf die Datei einmal überarbeiten. Für diesen Teil sind standardmäßig 300 Sekunden vorgesehen. Auf der CPU gebe ich dem Modell im Beispiel etwas mehr Zeit.
 

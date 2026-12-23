@@ -30,7 +30,9 @@ def service(monkeypatch, replies):
             return {"models": [{"name": "small:3b", "digest": "a" * 64}]}
         assert path == "/api/chat" and seconds > 0
         calls.append(json.loads(json.dumps(body)))
-        return {"message": {"content": json.dumps(replies.pop(0))}, "done": True, "eval_count": 11}
+        reply = replies.pop(0)
+        raw = json.dumps(reply) if "format" in body else "```js\n" + reply["content"] + "\n```"
+        return {"message": {"content": raw}, "done": True, "eval_count": 11}
 
     monkeypatch.setattr("agentlab.ollama.request", request)
     return calls

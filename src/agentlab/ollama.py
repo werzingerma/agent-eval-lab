@@ -62,22 +62,29 @@ class Ollama:
                 return cls(name, digest, seconds)
         raise ValueError(f"Modell fehlt in Ollama. Zuerst ollama pull {name} ausführen.")
 
-    def chat(self, messages: list[dict], schema: dict, timeout: float) -> tuple[dict, dict]:
+    def chat(self, messages: list[dict], schema: dict | None, timeout: float) -> tuple[dict, dict]:
         result = request(
             "/api/chat",
             timeout,
             {
                 "model": self.name,
                 "messages": messages,
-                "format": schema,
+                **({"format": schema} if schema else {}),
                 "stream": False,
                 "options": OPTIONS,
             },
         )
         if result.get("done") is not True or result.get("done_reason") == "length":
             raise ValueError("Abgebrochene Modellantwort oder Tokenlimit erreicht")
-        content = json.loads(result["message"]["content"])
-        if not isinstance(content, dict) or set(content) != set(schema["required"]):
-            raise ValueError("Unerwartetes Antwortformat des Modells")
+        raw = result["message"]["content"]
+        if schema:
+            content = json.loads(raw)
+            if not isinstance(content, dict) or set(content) != set(schema["required"]):
+                raise ValueError("Unerwartetes Antwortformat des Modells")
+        else:
+            block = re.search(
+                r"```(?:javascript|js|mjs)?[ \t]*\r?\n(.*?)\r?\n```", raw, re.DOTALL | re.IGNORECASE
+            )
+            content = {"content": block[1] if block else raw}
         usage = {k: result.get(k) for k in ("prompt_eval_count", "eval_count")}
         return content, usage
