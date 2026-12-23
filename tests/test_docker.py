@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from agentlab.benchmark import compare
 from agentlab.ollama import Ollama
 from agentlab.runner import trial
 from agentlab.sandbox import Backend, Runtime, docker_run, resolve_image
@@ -76,3 +77,24 @@ def test_model_path_with_real_containers(tmp_path, monkeypatch, valid):
         assert row["outcome"] == "solved" and row["checks"]["regression"]["passed"] == 298
     else:
         assert row["outcome"] == "failed" and "SyntaxError" in row["candidate_error"]
+
+
+def test_comparison_recovers_known_scores(tmp_path, monkeypatch):
+    task = discover(Path.cwd())[0]
+    models = [Ollama("partial", "a" * 64, 30), Ollama("reference", "b" * 64, 30)]
+
+    def chat(self, messages, schema, timeout):
+        if schema:
+            return {"paths": ["data/expansion.json"]}, {}
+        content = (task.folder / "solutions" / f"{self.name}.js").read_text(encoding="utf-8")
+        return {"content": content}, {}
+
+    monkeypatch.setattr(Ollama, "chat", chat)
+    backend = Backend(Path.cwd(), Runtime.DOCKER, resolve_image())
+    report = compare(backend, [task], models, 1, tmp_path / "comparison", None)
+    partial, reference = report["models"]
+    assert partial["summary"]["solve_rate"] == 0
+    assert partial["summary"]["failures"]["wiki-search-001/contract/whitespace"] == 1
+    assert partial["trials"][0]["checks"]["regression"]["passed"] == 292
+    assert reference["summary"]["solve_rate"] == 1
+    assert reference["trials"][0]["checks"]["regression"]["passed"] == 298

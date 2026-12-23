@@ -128,6 +128,34 @@ Selbst nach dieser Korrektur würde das Beispiel scheitern. Die Eingabe wird zu 
 
 Für diesen Versuch habe ich die Dateibeschreibungen ergänzt und gleichzeitig das Ausgabeformat für den Code geändert. Welcher der beiden Schritte geholfen hat, lässt sich aus dem einen Lauf nicht ableiten.
 
+## Phase 04 · Drei Modelle, dieselbe Aufgabe
+
+Wenn Qwen2.5-Coder an einer Stelle hängen bleibt, an der die allgemeine Variante weiterkommt, möchte ich wissen, welche Dateien sich die beiden vorher angesehen haben. Deshalb liegen die Schritte und der abgegebene Patch direkt neben dem Vergleich. Die kleinere Coder-Variante nehme ich dazu, weil ich wissen will, ob mir für diese Aufgabe auch ein kleineres Modell reicht.
+
+Für den [Workflow auf GitHub](https://github.com/werzingerma/agent-eval-lab/actions/workflows/model.yml) wähle ich unter **Run workflow** den Modus **benchmark**. Der Modus **single** startet weiter den Einzelversuch aus Phase 03. Lokal verwende ich dieselbe Python-Umgebung und dasselbe Docker-Image wie dort.
+
+```sh
+ollama pull qwen2.5-coder:1.5b
+ollama pull qwen2.5-coder:3b
+ollama pull qwen2.5:3b
+agentlab compare --model qwen2.5-coder:1.5b --model qwen2.5-coder:3b --model qwen2.5:3b --repeat 2 --agent-seconds 600
+```
+
+Ich kann die Modelle über `--model` austauschen. Mindestens zwei unterschiedliche Modelle müssen in Ollama installiert sein. Wenn ich dieselbe Version unter zwei Namen angebe, fällt das vor dem Start über den Digest auf.
+
+Pro Runde ist jedes Modell einmal dran. Der Runner liest die Aufgabenstellung, den Snapshot und die Testfälle vorab ein. Jedes Modell startet mit einem neuen Chat und hat dieselbe Gelegenheit, das öffentliche Beispiel einmal nachzubessern. Die Ausführung des Codes erfolgt immer in Docker.
+
+### Wie ich den Vergleich lese
+
+In `runs/<Lauf>/comparison.md` stehen die Ergebnisse nebeneinander. Über den Einzelbericht komme ich zur jeweiligen Änderung. In `comparison.json` finde ich auch die Reihenfolge, die Modellversionen, die Prüfsummen und die Werte jedes Versuchs. Auf GitHub bekomme ich die Dateien für 14 Tage als Artefakt **experiment**.
+
+- **Gelöst** zählt die vollständig gelösten Aufgaben unter den auswertbaren Versuchen. Ein Absturz im Lösungscode zählt als ungelöst. Ein Ausfall des Modellservers steht separat unter **Lauffehler**. Deshalb prüfe ich zuerst, wie viele Versuche überhaupt ausgewertet werden konnten.
+- **Dauer** läuft von der ersten Modellanfrage bis zur abgeschlossenen Bewertung, einschließlich eines möglichen Ladens des Modells. Die Downloads sind vorher fertig. Auf GitHub laufen alle Versuche nacheinander auf derselben Maschine.
+- **Eingabe und Ausgabe** sind die von Ollama gemeldeten Tokenzahlen, je Versuch über alle Antworten summiert. Ein zweiter Entwurf kostet also auch noch einmal Eingabetokens. Für Zeit und Tokens zeigt die Übersicht den Median. Bei zwei Werten ist das genau die Mitte.
+- **Korrekturen** zählt abgegebene zweite Entwürfe. Ob die Änderung geholfen hat, sehe ich erst am Ergebnis. Die vollständigen Tests laufen ausschließlich nach der letzten Abgabe.
+
+Temperatur 0 und Seed 42 bleiben für beide Runden gleich. So kann ich prüfen, ob dieselbe Aufgabe beim nächsten Durchgang wieder am selben Fehler scheitert. Für Aussagen über andere Projekte fehlen mir hier noch weitere Aufgaben.
+
 ## Woher der Code kommt
 
 Der [Ausschnitt aus Phase 09](https://github.com/werzingerma/wiki-search/tree/a14679399d091b5d96b7a030923a729b9dffc5d4) enthält die Wortsuche, 113 Dokumente und das Wörterbuch. Für die Aufgabe habe ich eine leere Implementierung von `completeEmpty` als Schnittstelle ergänzt. Die Lösung und die erwarteten Listen stammen aus [Phase 10](https://github.com/werzingerma/wiki-search/tree/5bb3358e6599de08a3837704cd2963ac130009a1).
