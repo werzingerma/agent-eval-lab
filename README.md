@@ -112,6 +112,22 @@ Im Bericht unter `runs/` öffne ich zuerst das **Protokoll**. Hat das Modell das
 
 Ein grüner Workflow heißt hier, dass der Versuch ausgewertet werden konnte. Eine falsche Lösung darf also einen grünen Workflow haben. Entscheidend für die Aufgabe ist `outcome`. Bei `solved` stimmen alle 310 Fälle. Bei `failed` sehe ich nach, welche Anfragen abweichen oder ob das Modul einen Fehler ausgelöst hat. Bei `error` ist der Versuch technisch gescheitert, etwa weil Ollama das Zeitlimit überschritten hat.
 
+### Der erste abgegebene Patch
+
+Im [Lauf mit Qwen2.5-Coder 3B](https://github.com/werzingerma/agent-eval-lab/actions/runs/51343090025) hat das Modell genau eine Datei angefordert, das Wörterbuch. Nach knapp 40 Sekunden fiel der erste Entwurf beim Beispiel durch. Nach insgesamt 60,9 Sekunden lag das Ergebnis der zweiten Fassung vor.
+
+Die Stelle, an der die Suche abbricht, sieht auf den ersten Blick plausibel aus.
+
+```js
+const expandedQuery = data.expansion.find(row => row.includes(query.toLowerCase()))
+```
+
+In [expansion.json](tasks/wiki-search/001-alias-fallback/fixture/data/expansion.json) steht ganz außen aber schon ein Array. Der Import heißt `data`, also wäre `data.find(...)` der richtige Zugriff. Bei `data.expansion` kommt `undefined` zurück. Damit bricht die Funktion schon vor dem ersten Vergleich ab. Im Bericht steht dafür `failed`. Die beiden Punktzahlen bleiben leer, weil der Testlauf keine vollständigen Trefferlisten geliefert hat.
+
+Selbst nach dieser Korrektur würde das Beispiel scheitern. Die Eingabe wird zu `f1-score`, im Wörterbuch steht `F1-Score`. Bei `includes` müssten beide Seiten dieselbe Schreibweise verwenden. Genau deshalb schaue ich mir neben dem ersten Fehler auch den Patch an.
+
+Für diesen Versuch habe ich die Dateibeschreibungen ergänzt und gleichzeitig das Ausgabeformat für den Code geändert. Welcher der beiden Schritte geholfen hat, lässt sich aus dem einen Lauf nicht ableiten.
+
 ## Woher der Code kommt
 
 Der [Ausschnitt aus Phase 09](https://github.com/werzingerma/wiki-search/tree/a14679399d091b5d96b7a030923a729b9dffc5d4) enthält die Wortsuche, 113 Dokumente und das Wörterbuch. Für die Aufgabe habe ich eine leere Implementierung von `completeEmpty` als Schnittstelle ergänzt. Die Lösung und die erwarteten Listen stammen aus [Phase 10](https://github.com/werzingerma/wiki-search/tree/5bb3358e6599de08a3837704cd2963ac130009a1).
