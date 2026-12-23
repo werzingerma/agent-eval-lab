@@ -60,6 +60,8 @@ def trial(
     agent: Agent | Ollama,
     attempt: int,
     output: Path,
+    *,
+    cases: Cases | None = None,
 ) -> dict:
     name = agent.value if isinstance(agent, Agent) else "ollama"
     key = f"{task.spec.id}-{name}-{attempt:03}"
@@ -116,7 +118,8 @@ def trial(
             record["patch"] = f"{key}.patch"
             (output / record["patch"]).write_text(patch, encoding="utf-8", newline="\n")
         stage = "evaluate"
-        cases = Cases.load(task)
+        if cases is None:
+            cases = Cases.load(task)
         answer = backend.execute(
             {"stage": stage, "files": {**source.files, TARGET: updated}, **cases.inputs()},
             task.spec.limits,

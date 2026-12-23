@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from enum import StrEnum
+from functools import cached_property
 from pathlib import Path
 from typing import Literal, Self
 
@@ -65,7 +66,7 @@ class Task:
     folder: Path
     spec: TaskSpec
 
-    @property
+    @cached_property
     def prompt(self) -> str:
         return (self.folder / "prompt.md").read_text(encoding="utf-8")
 

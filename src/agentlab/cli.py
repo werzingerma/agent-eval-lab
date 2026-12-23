@@ -10,6 +10,7 @@ import yaml
 from rich.console import Console
 from rich.table import Table
 
+from .benchmark import compare
 from .ollama import OPTIONS, Ollama
 from .runner import check_runtime, save_report, trial
 from .sandbox import Backend, Runtime, resolve_image
@@ -46,6 +47,44 @@ def show(task_id: str):
             typer.echo(task.prompt)
             return
     raise typer.BadParameter(f"Unbekannte Aufgabe: {task_id}")
+
+
+@app.command("compare")
+def compare_models(
+    model: Annotated[list[str], typer.Option(help="Je Modell einmal --model angeben")],
+    suite: str = "wiki-search",
+    repeat: Annotated[int, typer.Option(min=1, max=100)] = 2,
+    agent_seconds: Annotated[int, typer.Option(min=1, max=1800)] = 600,
+    repo: Annotated[
+        Path | None, typer.Option(exists=True, file_okay=False, resolve_path=True)
+    ] = None,
+):
+    """Mindestens zwei lokale Modelle mit denselben Aufgaben in Docker vergleichen."""
+    tasks = [t for t in load_tasks() if t.spec.suite == suite]
+    if not tasks:
+        raise typer.BadParameter(f"Unbekannte Suite: {suite}", param_hint="--suite")
+    if len(set(model)) < 2 or len(set(model)) != len(model):
+        raise typer.BadParameter(
+            "Mindestens zwei unterschiedliche Modelle erforderlich.", param_hint="--model"
+        )
+    root = Path.cwd()
+    name = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid4().hex[:8]
+    output = root / "runs" / name
+    try:
+        backend = Backend(root, Runtime.DOCKER, resolve_image())
+        models = [Ollama.connect(key, agent_seconds) for key in model]
+        data = compare(backend, tasks, models, repeat, output, repo)
+    except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as exc:
+        typer.echo(f"Vergleich fehlgeschlagen: {exc}", err=True)
+        raise typer.Exit(2) from exc
+    for item in data["models"]:
+        stats = item["summary"]
+        typer.echo(
+            f"{item['name']} · {stats['solved']}/{stats['evaluated']} gelöst · {stats['errors']} Lauffehler"
+        )
+    typer.echo(f"Vergleich: {output.relative_to(root) / 'comparison.md'}")
+    if any(item["summary"]["errors"] for item in data["models"]):
+        raise typer.Exit(1)
 
 
 @app.command()

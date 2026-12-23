@@ -1,14 +1,22 @@
 name: Ollama experiment
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Einzelversuch oder Modellvergleich
+        type: choice
+        default: single
+        options: [single, benchmark]
 permissions:
   contents: read
 
 jobs:
   experiment:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 75
     env:
       MODEL: qwen2.5-coder:3b
+      MODE: ${{ inputs.mode }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,13 +29,29 @@ jobs:
       - name: Start Ollama on loopback and download the model
         run: |
           docker run -d --name ollama -p 127.0.0.1:11434:11434 \
-            -e OLLAMA_NO_CLOUD=1 -e OLLAMA_HOST=0.0.0.0:11434 \
+            -e OLLAMA_NO_CLOUD=1 -e OLLAMA_MAX_LOADED_MODELS=1 -e OLLAMA_HOST=0.0.0.0:11434 \
             ollama/ollama@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
           curl --retry 20 --retry-all-errors --retry-delay 2 --max-time 5 \
             -fsS http://127.0.0.1:11434/api/version
           docker exec ollama ollama pull "$MODEL"
+          if [ "$MODE" = benchmark ]; then
+            docker exec ollama ollama pull qwen2.5-coder:1.5b
+            docker exec ollama ollama pull qwen2.5:3b
+          fi
       - name: Solve the wiki task and report the score
+        if: inputs.mode == 'single'
         run: agentlab run --runtime docker --model "$MODEL" --agent-seconds 600
+      - name: Compare three models on the same runner
+        if: inputs.mode == 'benchmark'
+        run: |
+          agentlab compare --model qwen2.5-coder:1.5b --model "$MODEL" --model qwen2.5:3b \
+            --repeat 2 --agent-seconds 600
+      - name: Show comparison
+        if: always() && inputs.mode == 'benchmark'
+        run: |
+          for report in runs/*/comparison.md; do
+            if [ -f "$report" ]; then sed '/^\[Versuche und Patches\]/d' "$report" >> "$GITHUB_STEP_SUMMARY"; fi
+          done
       - name: Save patch, trace and scores
         if: always()
         uses: actions/upload-artifact@v4
