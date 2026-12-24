@@ -238,6 +238,8 @@ Auf [GitHub](https://github.com/werzingerma/agent-eval-lab/actions/workflows/mod
 
 Bei der ersten Aufgabe konnte ein Modell schon am Import der Suchfunktion hängen bleiben. Mich interessiert, was passiert, wenn der nötige Code direkt vor ihm liegt. Dafür habe ich sieben kleine JavaScript-Übungen geschrieben. Jede startet mit einem eigenen Stand. Ich kann die Reihenfolge also ändern, ohne dass eine kaputte Lösung den nächsten Versuch beeinflusst.
 
+In [beiden Durchgängen](results/phase-07/README.md) haben die zwei 3B-Modelle den Seitenzähler repariert. Keine andere Aufgabe war komplett gelöst. Am meisten habe ich aus den geschriebenen Tests mitgenommen. Ein Entwurf hat alle fünf fehlerhaften Varianten erkannt und trotzdem keinen einzigen sinnvollen Vergleich gemacht.
+
 | Aufgabe | Was ich prüfen will | Fälle |
 | --- | --- | ---: |
 | [Seiten zählen](tasks/workshop/page/prompt.md) | Bei 20 Treffern und 10 pro Seite brauche ich zwei Seiten. Was passiert bei null Treffern? | 7 |
