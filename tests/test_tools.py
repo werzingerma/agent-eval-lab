@@ -1,3 +1,4 @@
+import hashlib
 import json
 import subprocess
 from pathlib import Path
@@ -9,6 +10,47 @@ from agentlab.snapshot import TARGET, snapshot
 from agentlab.tasks import discover
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_archived_submissions_match_phase_five_and_replay_without_execution():
+    results = ROOT / "results"
+    previous = json.loads((results / "phase-05/comparison.json").read_bytes())
+    drafts = json.loads((results / "phase-06/drafts.json").read_bytes())
+    report = json.loads((results / "phase-06/replay.json").read_bytes())
+    original = {
+        (model["name"], t["strategy"]): t for model in previous["models"] for t in model["trials"]
+    }
+    assert len(report) == len(original) == 15
+    assert set(drafts) == {r["sha256"] for r in report}
+    for digest, code in drafts.items():
+        assert hashlib.sha256(code.encode()).hexdigest() == digest
+    task = discover(ROOT)[0]
+    source = snapshot(task)
+    assert source.digest == previous["task"]["snapshot"]
+    # Pass old submissions only as JSON data to the parser, never to import().
+    script = """
+        import { diagnose } from './src/agentlab/diagnostics.mjs'
+        import { readFileSync } from 'node:fs'
+        const {files,prompt,drafts}=JSON.parse(readFileSync(0,'utf8'))
+        const all=Object.entries(drafts).map(([id,code]) =>
+           [id,diagnose({...files,'src/release.js':code},prompt).issues])
+        process.stdout.write(JSON.stringify(Object.fromEntries(all)))
+    """
+    payload = {"files": source.files, "prompt": task.prompt, "drafts": drafts}
+    actual = json.loads(
+        subprocess.check_output(
+            ["node", "--input-type=module", "-e", script],
+            input=json.dumps(payload).encode(),
+            cwd=ROOT,
+            timeout=10,
+        )
+    )
+    for row in report:
+        old = original.pop((row["model"], row["strategy"]))
+        assert row["sha256"] == old["drafts"][-1]
+        assert row["original_error"] == old["candidate_error"]
+        assert actual[row["sha256"]] == row["issues"]
+    assert sum(bool(row["issues"]) for row in report) == 12
 
 
 def diagnose(code, tmp_path):

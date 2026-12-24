@@ -1,0 +1,203 @@
+[
+  {
+    "model": "qwen2.5-coder:1.5b",
+    "strategy": "direct",
+    "sha256": "fb1dd8a49158a3db9058871d602a5dc50ea08b3ebdac91cc50ae74191bef7ee2",
+    "original_error": null,
+    "issues": []
+  },
+  {
+    "model": "qwen2.5-coder:1.5b",
+    "strategy": "inspect",
+    "sha256": "dd15218a73f970fc94d86c0033bedb2597e29aedcef77fa701c50727b344ff94",
+    "original_error": "SyntaxError: Identifier 'completeEmpty' has already been declared",
+    "issues": [
+      {
+        "kind": "syntax",
+        "detail": "Identifier 'completeEmpty' has already been declared (5:16) near export function completeEmpty(engine, query, profile, ids) {"
+      }
+    ]
+  },
+  {
+    "model": "qwen2.5-coder:1.5b",
+    "strategy": "feedback",
+    "sha256": "8680eef0b91656f59a3bae71b373d8f27c30d45c9ef9b1aa78d7ef0eb8d04169",
+    "original_error": "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/lab/work/src/profiles.js' imported from /lab/work/src/release.js",
+    "issues": [
+      {
+        "kind": "path",
+        "detail": "No such module: ./profiles.js."
+      },
+      {
+        "kind": "export",
+        "detail": "./german.js has no export named tokenizer"
+      }
+    ]
+  },
+  {
+    "model": "qwen2.5-coder:1.5b",
+    "strategy": "iterate",
+    "sha256": "8680eef0b91656f59a3bae71b373d8f27c30d45c9ef9b1aa78d7ef0eb8d04169",
+    "original_error": "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/lab/work/src/profiles.js' imported from /lab/work/src/release.js",
+    "issues": [
+      {
+        "kind": "path",
+        "detail": "No such module: ./profiles.js."
+      },
+      {
+        "kind": "export",
+        "detail": "./german.js has no export named tokenizer"
+      }
+    ]
+  },
+  {
+    "model": "qwen2.5-coder:1.5b",
+    "strategy": "plan",
+    "sha256": "b236e187e2628aded2ed053b0d9bdc5146c2b1d4d510166f640601cc402bccf9",
+    "original_error": "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/lab/work/src/german' imported from /lab/work/src/release.js",
+    "issues": [
+      {
+        "kind": "path",
+        "detail": "No such module: ./german. Use ./german.js"
+      },
+      {
+        "kind": "path",
+        "detail": "No such module: ./keyword. Use ./keyword.js"
+      }
+    ]
+  },
+  {
+    "model": "qwen2.5-coder:3b",
+    "strategy": "direct",
+    "sha256": "fc838ab97704cbfb6bd18afd2e516f1ad563df2fff36c3041c5806d8472995fb",
+    "original_error": "TypeError [ERR_IMPORT_ATTRIBUTE_MISSING]: Module \"file:///lab/work/data/expansion.json\" needs an import attribute of \"type: json\"",
+    "issues": [
+      {
+        "kind": "attribute",
+        "detail": "../data/expansion.json needs with { type: 'json' }"
+      }
+    ]
+  },
+  {
+    "model": "qwen2.5-coder:3b",
+    "strategy": "inspect",
+    "sha256": "0c606a67f530b632cbf90a2821a4c0328df2e16d626bd7a139c576d5ef2acf02",
+    "original_error": "TypeError [ERR_IMPORT_ATTRIBUTE_MISSING]: Module \"file:///lab/work/data/expansion.json\" needs an import attribute of \"type: json\"",
+    "issues": [
+      {
+        "kind": "attribute",
+        "detail": "../data/expansion.json needs with { type: 'json' }"
+      }
+    ]
+  },
+  {
+    "model": "qwen2.5-coder:3b",
+    "strategy": "feedback",
+    "sha256": "f543cc133ea9d0bd0c958271b73b9828768f651a089baea06993f482ca22dced",
+    "original_error": "TypeError: Cannot read properties of undefined (reading 'find')",
+    "issues": []
+  },
+  {
+    "model": "qwen2.5-coder:3b",
+    "strategy": "iterate",
+    "sha256": "7a279d806e0ff164a961df6842dbde85e49a05b34d61d80f200f13ac223e5af5",
+    "original_error": null,
+    "issues": []
+  },
+  {
+    "model": "qwen2.5-coder:3b",
+    "strategy": "plan",
+    "sha256": "4127a6e6edf4f2bc75942702242a233ee76e7b00d5fa2452f3914cea27dff896",
+    "original_error": "SyntaxError: Unexpected token '{'",
+    "issues": [
+      {
+        "kind": "syntax",
+        "detail": "Unexpected token (1:42) near import data from '../data/expansion.json' { type: 'json' };"
+      }
+    ]
+  },
+  {
+    "model": "qwen2.5:3b",
+    "strategy": "direct",
+    "sha256": "16877e83b68d4ddbad3eec8adcc4b6380d794d6ad0c3bb31082ff0d3c833efc5",
+    "original_error": "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/lab/work/src/keyword-search.js' imported from /lab/work/src/release.js",
+    "issues": [
+      {
+        "kind": "path",
+        "detail": "No such module: ./keyword-search.js."
+      },
+      {
+        "kind": "attribute",
+        "detail": "../data/expansion.json needs with { type: 'json' }"
+      },
+      {
+        "kind": "export",
+        "detail": "../data/expansion.json has no export named data"
+      }
+    ]
+  },
+  {
+    "model": "qwen2.5:3b",
+    "strategy": "inspect",
+    "sha256": "6eb3c86f7efca7127da7735cd50ecc5942ff2c79c6e08cec1484681ef79978f3",
+    "original_error": "TypeError [ERR_IMPORT_ATTRIBUTE_MISSING]: Module \"file:///lab/work/data/expansion.json\" needs an import attribute of \"type: json\"",
+    "issues": [
+      {
+        "kind": "export",
+        "detail": "./keyword.js has no export named nearby"
+      },
+      {
+        "kind": "export",
+        "detail": "./keyword.js has no export named inWindow"
+      },
+      {
+        "kind": "export",
+        "detail": "./keyword.js has no export named settings"
+      },
+      {
+        "kind": "attribute",
+        "detail": "../data/expansion.json needs with { type: 'json' }"
+      },
+      {
+        "kind": "export",
+        "detail": "../data/expansion.json has no export named data"
+      }
+    ]
+  },
+  {
+    "model": "qwen2.5:3b",
+    "strategy": "feedback",
+    "sha256": "b461096c390331b4903ae3b8b3e50267591e82942d91267b4b0dd11978fe0272",
+    "original_error": "SyntaxError: Unexpected token '{'",
+    "issues": [
+      {
+        "kind": "syntax",
+        "detail": "Unexpected token (4:46) near import { data } from '../data/expansion.json' { type: 'json' }"
+      }
+    ]
+  },
+  {
+    "model": "qwen2.5:3b",
+    "strategy": "iterate",
+    "sha256": "b461096c390331b4903ae3b8b3e50267591e82942d91267b4b0dd11978fe0272",
+    "original_error": "SyntaxError: Unexpected token '{'",
+    "issues": [
+      {
+        "kind": "syntax",
+        "detail": "Unexpected token (4:46) near import { data } from '../data/expansion.json' { type: 'json' }"
+      }
+    ]
+  },
+  {
+    "model": "qwen2.5:3b",
+    "strategy": "plan",
+    "sha256": "1bc4588fc7c3ea6f97a675f9adfd4dbd075ef8de9deca7fda7b4589c548d4862",
+    "original_error": "SyntaxError: Unexpected token ':'",
+    "issues": [
+      {
+        "kind": "syntax",
+        "detail": "Unexpected token (3:13) near import { data: { F1, F1_Score, F1_Scoring, F1_Maß, F1_Wert, kNN, k_NN, SVM, PCA, CNN, Convolutional_Neural_Network, Contract_Test, Contract_"
+      }
+    ]
+  }
+]

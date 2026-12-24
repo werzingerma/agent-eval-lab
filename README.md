@@ -192,6 +192,46 @@ Mit mehreren `--model`-Angaben läuft jede ausgewählte Strategie mit jedem Mode
 
 Jede Variante hat insgesamt 600 Sekunden für die Arbeit am Code. Das Zeitbudget startet bei einer Korrektur nicht neu. Die zusätzlichen Modellaufrufe kosten Tokens und Zeit. Für die Schlussprüfung gelten immer dieselben 30 Sekunden. In der Spalte **Testwerte** sehe ich, wie viele Abgaben überhaupt vollständige Zahlen für beide Testgruppen geliefert haben.
 
+## Phase 06 · Was hilft bei einem falschen Import?
+
+**[Zum Vergleich mit und ohne Werkzeuge](results/phase-06/README.md)** · Der Parser hätte 12 der 13 früheren Abbrüche vorab beanstandet. In den neuen Versuchen hat keines der drei Modelle die Aufgabe gelöst.
+
+In Phase 05 hat ein Modell viermal hintereinander versucht, eine Datei namens `profiles.js` zu laden. Die Fehlermeldung hat ihm jedes Mal gesagt, dass es die Datei nicht gibt. Was mir an der Stelle gefehlt hätte, ist der Hinweis, wo `profiles` tatsächlich definiert ist.
+
+Für den nächsten Versuch habe ich die Strategie `tools` ergänzt. Sie beginnt wie `iterate`. Das Modell wählt Dateien aus und schreibt den ersten Entwurf. Erst danach greift der Runner ein.
+
+### Was der Agent zu sehen bekommt
+
+Ein [kleines JavaScript-Modul](src/agentlab/diagnostics.mjs) liest den Entwurf mit Acorn, ohne ihn auszuführen. Es prüft die Syntax, die statischen Importpfade, die angeforderten Exporte und die Angabe des Typs bei JSON-Imports. Dann sucht es nach Namen aus der Aufgabe und dem Entwurf in den freigegebenen Quelldateien. Bei `profiles` und `keywordSearch` kommen zum Beispiel diese Hinweise zurück.
+
+```js
+import { profiles } from './search.js'
+import { keywordSearch } from './keyword.js' // function keywordSearch(engine, query, profile = 'full')
+```
+
+Das zweite Beispiel finde ich besonders hilfreich. Auch bei richtigem Pfad kann ich die Suche falsch aufrufen, etwa wenn ich direkt mit der Suchanfrage anfange und den Index vergesse.
+
+Bei einem Fehler bekommt das Modell die Diagnose und passende Deklarationen. Ein Entwurf, der die statische Prüfung besteht, darf das öffentliche Beispiel ausprobieren, solange noch eine Korrektur möglich ist. Die letzte Fassung wird ebenfalls statisch geprüft. Ist sie fehlerhaft, übernimmt der Runner die jüngste Fassung ohne statischen Befund, sofern es eine gibt. Die endgültige Bewertung läuft immer getrennt.
+
+### Wenn der Agent denselben Fehler wiederholt
+
+Die [Korrekturschleife](src/agentlab/coding.py) merkt sich Prüfsummen und Fehlermeldungen für genau einen Versuch. Bei identischem Code kann sie das Prüfergebnis wiederverwenden. Bei einer Wiederholung startet sie für die nächste Korrektur einen frischen Chat. Die Aufgabe bleibt gleich. Hinzu kommen kurze Quellausschnitte und die Diagnose. Wenn nach dem Neustart erneut eine bekannte Fassung auftaucht, bricht der Runner die Schleife ab.
+
+Im JSON-Bericht des Vergleichs stehen die Ereignisse unter `tool_events`. Bei `diagnose` sehe ich die Beanstandungen und gefundenen Namen. `duplicate` markiert eine bekannte Fassung. Bei `restart` steht der Grund für den neuen Chat. Die Prüfsumme unter `submit` zeigt, welche Fassung wirklich bewertet wurde.
+
+Der Abgleich ist auf die Module dieser Aufgabe zugeschnitten. Er prüft beispielsweise keine dynamischen Imports und kann auch nicht erkennen, ob eine Funktion die richtigen Treffer zurückgibt. Dafür brauche ich weiterhin die zwölf Verhaltensprüfungen und 298 Suchlisten.
+
+### Vergleich starten
+
+Das Docker-Image aus den früheren Phasen enthält den Parser noch nicht. Mit der Python-Umgebung aus Phase 01 und dem Modell aus Phase 03 starte ich beide Varianten so.
+
+```sh
+docker build -t agentlab-node:phase06 .
+agentlab compare --model qwen2.5-coder:3b --strategy iterate --strategy tools --repeat 1 --agent-seconds 600
+```
+
+Auf [GitHub](https://github.com/werzingerma/agent-eval-lab/actions/workflows/model.yml) führt **Run workflow → tools** diesen Vergleich mit allen drei Modellen aus. Pro Variante sind vier Entwürfe und insgesamt 600 Sekunden für die Arbeit am Code erlaubt. Auch ein Neustart zählt zu diesem Budget. Für die Schlussprüfung bleiben 30 Sekunden. Der Workflow `strategies` wiederholt weiterhin die fünf Varianten aus Phase 05. Lokal nimmt `--all-strategies` auch `tools` mit.
+
 ## Woher der Code kommt
 
 Der [Ausschnitt aus Phase 09](https://github.com/werzingerma/wiki-search/tree/a14679399d091b5d96b7a030923a729b9dffc5d4) enthält die Wortsuche, 113 Dokumente und das Wörterbuch. Für die Aufgabe habe ich eine leere Implementierung von `completeEmpty` als Schnittstelle ergänzt. Die Lösung und die erwarteten Listen stammen aus [Phase 10](https://github.com/werzingerma/wiki-search/tree/5bb3358e6599de08a3837704cd2963ac130009a1).

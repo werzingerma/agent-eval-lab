@@ -1,0 +1,625 @@
+{
+  "run": "https://github.com/werzingerma/agent-eval-lab/actions/runs/51477932758",
+  "commit": "ce5337b56888f3aa13d15b3b4e599d0e57be4539",
+  "models": [
+    {
+      "artifact_id": 17722689700,
+      "started": "2026-12-24T00:59:32.259096+00:00",
+      "image": "sha256:50a40862a0df305150aba5b2dc1bf324f8842672a212f618e899d0ad44153e19",
+      "python": "3.13.18",
+      "trials": [
+        {
+          "strategy": "iterate",
+          "outcome": "failed",
+          "elapsed_ms": 77502,
+          "input_tokens": 5457,
+          "output_tokens": 1069,
+          "files": [
+            "src/search.js"
+          ],
+          "repairs": 3,
+          "drafts": [
+            "1d1a683ce737dec10944106232d68b27603468d5541878a28f0ab1f4d4ac8f23",
+            "e857755df9cfc90ad646339bf2fabb543e44ad3098fdc55e6eceed3e97ee5319",
+            "def733d10454f06a85dbff857efe1c6731484f2a340438cefd4437f074460234",
+            "def733d10454f06a85dbff857efe1c6731484f2a340438cefd4437f074460234"
+          ],
+          "candidate_error": null,
+          "errors": [],
+          "pattern": "A → B → C → C",
+          "feedback": [
+            {
+              "action": "preview",
+              "elapsed_ms": 20480,
+              "query": "F1-Score",
+              "passed": false,
+              "problem": "Expected hits and alternative F1 for F1-Score"
+            },
+            {
+              "action": "preview",
+              "elapsed_ms": 40500,
+              "query": "F1-Score",
+              "passed": false,
+              "problem": "Expected hits and alternative F1 for F1-Score"
+            },
+            {
+              "action": "preview",
+              "elapsed_ms": 58600,
+              "query": "F1-Score",
+              "passed": false,
+              "problem": "Expected hits and alternative F1 for F1-Score"
+            },
+            {
+              "action": "submit",
+              "elapsed_ms": 76890
+            }
+          ],
+          "checks": {
+            "contract": {
+              "passed": 0,
+              "total": 12,
+              "failed": [
+                "example",
+                "whitespace",
+                "knn",
+                "cnn",
+                "home-limit",
+                "pca",
+                "keep-order",
+                "unknown-code",
+                "embedded-code",
+                "negation",
+                "blank",
+                "missing-target"
+              ]
+            },
+            "regression": {
+              "passed": 291,
+              "total": 298,
+              "failed": [
+                "probe-022",
+                "transfer-001",
+                "transfer-002",
+                "transfer-003",
+                "transfer-004",
+                "transfer-005",
+                "transfer-008"
+              ]
+            }
+          },
+          "submitted": "def733d10454f06a85dbff857efe1c6731484f2a340438cefd4437f074460234"
+        },
+        {
+          "strategy": "tools",
+          "outcome": "failed",
+          "elapsed_ms": 35971,
+          "input_tokens": 4043,
+          "output_tokens": 444,
+          "files": [
+            "src/search.js"
+          ],
+          "repairs": 3,
+          "drafts": [
+            "7b16d1aef67f7d3af9966d7365af3c40b90e6428a011f33573b9a796d37f593b",
+            "1481277d75adc9ddd18af64d48d0e6ab35e2fb189b6a5001ff100e5e171053b4",
+            "0ac718e7a664216f5c7f925c635219cfd0d68358adcc97f7e171b004bcb746ed",
+            "0ac718e7a664216f5c7f925c635219cfd0d68358adcc97f7e171b004bcb746ed"
+          ],
+          "candidate_error": "TypeError: documents is not iterable",
+          "errors": [],
+          "pattern": "A → B → C → C",
+          "feedback": [
+            {
+              "action": "diagnose",
+              "elapsed_ms": 7654,
+              "sha256": "7b16d1aef67f7d3af9966d7365af3c40b90e6428a011f33573b9a796d37f593b",
+              "issues": [],
+              "symbols": [
+                "import { keywordSearch } from './keyword.js' // function keywordSearch(engine, query, profile = 'full')",
+                "import { profiles } from './search.js' // profiles",
+                "import { buildIndex } from './search.js' // function buildIndex(documents)",
+                "import { search } from './search.js' // function search(index, query, profile = 'full')",
+                "import data from '../data/expansion.json' with { type: 'json' }"
+              ]
+            },
+            {
+              "action": "preview",
+              "elapsed_ms": 8013,
+              "query": "F1-Score",
+              "passed": false,
+              "problem": "TypeError: documents is not iterable"
+            },
+            {
+              "action": "diagnose",
+              "elapsed_ms": 17438,
+              "sha256": "1481277d75adc9ddd18af64d48d0e6ab35e2fb189b6a5001ff100e5e171053b4",
+              "issues": [],
+              "symbols": [
+                "import { keywordSearch } from './keyword.js' // function keywordSearch(engine, query, profile = 'full')",
+                "import { profiles } from './search.js' // profiles",
+                "import { buildIndex } from './search.js' // function buildIndex(documents)",
+                "import { search } from './search.js' // function search(index, query, profile = 'full')",
+                "import data from '../data/expansion.json' with { type: 'json' }"
+              ]
+            },
+            {
+              "action": "preview",
+              "elapsed_ms": 17769,
+              "query": "F1-Score",
+              "passed": false,
+              "problem": "TypeError: documents is not iterable"
+            },
+            {
+              "action": "restart",
+              "elapsed_ms": 17769,
+              "reason": "same_diagnostic"
+            },
+            {
+              "action": "diagnose",
+              "elapsed_ms": 27038,
+              "sha256": "0ac718e7a664216f5c7f925c635219cfd0d68358adcc97f7e171b004bcb746ed",
+              "issues": [
+                {
+                  "kind": "export",
+                  "detail": "Missing named export completeEmpty"
+                }
+              ],
+              "symbols": [
+                "import { keywordSearch } from './keyword.js' // function keywordSearch(engine, query, profile = 'full')",
+                "import { profiles } from './search.js' // profiles",
+                "import { buildIndex } from './search.js' // function buildIndex(documents)",
+                "import { search } from './search.js' // function search(index, query, profile = 'full')",
+                "import data from '../data/expansion.json' with { type: 'json' }"
+              ]
+            },
+            {
+              "action": "duplicate",
+              "elapsed_ms": 35446,
+              "sha256": "0ac718e7a664216f5c7f925c635219cfd0d68358adcc97f7e171b004bcb746ed"
+            },
+            {
+              "action": "submit",
+              "elapsed_ms": 35446,
+              "sha256": "1481277d75adc9ddd18af64d48d0e6ab35e2fb189b6a5001ff100e5e171053b4",
+              "fallback": true
+            }
+          ],
+          "checks": null,
+          "submitted": "1481277d75adc9ddd18af64d48d0e6ab35e2fb189b6a5001ff100e5e171053b4"
+        }
+      ],
+      "name": "qwen2.5-coder:1.5b",
+      "digest": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+      "agent_seconds": 600,
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1536
+      },
+      "max_repairs": 3,
+      "node": "v22.24.0",
+      "timeout_seconds": 30,
+      "limits": {
+        "cpus": 1.0,
+        "memory_mb": 256,
+        "pids": 64
+      }
+    },
+    {
+      "artifact_id": 17724061562,
+      "started": "2026-12-24T00:59:16.860754+00:00",
+      "image": "sha256:f8b7505e8e288b7213220b9d5478d7d9323b80193173b0e61673bbbc5ace401e",
+      "python": "3.13.18",
+      "trials": [
+        {
+          "strategy": "iterate",
+          "outcome": "failed",
+          "elapsed_ms": 97185,
+          "input_tokens": 5083,
+          "output_tokens": 563,
+          "files": [
+            "data/expansion.json"
+          ],
+          "repairs": 3,
+          "drafts": [
+            "6d0aac324dff0e4529abc02ebfb3edf6a18137745b3825d37b99840ab11e8e7f",
+            "f543cc133ea9d0bd0c958271b73b9828768f651a089baea06993f482ca22dced",
+            "7a279d806e0ff164a961df6842dbde85e49a05b34d61d80f200f13ac223e5af5",
+            "7a279d806e0ff164a961df6842dbde85e49a05b34d61d80f200f13ac223e5af5"
+          ],
+          "candidate_error": null,
+          "errors": [],
+          "pattern": "A → B → C → C",
+          "feedback": [
+            {
+              "action": "preview",
+              "elapsed_ms": 39672,
+              "query": "F1-Score",
+              "passed": false,
+              "problem": "TypeError [ERR_IMPORT_ATTRIBUTE_MISSING]: Module \"file:///lab/work/data/expansion.json\" needs an import attribute of \"type: json\""
+            },
+            {
+              "action": "preview",
+              "elapsed_ms": 60084,
+              "query": "F1-Score",
+              "passed": false,
+              "problem": "TypeError: Cannot read properties of undefined (reading 'find')"
+            },
+            {
+              "action": "preview",
+              "elapsed_ms": 78141,
+              "query": "F1-Score",
+              "passed": false,
+              "problem": "Expected hits and alternative F1 for F1-Score"
+            },
+            {
+              "action": "submit",
+              "elapsed_ms": 96297
+            }
+          ],
+          "checks": {
+            "contract": {
+              "passed": 6,
+              "total": 12,
+              "failed": [
+                "example",
+                "whitespace",
+                "knn",
+                "cnn",
+                "home-limit",
+                "pca"
+              ]
+            },
+            "regression": {
+              "passed": 291,
+              "total": 298,
+              "failed": [
+                "probe-022",
+                "transfer-001",
+                "transfer-002",
+                "transfer-003",
+                "transfer-004",
+                "transfer-005",
+                "transfer-008"
+              ]
+            }
+          },
+          "submitted": "7a279d806e0ff164a961df6842dbde85e49a05b34d61d80f200f13ac223e5af5"
+        },
+        {
+          "strategy": "tools",
+          "outcome": "failed",
+          "elapsed_ms": 96326,
+          "input_tokens": 4490,
+          "output_tokens": 581,
+          "files": [
+            "data/expansion.json"
+          ],
+          "repairs": 3,
+          "drafts": [
+            "5d5a2acd89162f4829b83f0dc6c4dbbaf619c1fdc48288988c1f2538e8d29d71",
+            "be0bacac3e7ae16cd2e3e5bfa9f5f927eb22ff6e78cbd2072953575e0fe88e86",
+            "be0bacac3e7ae16cd2e3e5bfa9f5f927eb22ff6e78cbd2072953575e0fe88e86",
+            "25960ccac24fefb4f620a37a8749ab5c73cbcce1dd18c1186f479c901da96394"
+          ],
+          "candidate_error": "TypeError: Cannot read properties of undefined (reading 'F1-Score')",
+          "errors": [],
+          "pattern": "A → B → B → C",
+          "feedback": [
+            {
+              "action": "diagnose",
+              "elapsed_ms": 25037,
+              "sha256": "5d5a2acd89162f4829b83f0dc6c4dbbaf619c1fdc48288988c1f2538e8d29d71",
+              "issues": [
+                {
+                  "kind": "attribute",
+                  "detail": "../data/expansion.json needs with { type: 'json' }"
+                }
+              ],
+              "symbols": [
+                "import { keywordSearch } from './keyword.js' // function keywordSearch(engine, query, profile = 'full')",
+                "import { profiles } from './search.js' // profiles",
+                "import data from '../data/expansion.json' with { type: 'json' }"
+              ]
+            },
+            {
+              "action": "diagnose",
+              "elapsed_ms": 48616,
+              "sha256": "be0bacac3e7ae16cd2e3e5bfa9f5f927eb22ff6e78cbd2072953575e0fe88e86",
+              "issues": [],
+              "symbols": [
+                "import { keywordSearch } from './keyword.js' // function keywordSearch(engine, query, profile = 'full')",
+                "import { profiles } from './search.js' // profiles",
+                "import { search } from './search.js' // function search(index, query, profile = 'full')",
+                "import data from '../data/expansion.json' with { type: 'json' }"
+              ]
+            },
+            {
+              "action": "preview",
+              "elapsed_ms": 49112,
+              "query": "F1-Score",
+              "passed": false,
+              "problem": "TypeError: Cannot read properties of undefined (reading 'find')"
+            },
+            {
+              "action": "duplicate",
+              "elapsed_ms": 70043,
+              "sha256": "be0bacac3e7ae16cd2e3e5bfa9f5f927eb22ff6e78cbd2072953575e0fe88e86"
+            },
+            {
+              "action": "restart",
+              "elapsed_ms": 70043,
+              "reason": "duplicate"
+            },
+            {
+              "action": "diagnose",
+              "elapsed_ms": 95598,
+              "sha256": "25960ccac24fefb4f620a37a8749ab5c73cbcce1dd18c1186f479c901da96394",
+              "issues": [],
+              "symbols": [
+                "import { keywordSearch } from './keyword.js' // function keywordSearch(engine, query, profile = 'full')",
+                "import { profiles } from './search.js' // profiles",
+                "import { search } from './search.js' // function search(index, query, profile = 'full')",
+                "import data from '../data/expansion.json' with { type: 'json' }"
+              ]
+            },
+            {
+              "action": "submit",
+              "elapsed_ms": 95599,
+              "sha256": "25960ccac24fefb4f620a37a8749ab5c73cbcce1dd18c1186f479c901da96394",
+              "fallback": false
+            }
+          ],
+          "checks": null,
+          "submitted": "25960ccac24fefb4f620a37a8749ab5c73cbcce1dd18c1186f479c901da96394"
+        }
+      ],
+      "name": "qwen2.5-coder:3b",
+      "digest": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+      "agent_seconds": 600,
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1536
+      },
+      "max_repairs": 3,
+      "node": "v22.24.0",
+      "timeout_seconds": 30,
+      "limits": {
+        "cpus": 1.0,
+        "memory_mb": 256,
+        "pids": 64
+      }
+    },
+    {
+      "artifact_id": 17724616952,
+      "started": "2026-12-24T00:59:39.597393+00:00",
+      "image": "sha256:e644927fdf7ab37bb4a96974c410370ca96282bcc063059475c94384722525f9",
+      "python": "3.13.18",
+      "trials": [
+        {
+          "strategy": "iterate",
+          "outcome": "failed",
+          "elapsed_ms": 180678,
+          "input_tokens": 11580,
+          "output_tokens": 715,
+          "files": [
+            "src/keyword.js",
+            "src/search.js",
+            "data/expansion.json"
+          ],
+          "repairs": 3,
+          "drafts": [
+            "02bdcddcd465ced69ee0a40877bea8521d549db1e9c717a4955e0e56ff4adc78",
+            "5bf3ce88dc01335f7743711371725d02bf47373ffab4c1b797eaf35fafb21e1b",
+            "5bf3ce88dc01335f7743711371725d02bf47373ffab4c1b797eaf35fafb21e1b",
+            "5bf3ce88dc01335f7743711371725d02bf47373ffab4c1b797eaf35fafb21e1b"
+          ],
+          "candidate_error": "SyntaxError: Unexpected token '{'",
+          "errors": [],
+          "pattern": "A → B → B → B",
+          "feedback": [
+            {
+              "action": "preview",
+              "elapsed_ms": 85309,
+              "query": "F1-Score",
+              "passed": false,
+              "problem": "TypeError [ERR_IMPORT_ATTRIBUTE_MISSING]: Module \"file:///lab/work/data/expansion.json\" needs an import attribute of \"type: json\""
+            },
+            {
+              "action": "preview",
+              "elapsed_ms": 119737,
+              "query": "F1-Score",
+              "passed": false,
+              "problem": "SyntaxError: Unexpected token '{'"
+            },
+            {
+              "action": "preview",
+              "elapsed_ms": 149785,
+              "query": "F1-Score",
+              "passed": false,
+              "problem": "SyntaxError: Unexpected token '{'"
+            },
+            {
+              "action": "submit",
+              "elapsed_ms": 179949
+            }
+          ],
+          "checks": null,
+          "submitted": "5bf3ce88dc01335f7743711371725d02bf47373ffab4c1b797eaf35fafb21e1b"
+        },
+        {
+          "strategy": "tools",
+          "outcome": "failed",
+          "elapsed_ms": 387007,
+          "input_tokens": 13204,
+          "output_tokens": 1833,
+          "files": [
+            "src/keyword.js",
+            "src/search.js",
+            "data/expansion.json"
+          ],
+          "repairs": 3,
+          "drafts": [
+            "690334f54b4b243e34ad1d476cb0258df27afc0670250a2ddd1cc08d66cd9519",
+            "893a4c86bffcf602d6e9e2f4c95c35960bd42b0dcf1cf0c8d8f34d9e16764e90",
+            "b7384496010356f88648f80892b878c583f1114a89241b0821313dfd96489d97",
+            "85dceedc7c7535f9534b297e625c7e49d852f61b0dd9392f1ee6f1713c166fdf"
+          ],
+          "candidate_error": "SyntaxError: Identifier 'keywordSearch' has already been declared",
+          "errors": [],
+          "pattern": "A → B → C → D",
+          "feedback": [
+            {
+              "action": "diagnose",
+              "elapsed_ms": 75588,
+              "sha256": "690334f54b4b243e34ad1d476cb0258df27afc0670250a2ddd1cc08d66cd9519",
+              "issues": [
+                {
+                  "kind": "export",
+                  "detail": "./keyword.js has no export named nearby"
+                },
+                {
+                  "kind": "export",
+                  "detail": "./keyword.js has no export named settings"
+                },
+                {
+                  "kind": "attribute",
+                  "detail": "../data/expansion.json needs with { type: 'json' }"
+                },
+                {
+                  "kind": "export",
+                  "detail": "../data/expansion.json has no export named data"
+                }
+              ],
+              "symbols": [
+                "import { buildKeywordIndex } from './keyword.js' // function buildKeywordIndex(documents, stage = 'ranked')",
+                "import { keywordTerms } from './keyword.js' // function keywordTerms({ options, vocabulary }, query)",
+                "import { isIdentifier } from './keyword.js' // function isIdentifier(term)",
+                "import { rankTerms } from './keyword.js' // function rankTerms(engine, terms, profile = 'full')",
+                "import { keywordSearch } from './keyword.js' // function keywordSearch(engine, query, profile = 'full')",
+                "settings is private in src/keyword.js",
+                "nearby is private in src/keyword.js",
+                "import { buildIndex } from './search.js' // function buildIndex(documents)",
+                "import { search } from './search.js' // function search(index, query, profile = 'full')",
+                "import data from '../data/expansion.json' with { type: 'json' }"
+              ]
+            },
+            {
+              "action": "diagnose",
+              "elapsed_ms": 117149,
+              "sha256": "893a4c86bffcf602d6e9e2f4c95c35960bd42b0dcf1cf0c8d8f34d9e16764e90",
+              "issues": [
+                {
+                  "kind": "export",
+                  "detail": "./keyword.js has no export named settings"
+                },
+                {
+                  "kind": "export",
+                  "detail": "../data/expansion.json has no export named data"
+                }
+              ],
+              "symbols": [
+                "import { buildKeywordIndex } from './keyword.js' // function buildKeywordIndex(documents, stage = 'ranked')",
+                "import { keywordTerms } from './keyword.js' // function keywordTerms({ options, vocabulary }, query)",
+                "import { isIdentifier } from './keyword.js' // function isIdentifier(term)",
+                "import { rankTerms } from './keyword.js' // function rankTerms(engine, terms, profile = 'full')",
+                "import { keywordSearch } from './keyword.js' // function keywordSearch(engine, query, profile = 'full')",
+                "settings is private in src/keyword.js",
+                "import { buildIndex } from './search.js' // function buildIndex(documents)",
+                "import { search } from './search.js' // function search(index, query, profile = 'full')",
+                "import data from '../data/expansion.json' with { type: 'json' }"
+              ]
+            },
+            {
+              "action": "diagnose",
+              "elapsed_ms": 208376,
+              "sha256": "b7384496010356f88648f80892b878c583f1114a89241b0821313dfd96489d97",
+              "issues": [
+                {
+                  "kind": "syntax",
+                  "detail": "Identifier 'isIdentifier' has already been declared (26:9) near function isIdentifier(term) {"
+                }
+              ],
+              "symbols": [
+                "import { stages } from './keyword.js' // stages",
+                "import { buildKeywordIndex } from './keyword.js' // function buildKeywordIndex(documents, stage = 'ranked')",
+                "import { keywordTerms } from './keyword.js' // function keywordTerms({ options, vocabulary }, query)",
+                "import { isIdentifier } from './keyword.js' // function isIdentifier(term)",
+                "import { rankTerms } from './keyword.js' // function rankTerms(engine, terms, profile = 'full')",
+                "import { keywordSearch } from './keyword.js' // function keywordSearch(engine, query, profile = 'full')",
+                "settings is private in src/keyword.js",
+                "nearby is private in src/keyword.js",
+                "inWindow is private in src/keyword.js",
+                "import { buildIndex } from './search.js' // function buildIndex(documents)",
+                "import { search } from './search.js' // function search(index, query, profile = 'full')",
+                "import data from '../data/expansion.json' with { type: 'json' }"
+              ]
+            },
+            {
+              "action": "diagnose",
+              "elapsed_ms": 386310,
+              "sha256": "85dceedc7c7535f9534b297e625c7e49d852f61b0dd9392f1ee6f1713c166fdf",
+              "issues": [
+                {
+                  "kind": "syntax",
+                  "detail": "Identifier 'keywordSearch' has already been declared (53:9) near function keywordSearch(engine, query, profile = 'full') {"
+                }
+              ],
+              "symbols": [
+                "import { analyze } from './german.js' // function analyze(text, { stems, synonyms }, keepOriginal = false)",
+                "import { stages } from './keyword.js' // stages",
+                "import { buildKeywordIndex } from './keyword.js' // function buildKeywordIndex(documents, stage = 'ranked')",
+                "import { keywordTerms } from './keyword.js' // function keywordTerms({ options, vocabulary }, query)",
+                "import { isIdentifier } from './keyword.js' // function isIdentifier(term)",
+                "import { rankTerms } from './keyword.js' // function rankTerms(engine, terms, profile = 'full')",
+                "import { keywordSearch } from './keyword.js' // function keywordSearch(engine, query, profile = 'full')",
+                "settings is private in src/keyword.js",
+                "canCorrect is private in src/keyword.js",
+                "swap is private in src/keyword.js",
+                "nearby is private in src/keyword.js",
+                "inWindow is private in src/keyword.js",
+                "import { buildIndex } from './search.js' // function buildIndex(documents)",
+                "import { search } from './search.js' // function search(index, query, profile = 'full')",
+                "import data from '../data/expansion.json' with { type: 'json' }"
+              ]
+            },
+            {
+              "action": "submit",
+              "elapsed_ms": 386311,
+              "sha256": "85dceedc7c7535f9534b297e625c7e49d852f61b0dd9392f1ee6f1713c166fdf",
+              "fallback": false
+            }
+          ],
+          "checks": null,
+          "submitted": "85dceedc7c7535f9534b297e625c7e49d852f61b0dd9392f1ee6f1713c166fdf"
+        }
+      ],
+      "name": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "agent_seconds": 600,
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1536
+      },
+      "max_repairs": 3,
+      "node": "v22.24.0",
+      "timeout_seconds": 30,
+      "limits": {
+        "cpus": 1.0,
+        "memory_mb": 256,
+        "pids": 64
+      }
+    }
+  ],
+  "task": {
+    "id": "wiki-search-001",
+    "snapshot": "c768847086788771fd0d598bbe4f57f4b9b3dc08b76e6a24bbe893b421fe61e9",
+    "prompt_sha256": "02f88bf9990b45864dedf1dcfd3636704fa6c0ca4322e53a74c8b93acc1c28e3",
+    "checks_sha256": "4e7e0b34fa09656005cdd35bcc41e2e9ce4577826ee2b34f35e92eb703d10637"
+  }
+}
