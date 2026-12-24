@@ -50,6 +50,8 @@ def generate(
     source: Snapshot,
     trace: Path,
     strategy: Strategy = Strategy.FEEDBACK,
+    *,
+    first_draft: dict[str, str] | None = None,
 ) -> str | dict[str, str]:
     if backend.runtime != Runtime.DOCKER:
         raise ValueError("Modellcode darf nur im Docker-Modus laufen")
@@ -189,6 +191,8 @@ def generate(
         )["result"]
 
     code = write(context)
+    if task.workshop and first_draft is not None:
+        first_draft.update(unpack(code))
     if strategy == Strategy.TOOLS:
 
         def restart(text):

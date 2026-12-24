@@ -6,7 +6,7 @@ import pytest
 from agentlab.benchmark import summarize, usage
 from agentlab.coding import Strategy, generate
 from agentlab.grading import Cases
-from agentlab.ollama import Ollama
+from agentlab.ollama import Ollama, TokenLimit
 from agentlab.runner import save_report, trial
 from agentlab.sandbox import Backend, Runtime
 from agentlab.snapshot import snapshot
@@ -14,6 +14,59 @@ from agentlab.tasks import Agent, TaskSpec, discover
 
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = {t.spec.id: t for t in discover(ROOT) if t.workshop}
+
+
+@pytest.mark.parametrize("second", ["fixed", "same", "limit"])
+def test_blind_replay_after_submission(tmp_path, monkeypatch, second):
+    task = TASKS["workshop-page"]
+    cases = Cases.load(task)
+    calls = []
+
+    def chat(self, messages, schema, timeout):
+        assert "evaluate" not in calls
+        assert "one-page" not in str(messages)
+        calls.append("chat")
+        if len(calls) > 1 and second == "limit":
+            raise TokenLimit({"prompt_eval_count": 200, "eval_count": 1536})
+        return {"content": "fixed" if len(calls) > 1 and second == "fixed" else "wrong"}, {}
+
+    def execute(self, payload, limits, seconds):
+        stage = payload["stage"]
+        calls.append(stage)
+        if stage == "preview":
+            assert payload["example"] == {"input": [20, 10], "expected": 2}
+            assert "contract" not in payload and "regression" not in payload
+            result = {"passed": False, "problem": "wrong answer"}
+        elif stage == "agent":
+            result = payload["replacement"]
+        else:
+            assert stage == "evaluate"
+            correct = payload["files"]["src/page.js"] == "fixed\n"
+            result = {
+                g: [case["expected"] if correct else -1 for case in getattr(cases, g)]
+                for g in ("contract", "regression")
+            }
+        return {"result": result, "node": "v22.15.0"}
+
+    monkeypatch.setattr(Backend, "execute", execute)
+    monkeypatch.setattr(Ollama, "chat", chat)
+    row = trial(
+        Backend(ROOT, Runtime.DOCKER, "test"),
+        task,
+        snapshot(task),
+        Ollama("local:3b", "a" * 64, 60),
+        1,
+        tmp_path,
+        strategy=Strategy.FEEDBACK,
+    )
+    assert not row["errors"]
+    assert row["initial"]["outcome"] == "failed"
+    assert row["initial"]["checks"]["contract"]["passed"] == 0
+    assert row["outcome"] == ("solved" if second == "fixed" else "failed")
+    assert calls[:3] == ["chat", "preview", "chat"]
+    assert calls.count("evaluate") == (2 if second == "fixed" else 1)
+    if second == "limit":
+        assert row["checks"] is None and "generation_limit" in row and "agent" not in calls
 
 
 @pytest.mark.parametrize("done", [True, False])

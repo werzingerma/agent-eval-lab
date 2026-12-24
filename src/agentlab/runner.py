@@ -1,4 +1,5 @@
 import difflib
+import hashlib
 import json
 import subprocess
 import time
@@ -53,6 +54,28 @@ def differences(task: Task, agent: Agent, evaluation: Evaluation) -> list[str]:
     return errors
 
 
+def evaluate(backend, task, files, cases, seconds, node):
+    answer = backend.execute(
+        {"stage": "evaluate", "files": files, **cases.inputs(), **task.worker_options},
+        task.spec.limits,
+        seconds,
+    )
+    if node is not None and answer["node"] != node:
+        raise ValueError("Unterschiedliche Node-Versionen im selben Versuch")
+    result = answer["result"]
+    if isinstance(result, dict) and "candidateError" in result:
+        return {
+            "outcome": "failed",
+            "candidate_error": str(result["candidateError"])[:500],
+            "checks": None,
+        }
+    evaluation = Evaluation.model_validate(cases.grade(result))
+    if any(group.total != getattr(task.spec.totals, name) for name, group in evaluation):
+        raise ValueError("Unvollständige Testsuite")
+    solved = all(not group.failures for _, group in evaluation)
+    return {"outcome": "solved" if solved else "failed", "checks": evaluation.model_dump()}
+
+
 def trial(
     backend: Backend,
     task: Task,
@@ -84,13 +107,23 @@ def trial(
         "errors": [],
     }
     stage = "agent"
+    first_draft = {}
+    edits = None
     try:
         replacement = None
         if isinstance(agent, Ollama):
+            if task.workshop:
+                cases = cases or Cases.load(task)
+                record["prompt_sha256"] = hashlib.sha256(task.prompt.encode()).hexdigest()
+                record["checks_sha256"] = hashlib.sha256(
+                    json.dumps([cases.contract, cases.regression], sort_keys=True).encode()
+                ).hexdigest()
             trace = output / f"{key}.jsonl"
             record["trace"] = trace.name
             record["strategy"] = strategy.value
-            replacement = generate(agent, backend, task, source, trace, strategy)
+            replacement = generate(
+                agent, backend, task, source, trace, strategy, first_draft=first_draft
+            )
             deadline = time.perf_counter() + task.spec.timeout_seconds
         elif task.workshop and agent != Agent.NOOP:
             replacement = {
@@ -137,36 +170,19 @@ def trial(
         stage = "evaluate"
         if cases is None:
             cases = Cases.load(task)
-        answer = backend.execute(
-            {
-                "stage": stage,
-                "files": {**source.files, **edits},
-                **cases.inputs(),
-                **task.worker_options,
-            },
-            task.spec.limits,
+        result = evaluate(
+            backend,
+            task,
+            {**source.files, **edits},
+            cases,
             deadline - time.perf_counter(),
+            record["node"],
         )
-        if answer["node"] != record["node"]:
-            raise ValueError("Unterschiedliche Node-Versionen im selben Versuch")
-        result = answer["result"]
-        if isinstance(agent, Ollama) and isinstance(result, dict) and "candidateError" in result:
-            record["candidate_error"] = str(result["candidateError"])[:500]
-            record["outcome"] = "failed"
-            record["elapsed_ms"] = round((time.perf_counter() - start) * 1000)
-            return record
-        evaluation = Evaluation.model_validate(cases.grade(result))
         if time.perf_counter() > deadline:
             raise TimeoutError("Zeitbudget für den Versuch aufgebraucht")
-        record["checks"] = evaluation.model_dump()
         if isinstance(agent, Agent):
-            record["errors"] = differences(task, agent, evaluation)
-        elif any(
-            group.total != getattr(task.spec.totals, group_name) for group_name, group in evaluation
-        ):
-            raise ValueError("Unvollständige Testsuite")
-        solved = all(not group.failures for _, group in evaluation)
-        record["outcome"] = "solved" if solved else "failed"
+            record["errors"] = differences(task, agent, Evaluation.model_validate(result["checks"]))
+        record.update(result)
     except TokenLimit as exc:
         record["generation_limit"] = str(exc)
         record["outcome"] = "failed"
@@ -180,6 +196,32 @@ def trial(
     ) as exc:
         record["errors"] = [f"{stage}: {exc}"]
     record["elapsed_ms"] = round((time.perf_counter() - start) * 1000)
+    # Score the initial draft only after the chat is over. Exclude replay time from the trial.
+    if first_draft and record["outcome"] != "error":
+        if first_draft == edits:
+            record["initial"] = {
+                k: record[k] for k in ("outcome", "checks", "candidate_error") if k in record
+            }
+        else:
+            try:
+                record["initial"] = evaluate(
+                    backend,
+                    task,
+                    first_draft,
+                    cases or Cases.load(task),
+                    task.spec.timeout_seconds,
+                    record.get("node"),
+                )
+            except (
+                OSError,
+                ValueError,
+                RuntimeError,
+                subprocess.TimeoutExpired,
+                KeyError,
+                TypeError,
+            ) as exc:
+                record["initial"] = {"outcome": "error", "checks": None, "error": str(exc)}
+                record["errors"].append(f"initial: {exc}")
     return record
 
 
@@ -254,7 +296,10 @@ def save_report(output: Path, report: dict) -> None:
             has_failures = True
         lines += [f"### {row['task']} · {row['agent']} · Versuch {row['attempt']}", ""]
         if "generation_limit" in row:
-            lines += [row["generation_limit"] + ". Die Tests wurden nicht gestartet.", ""]
+            lines += [
+                row["generation_limit"] + ". Die unvollständige Fassung wurde nicht ausgeführt.",
+                "",
+            ]
         if "candidate_error" in row:
             lines += [
                 "Der Lösungscode hat einen Fehler ausgelöst. Details stehen in `report.json`.",

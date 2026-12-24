@@ -6,7 +6,7 @@ on:
         description: Einzelversuch, Modellvergleich oder Strategievergleich
         type: choice
         default: single
-        options: [single, benchmark, strategies, tools, workshop]
+        options: [single, benchmark, strategies, tools, workshop, workshop-strategies]
 permissions:
   contents: read
 
@@ -15,12 +15,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: ${{ fromJSON((inputs.mode == 'strategies' || inputs.mode == 'tools' || inputs.mode == 'workshop') && '["coder-small","coder","general"]' || '["standard"]') }}
+        variant: ${{ fromJSON((inputs.mode == 'strategies' || inputs.mode == 'tools' || startsWith(inputs.mode, 'workshop')) && '["coder-small","coder","general"]' || '["standard"]') }}
+        method: ${{ fromJSON(inputs.mode == 'workshop-strategies' && '["direct","feedback","iterate","plan","tools"]' || '["default"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     env:
       MODEL: ${{ matrix.variant == 'coder-small' && 'qwen2.5-coder:1.5b' || matrix.variant == 'general' && 'qwen2.5:3b' || 'qwen2.5-coder:3b' }}
       MODE: ${{ inputs.mode }}
+      METHOD: ${{ matrix.method }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,7 +39,7 @@ jobs:
             ollama/ollama@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
           curl --retry 20 --retry-all-errors --retry-delay 2 --max-time 5 \
             -fsS http://127.0.0.1:11434/api/version
-          docker exec ollama ollama pull "$MODEL"
+          docker exec ollama ollama pull "$MODEL" || (sleep 10 && docker exec ollama ollama pull "$MODEL")
           if [ "$MODE" = benchmark ]; then
             docker exec ollama ollama pull qwen2.5-coder:1.5b
             docker exec ollama ollama pull qwen2.5:3b
@@ -63,8 +65,13 @@ jobs:
         run: |
           agentlab run --suite workshop --runtime docker --model "$MODEL" --strategy direct --agent-seconds 300
           for report in runs/*/report.md; do head -n 16 "$report" >> "$GITHUB_STEP_SUMMARY"; done
+      - name: Measure one strategy on all workshop tasks
+        if: inputs.mode == 'workshop-strategies'
+        run: |
+          agentlab run --suite workshop --runtime docker --model "$MODEL" --strategy "$METHOD" --agent-seconds 600
+          for report in runs/*/report.md; do head -n 16 "$report" >> "$GITHUB_STEP_SUMMARY"; done
       - name: Show comparison
-        if: always() && inputs.mode != 'single' && inputs.mode != 'workshop'
+        if: always() && inputs.mode != 'single' && !startsWith(inputs.mode, 'workshop')
         run: |
           for report in runs/*/comparison.md; do
             if [ -f "$report" ]; then sed '/^\[Versuche und Patches\]/d' "$report" >> "$GITHUB_STEP_SUMMARY"; fi
@@ -73,7 +80,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.variant != 'standard' && format('{0}-{1}', inputs.mode, matrix.variant) || 'experiment' }}
+          name: ${{ matrix.method != 'default' && format('phase08-{0}-{1}', matrix.variant, matrix.method) || matrix.variant != 'standard' && format('{0}-{1}', inputs.mode, matrix.variant) || 'experiment' }}
           path: runs/
           retention-days: 14
       - name: Stop Ollama and verify sandbox cleanup
