@@ -4,6 +4,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated
 from uuid import uuid4
+from zipfile import BadZipFile
 
 import typer
 import yaml
@@ -17,6 +18,7 @@ from .runner import check_runtime, save_report, trial
 from .sandbox import Backend, Runtime, resolve_image
 from .snapshot import snapshot
 from .tasks import Agent, Task, discover
+from .workshop import combine, write_comparison
 
 app = typer.Typer(
     no_args_is_help=True, help="Agent Evaluation Lab · Skriptkontrollen und lokale Coding-Modelle"
@@ -53,6 +55,22 @@ def show(task_id: str):
             typer.echo(task.prompt)
             return
     raise typer.BadParameter(f"Unbekannte Aufgabe: {task_id}")
+
+
+@app.command("workshop-report")
+def workshop_report(
+    sources: Annotated[list[Path], typer.Argument(exists=True, help="ZIP-Archive oder Laufordner")],
+    output: Annotated[Path | None, typer.Option(help="Neuer Ausgabeordner")] = None,
+):
+    """Erstentwürfe und Abgaben der Workshop-Strategien vergleichen."""
+    destination = output or Path("runs") / ("workshop-" + uuid4().hex[:8])
+    try:
+        comparison = combine(sources)
+        write_comparison(destination, comparison)
+    except (OSError, ValueError, TypeError, KeyError, BadZipFile) as exc:
+        typer.echo(f"Auswertung fehlgeschlagen: {exc}", err=True)
+        raise typer.Exit(2) from exc
+    typer.echo(f"Vergleich: {destination / 'comparison.md'}")
 
 
 @app.command("compare")

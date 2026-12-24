@@ -6,7 +6,7 @@ Wie gut muss ein Test sein, damit er eine schlechte Lösung erkennt? Das wollte 
 
 Für den ersten Versuch habe ich einen Fehler aus meiner [Wiki-Suche](https://werzingerma.github.io/#suchprojekt) genommen. Suche ich nach „F1“, finde ich den Artikel zur Klassifikation. Gebe ich „F1-Score“ ein, bleibt die Liste leer. Mit einer einzelnen `if`-Abfrage kann ich genau dieses Beispiel reparieren. Bei „kNN“ habe ich dann aber immer noch dasselbe Problem.
 
-Neu in [Phase 07](#phase-07--sieben-aufgaben-rund-um-die-suche) sind sieben kleine Aufgaben, vom Zählen der Seiten bis zum Schreiben von Tests.
+In [Phase 08](#phase-08--was-bringt-die-korrektur) vergleiche ich fünf Strategien auf den sieben Aufgaben aus [Phase 07](#phase-07--sieben-aufgaben-rund-um-die-suche).
 
 ## Phase 01 · Drei bekannte Lösungen
 
@@ -271,6 +271,40 @@ Auf GitHub startet **Run workflow → workshop** im [Ollama-Experiment](.github/
 Bei diesen Übungen sind alle Quelldateien schon im ersten Prompt. Deshalb haben `inspect` und `direct` hier dieselben Informationen. Die Strategien mit Feedback sehen vor der Abgabe nur das erste Beispiel aus der Aufgabenstellung. Bei `tools` prüfe ich zusätzlich Syntax und Exportnamen. Die Schwierigkeitsgrade im Katalog sind meine Einschätzung.
 
 Seit Phase 07 unterscheide ich bei allen Modellversuchen zwei Fälle. Meldet Ollama am Ende der Antwort ausdrücklich `done_reason: length`, hat das Modell sein Budget aufgebraucht. Der Versuch zählt als ungelöst und bekommt keine Testwerte. Der Runner verwirft den unvollständigen Code. Bricht die Übertragung ab oder fehlt die Abschlussmeldung, bleibt das ein Lauffehler.
+
+## Phase 08 · Was bringt die Korrektur?
+
+Das kleine Coder-Modell zieht mit einer Korrektur mit den beiden größeren Modellen im direkten Durchgang gleich. Alle drei schaffen dann den Seitenzähler. Was mir mehr aufgefallen ist, steht im [Versuchsbericht](results/phase-08/README.md). In 27 von 54 Versuchen mit Korrekturen hat das Modell immer wieder exakt denselben Code geschrieben.
+
+Wenn ein Modell mit drei Versuchen mehr Aufgaben löst als mit einem, würde ich erst mal sagen, dass die Korrektur geholfen hat. In Phase 07 kamen aber schon beim Wiederholen desselben Prompts unterschiedliche Lösungen heraus. Vielleicht war der erste Entwurf beim zweiten Durchgang einfach besser.
+
+Deshalb merke ich mir jetzt den ersten vollständigen Entwurf pro Versuch. Erst wenn der Chat vorbei ist, lasse ich die ganze Testsuite auf die Abgabe und auf den ersten Entwurf los. Bei identischem Code reicht eine Auswertung. So kann ich zum Beispiel sehen, ob eine Korrektur zwar den öffentlichen Beispielfall repariert, aber einen anderen Test kaputt macht. Die zusätzliche Prüfung zählt nicht zur gemessenen Laufzeit.
+
+| Strategie | Vor dem ersten Entwurf | Danach |
+| --- | --- | --- |
+| `direct` | Aufgabe und alle Ausgangsdateien | Sofort abgeben |
+| `feedback` | Wie bei `direct` | Bei einem Fehler im öffentlichen Beispiel einmal korrigieren |
+| `iterate` | Wie bei `direct` | Bis zu drei Korrekturen am selben Beispiel |
+| `plan` | Erst ein bis drei Schritte aufschreiben | Wie bei `iterate` |
+| `tools` | Wie bei `direct` | Syntax und Exportnamen prüfen, dann das Beispiel ausführen. Bis zu drei Korrekturen, bei wiederholten Fehlern kann der Chat neu starten |
+
+Wenn das Beispiel passt, endet die Korrektur. Ein grünes Beispiel sagt also noch nichts darüber aus, ob der Rest funktioniert. Die Werkzeuge dürfen bei einem kaputten letzten Entwurf auf eine frühere, statisch gültige Fassung zurückgreifen. Die Dateiauswahl aus `inspect` entfällt, weil bei diesen Aufgaben alle Dateien schon offen sind.
+
+### Vergleich wiederholen
+
+Im [Workflow](https://github.com/werzingerma/agent-eval-lab/actions/workflows/model.yml) startet `workshop-strategies` alle 15 Kombinationen aus drei Modellen und fünf Strategien. Jeder Job bearbeitet alle sieben Aufgaben. Lokal kann ich mit einem Modell anfangen.
+
+```sh
+agentlab compare --suite workshop --model qwen2.5-coder:1.5b --strategy direct --strategy feedback --strategy iterate --strategy plan --strategy tools --repeat 1 --agent-seconds 600
+```
+
+An `agentlab workshop-report` übergebe ich den erzeugten Vergleichsordner, mehrere einzelne Laufordner oder die heruntergeladenen ZIP-Archive. Der Befehl erzeugt einen neuen Ordner mit einer Tabelle und allen Einzelwerten. Für den Vergleich mit einer einzigen Korrekturrunde reichen diese zwei Archive aus demselben Lauf.
+
+```sh
+agentlab workshop-report phase08-coder-small-direct.zip phase08-coder-small-feedback.zip
+```
+
+Für den Bericht brauche ich pro Modell einmal `direct` und dieselben weiteren Strategien. Jede Aufgabe muss genau einmal vorkommen. Bei unterschiedlichen Modellständen unter demselben Namen, anderen Aufgaben, veränderten Tests oder abweichenden Budgets bricht die Auswertung ab.
 
 ## Woher der Code kommt
 

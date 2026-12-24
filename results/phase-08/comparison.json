@@ -1,0 +1,4150 @@
+{
+  "settings": {
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 1536
+    },
+    "agent_seconds": 600
+  },
+  "models": {
+    "qwen2.5-coder:3b": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+    "qwen2.5-coder:1.5b": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+    "qwen2.5:3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "tasks": {
+    "workshop-filters": {
+      "snapshot": {
+        "source": "fixture",
+        "sha256": "9e6473d4d69129039e87ea66ad38a38493074f2b43cd890f446439c915a9fa2a"
+      },
+      "prompt_sha256": "eff32e54edef8fdddee411ecec57d872c8ebec59216cb1f7bb889ad87d554bd2",
+      "checks_sha256": "a4eb09b160077916bf22c572e61e945d992f370af331ed633675f27fd5bcb38b",
+      "timeout_seconds": 30,
+      "limits": {
+        "cpus": 1.0,
+        "memory_mb": 256,
+        "pids": 64
+      }
+    },
+    "workshop-format": {
+      "snapshot": {
+        "source": "fixture",
+        "sha256": "afbd444505878626e4d48f882350ca84e90094d319300c57bf1d063cd64be212"
+      },
+      "prompt_sha256": "c42dd2383d1830c76ba573ed0e6303880e77bcc3ca7b54cbd16677d6a7827eec",
+      "checks_sha256": "4a9d800ae1e4b9d7ebc847e3984db148c3f9c23b65bbf16673e438d5f6a16098",
+      "timeout_seconds": 30,
+      "limits": {
+        "cpus": 1.0,
+        "memory_mb": 256,
+        "pids": 64
+      }
+    },
+    "workshop-lookup": {
+      "snapshot": {
+        "source": "fixture",
+        "sha256": "30336464d1c8ed603a3e3367582e1d3005c78f962c94e48ed06b6c636d6a77e1"
+      },
+      "prompt_sha256": "837b0f2a3bae8d8c623b2b1b8cf7113eeb3a47b4806e8aab0333e9326a23d0b0",
+      "checks_sha256": "48a944ee4b5150499250d9dd61104ae1df766a50c2ee08a94dcac37298857831",
+      "timeout_seconds": 30,
+      "limits": {
+        "cpus": 1.0,
+        "memory_mb": 256,
+        "pids": 64
+      }
+    },
+    "workshop-merge": {
+      "snapshot": {
+        "source": "fixture",
+        "sha256": "d99edeeb3d6a88e88f0dca1a85f5ae0c95481859f11a65a1f1e6e81056f8d96d"
+      },
+      "prompt_sha256": "1dd42fcdc66946097084b508cddf52b2a2f16c015ec5561f7cbefef0b3403fb8",
+      "checks_sha256": "9b6eac3ad4b241049b19be5dbac93f0fd70637cdd49248148736e8462466c9bf",
+      "timeout_seconds": 30,
+      "limits": {
+        "cpus": 1.0,
+        "memory_mb": 256,
+        "pids": 64
+      }
+    },
+    "workshop-page": {
+      "snapshot": {
+        "source": "fixture",
+        "sha256": "fe68071f4fb11fedcbcc2970e04c080fbba46ab93621d8a18972df99b501b63a"
+      },
+      "prompt_sha256": "01b956e846d1096ef639e237ceb8f418e016f838c80cb16ac7f5beb99069eefc",
+      "checks_sha256": "a42964b0c87fbc6d69d70254525775f2f04274ce78f68aff9d07b12cf9adbfd8",
+      "timeout_seconds": 30,
+      "limits": {
+        "cpus": 1.0,
+        "memory_mb": 256,
+        "pids": 64
+      }
+    },
+    "workshop-tags": {
+      "snapshot": {
+        "source": "fixture",
+        "sha256": "621ff28230ca2dcf0eca7cda26f4a52e1db03f5d4a8fc7c590a9bce5bd090aa9"
+      },
+      "prompt_sha256": "a69c12f5200053d9b60e6e8d1cd8d041c9823e2ee454e9dbda9b838727bf8445",
+      "checks_sha256": "e16a86b227ae7f92d2cc1dc6471305d7b7845d54e6f9671fb2ec743fa2b12dca",
+      "timeout_seconds": 30,
+      "limits": {
+        "cpus": 1.0,
+        "memory_mb": 256,
+        "pids": 64
+      }
+    },
+    "workshop-tests": {
+      "snapshot": {
+        "source": "fixture",
+        "sha256": "c2b0d6ade9fddbfbd63bfcfafa0213a9aa5d5b29e3afb07fcefa2ecf51d7715d"
+      },
+      "prompt_sha256": "eecd4f1a0736984a13195390e0f6be6764ef748af49faa88649f1e2e5eeae35d",
+      "checks_sha256": "78901e46b10534f539549be9db8357931a18a2e3e5606915b5efb43e1b7dc151",
+      "timeout_seconds": 30,
+      "limits": {
+        "cpus": 1.0,
+        "memory_mb": 256,
+        "pids": 64
+      }
+    }
+  },
+  "variants": [
+    {
+      "name": "qwen2.5-coder:1.5b",
+      "strategy": "direct",
+      "started": "2026-12-24T01:56:06.411922+00:00",
+      "image": "sha256:898582e6c84d3340dd813ae770bff1c4a6f34fc0938e365513ced653e932d3dc",
+      "node": "v22.24.0",
+      "summary": {
+        "solved": 0,
+        "evaluated": 7,
+        "errors": 0,
+        "limits": 0,
+        "paired": 7,
+        "gained": 0,
+        "lost": 0,
+        "repairs": 0,
+        "input_tokens": 2118,
+        "output_tokens": 471
+      },
+      "trials": [
+        {
+          "task": "workshop-filters",
+          "initial": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          },
+          "elapsed_ms": 11763,
+          "input_tokens": 638,
+          "output_tokens": 53,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [
+            "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-format",
+          "initial": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/anchor"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/anchor"
+            ]
+          },
+          "elapsed_ms": 4013,
+          "input_tokens": 226,
+          "output_tokens": 49,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [
+            "cbcefbec5043d9e27756cb2ce91e8c5c1b052f8cdc1e3f293d656d9dcc00aab3"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-lookup",
+          "initial": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/order"
+            ]
+          },
+          "elapsed_ms": 4249,
+          "input_tokens": 302,
+          "output_tokens": 33,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [
+            "845075a10f80a7a592ce4cb9ed40b6ed67922d12bc7870c1ad3f4e8cb7d7e43e"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-merge",
+          "initial": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "elapsed_ms": 5874,
+          "input_tokens": 305,
+          "output_tokens": 80,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [
+            "aa589c4b3fffc9419e03f13b895d24ab326aa2a3e9c9d1709780e4ee02d6ea22"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-page",
+          "initial": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/full",
+              "contract/empty",
+              "contract/one-page",
+              "contract/unit"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/full",
+              "contract/empty",
+              "contract/one-page",
+              "contract/unit"
+            ]
+          },
+          "elapsed_ms": 3000,
+          "input_tokens": 199,
+          "output_tokens": 26,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [
+            "fd60a2d7bdf449a81d50be81ee52bdf29f8fc95d1b255407b23ef245124fc858"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tags",
+          "initial": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          },
+          "elapsed_ms": 3644,
+          "input_tokens": 197,
+          "output_tokens": 45,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [
+            "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tests",
+          "initial": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/mutation",
+              "regression/slice"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/mutation",
+              "regression/slice"
+            ]
+          },
+          "elapsed_ms": 8858,
+          "input_tokens": 251,
+          "output_tokens": 185,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [
+            "3bfcd8c6b5167aabd8f52168f931bce908b355c255bc94a078abc113775e27c2"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "name": "qwen2.5-coder:1.5b",
+      "strategy": "feedback",
+      "started": "2026-12-24T01:56:12.394127+00:00",
+      "image": "sha256:d27c29805d1a6d919de4d8d7c2ca62fe0ea4f7da0eba632af2514fdb9ea678e5",
+      "node": "v22.24.0",
+      "summary": {
+        "solved": 1,
+        "evaluated": 7,
+        "errors": 0,
+        "limits": 0,
+        "paired": 7,
+        "gained": 1,
+        "lost": 0,
+        "repairs": 6,
+        "input_tokens": 4878,
+        "output_tokens": 1203
+      },
+      "trials": [
+        {
+          "task": "workshop-filters",
+          "initial": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          },
+          "elapsed_ms": 12365,
+          "input_tokens": 1622,
+          "output_tokens": 102,
+          "repairs": 1,
+          "previews": [
+            false
+          ],
+          "drafts": [
+            "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a",
+            "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-format",
+          "initial": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/anchor"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 1,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/anchor",
+              "regression/empty"
+            ]
+          },
+          "elapsed_ms": 14560,
+          "input_tokens": 559,
+          "output_tokens": 211,
+          "repairs": 1,
+          "previews": [
+            false
+          ],
+          "drafts": [
+            "cbcefbec5043d9e27756cb2ce91e8c5c1b052f8cdc1e3f293d656d9dcc00aab3",
+            "29ec3f04e4ec2ec87fc933884b9cc83d4ca3f2ef2332633b9cd5d084db584167"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-lookup",
+          "initial": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "candidate_error"
+          },
+          "elapsed_ms": 13589,
+          "input_tokens": 712,
+          "output_tokens": 188,
+          "repairs": 1,
+          "previews": [
+            false
+          ],
+          "drafts": [
+            "845075a10f80a7a592ce4cb9ed40b6ed67922d12bc7870c1ad3f4e8cb7d7e43e",
+            "1c3c1478c70b82f10562789782c2a2b2be6f0b058f1b9dd186fe746abd5b9372"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-merge",
+          "initial": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "elapsed_ms": 19982,
+          "input_tokens": 755,
+          "output_tokens": 296,
+          "repairs": 1,
+          "previews": [
+            false
+          ],
+          "drafts": [
+            "aa589c4b3fffc9419e03f13b895d24ab326aa2a3e9c9d1709780e4ee02d6ea22",
+            "f5d53b05484b1c8dcec555492d751cc6a6e32f080f004f4a69d8613fe1a53a4f"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-page",
+          "initial": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/full",
+              "contract/empty",
+              "contract/one-page",
+              "contract/unit"
+            ]
+          },
+          "final": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "elapsed_ms": 4392,
+          "input_tokens": 480,
+          "output_tokens": 44,
+          "repairs": 1,
+          "previews": [
+            false
+          ],
+          "drafts": [
+            "fd60a2d7bdf449a81d50be81ee52bdf29f8fc95d1b255407b23ef245124fc858",
+            "204dd21c3257e5f04b97221475e22b33e09053534a7bc7d7f9a6a6e752154873"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tags",
+          "initial": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          },
+          "elapsed_ms": 12082,
+          "input_tokens": 499,
+          "output_tokens": 177,
+          "repairs": 1,
+          "previews": [
+            false
+          ],
+          "drafts": [
+            "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3",
+            "39967946e5c6eb032f68bc07c7dd0327c39f754a95e9a5ce6641f682bcf9e5c7"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tests",
+          "initial": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/mutation",
+              "regression/slice"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/mutation",
+              "regression/slice"
+            ]
+          },
+          "elapsed_ms": 12206,
+          "input_tokens": 251,
+          "output_tokens": 185,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "3bfcd8c6b5167aabd8f52168f931bce908b355c255bc94a078abc113775e27c2"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "name": "qwen2.5-coder:1.5b",
+      "strategy": "iterate",
+      "started": "2026-12-24T01:56:05.015059+00:00",
+      "image": "sha256:cb0347c7cf4fe5467c63661b70713f5284c6c9babec7cb72882556ea9e335f4d",
+      "node": "v22.24.0",
+      "summary": {
+        "solved": 1,
+        "evaluated": 7,
+        "errors": 0,
+        "limits": 0,
+        "paired": 7,
+        "gained": 1,
+        "lost": 0,
+        "repairs": 16,
+        "input_tokens": 12383,
+        "output_tokens": 1822
+      },
+      "trials": [
+        {
+          "task": "workshop-filters",
+          "initial": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          },
+          "elapsed_ms": 19519,
+          "input_tokens": 4628,
+          "output_tokens": 200,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a",
+            "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a",
+            "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a",
+            "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-format",
+          "initial": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/anchor"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 1,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/anchor",
+              "regression/path"
+            ]
+          },
+          "elapsed_ms": 15356,
+          "input_tokens": 1552,
+          "output_tokens": 305,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "cbcefbec5043d9e27756cb2ce91e8c5c1b052f8cdc1e3f293d656d9dcc00aab3",
+            "1e6eaf3f2111cd36d59e7951f27eab3fec032105d1e7c8428458991b8baa008f",
+            "1e6eaf3f2111cd36d59e7951f27eab3fec032105d1e7c8428458991b8baa008f",
+            "1e6eaf3f2111cd36d59e7951f27eab3fec032105d1e7c8428458991b8baa008f"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-lookup",
+          "initial": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/duplicate",
+              "contract/order",
+              "regression/single"
+            ]
+          },
+          "elapsed_ms": 19129,
+          "input_tokens": 1934,
+          "output_tokens": 388,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "845075a10f80a7a592ce4cb9ed40b6ed67922d12bc7870c1ad3f4e8cb7d7e43e",
+            "ca17db7c33e7d3ae3109328de09646162dc4ff6f9b35be3f0048e688cdcd12a0",
+            "ca17db7c33e7d3ae3109328de09646162dc4ff6f9b35be3f0048e688cdcd12a0",
+            "ca17db7c33e7d3ae3109328de09646162dc4ff6f9b35be3f0048e688cdcd12a0"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-merge",
+          "initial": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "elapsed_ms": 21392,
+          "input_tokens": 2117,
+          "output_tokens": 439,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "aa589c4b3fffc9419e03f13b895d24ab326aa2a3e9c9d1709780e4ee02d6ea22",
+            "f5d53b05484b1c8dcec555492d751cc6a6e32f080f004f4a69d8613fe1a53a4f",
+            "f5d53b05484b1c8dcec555492d751cc6a6e32f080f004f4a69d8613fe1a53a4f",
+            "f5d53b05484b1c8dcec555492d751cc6a6e32f080f004f4a69d8613fe1a53a4f"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-page",
+          "initial": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/full",
+              "contract/empty",
+              "contract/one-page",
+              "contract/unit"
+            ]
+          },
+          "final": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "elapsed_ms": 4348,
+          "input_tokens": 480,
+          "output_tokens": 44,
+          "repairs": 1,
+          "previews": [
+            false,
+            true
+          ],
+          "drafts": [
+            "fd60a2d7bdf449a81d50be81ee52bdf29f8fc95d1b255407b23ef245124fc858",
+            "204dd21c3257e5f04b97221475e22b33e09053534a7bc7d7f9a6a6e752154873"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tags",
+          "initial": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          },
+          "elapsed_ms": 13142,
+          "input_tokens": 1421,
+          "output_tokens": 261,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3",
+            "39967946e5c6eb032f68bc07c7dd0327c39f754a95e9a5ce6641f682bcf9e5c7",
+            "39967946e5c6eb032f68bc07c7dd0327c39f754a95e9a5ce6641f682bcf9e5c7",
+            "39967946e5c6eb032f68bc07c7dd0327c39f754a95e9a5ce6641f682bcf9e5c7"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tests",
+          "initial": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/mutation",
+              "regression/slice"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/mutation",
+              "regression/slice"
+            ]
+          },
+          "elapsed_ms": 8418,
+          "input_tokens": 251,
+          "output_tokens": 185,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "3bfcd8c6b5167aabd8f52168f931bce908b355c255bc94a078abc113775e27c2"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "name": "qwen2.5-coder:1.5b",
+      "strategy": "plan",
+      "started": "2026-12-24T01:56:02.855844+00:00",
+      "image": "sha256:c19cbdbcecc2c4007802fa6e57457b04e241fbe641ac1d8d92af78ef25f616b7",
+      "node": "v22.24.0",
+      "summary": {
+        "solved": 1,
+        "evaluated": 7,
+        "errors": 0,
+        "limits": 0,
+        "paired": 7,
+        "gained": 0,
+        "lost": 0,
+        "repairs": 15,
+        "input_tokens": 15939,
+        "output_tokens": 1481
+      },
+      "trials": [
+        {
+          "task": "workshop-filters",
+          "initial": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          },
+          "elapsed_ms": 19847,
+          "input_tokens": 5770,
+          "output_tokens": 274,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a",
+            "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a",
+            "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a",
+            "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-format",
+          "initial": {
+            "outcome": "failed",
+            "passed": 0,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/anchor",
+              "regression/path",
+              "regression/empty"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 0,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/anchor",
+              "regression/path",
+              "regression/empty"
+            ]
+          },
+          "elapsed_ms": 8554,
+          "input_tokens": 1938,
+          "output_tokens": 134,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "308dea380c15cad06bf90fd76a6ee68bcc2429d335302ca459da06227a70bade",
+            "308dea380c15cad06bf90fd76a6ee68bcc2429d335302ca459da06227a70bade",
+            "308dea380c15cad06bf90fd76a6ee68bcc2429d335302ca459da06227a70bade",
+            "308dea380c15cad06bf90fd76a6ee68bcc2429d335302ca459da06227a70bade"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-lookup",
+          "initial": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/order"
+            ]
+          },
+          "elapsed_ms": 11150,
+          "input_tokens": 2557,
+          "output_tokens": 188,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "845075a10f80a7a592ce4cb9ed40b6ed67922d12bc7870c1ad3f4e8cb7d7e43e",
+            "845075a10f80a7a592ce4cb9ed40b6ed67922d12bc7870c1ad3f4e8cb7d7e43e",
+            "845075a10f80a7a592ce4cb9ed40b6ed67922d12bc7870c1ad3f4e8cb7d7e43e",
+            "845075a10f80a7a592ce4cb9ed40b6ed67922d12bc7870c1ad3f4e8cb7d7e43e"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-merge",
+          "initial": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "elapsed_ms": 16781,
+          "input_tokens": 2786,
+          "output_tokens": 375,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "aa589c4b3fffc9419e03f13b895d24ab326aa2a3e9c9d1709780e4ee02d6ea22",
+            "aa589c4b3fffc9419e03f13b895d24ab326aa2a3e9c9d1709780e4ee02d6ea22",
+            "aa589c4b3fffc9419e03f13b895d24ab326aa2a3e9c9d1709780e4ee02d6ea22",
+            "aa589c4b3fffc9419e03f13b895d24ab326aa2a3e9c9d1709780e4ee02d6ea22"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-page",
+          "initial": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "final": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "elapsed_ms": 4340,
+          "input_tokens": 468,
+          "output_tokens": 75,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "79a86847b6e7c637b601215b2fedfe6dc291c49e796819fa5825204544f54475"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tags",
+          "initial": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          },
+          "elapsed_ms": 8525,
+          "input_tokens": 1865,
+          "output_tokens": 156,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "c1f962813acbdfcd0d9a44ad5c34bb2f86ffbb157618bf52a3a53012eb628110",
+            "c1f962813acbdfcd0d9a44ad5c34bb2f86ffbb157618bf52a3a53012eb628110",
+            "c1f962813acbdfcd0d9a44ad5c34bb2f86ffbb157618bf52a3a53012eb628110",
+            "c1f962813acbdfcd0d9a44ad5c34bb2f86ffbb157618bf52a3a53012eb628110"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tests",
+          "initial": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/mutation",
+              "regression/slice"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/mutation",
+              "regression/slice"
+            ]
+          },
+          "elapsed_ms": 10435,
+          "input_tokens": 555,
+          "output_tokens": 279,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "48b06acb8a1fe73347e5cb8331f4d2842c501dd7f40e463734730ebe7e3d5c61"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "name": "qwen2.5-coder:1.5b",
+      "strategy": "tools",
+      "started": "2026-12-24T01:56:03.958541+00:00",
+      "image": "sha256:46c8841195edbcb990f1d7aa6b2c44da9f332acd74ab58ad805f4f67aba6fbb1",
+      "node": "v22.24.0",
+      "summary": {
+        "solved": 0,
+        "evaluated": 7,
+        "errors": 0,
+        "limits": 0,
+        "paired": 7,
+        "gained": 0,
+        "lost": 0,
+        "repairs": 13,
+        "input_tokens": 7703,
+        "output_tokens": 1064
+      },
+      "trials": [
+        {
+          "task": "workshop-filters",
+          "initial": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          },
+          "elapsed_ms": 16437,
+          "input_tokens": 2438,
+          "output_tokens": 155,
+          "repairs": 2,
+          "previews": [
+            false
+          ],
+          "drafts": [
+            "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a",
+            "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a",
+            "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a"
+          ],
+          "issues": [],
+          "restarts": 1,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-format",
+          "initial": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/anchor"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/anchor"
+            ]
+          },
+          "elapsed_ms": 14450,
+          "input_tokens": 1311,
+          "output_tokens": 188,
+          "repairs": 3,
+          "previews": [],
+          "drafts": [
+            "cbcefbec5043d9e27756cb2ce91e8c5c1b052f8cdc1e3f293d656d9dcc00aab3",
+            "86e441b6684f6a5d963c17bd84699da35cd31246456a38bdc1b8504fbae04b32",
+            "86e441b6684f6a5d963c17bd84699da35cd31246456a38bdc1b8504fbae04b32",
+            "cbcefbec5043d9e27756cb2ce91e8c5c1b052f8cdc1e3f293d656d9dcc00aab3"
+          ],
+          "issues": [
+            "export",
+            "export"
+          ],
+          "restarts": 1,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-lookup",
+          "initial": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/order"
+            ]
+          },
+          "elapsed_ms": 8709,
+          "input_tokens": 1088,
+          "output_tokens": 95,
+          "repairs": 2,
+          "previews": [
+            false
+          ],
+          "drafts": [
+            "845075a10f80a7a592ce4cb9ed40b6ed67922d12bc7870c1ad3f4e8cb7d7e43e",
+            "845075a10f80a7a592ce4cb9ed40b6ed67922d12bc7870c1ad3f4e8cb7d7e43e",
+            "845075a10f80a7a592ce4cb9ed40b6ed67922d12bc7870c1ad3f4e8cb7d7e43e"
+          ],
+          "issues": [],
+          "restarts": 1,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-merge",
+          "initial": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "elapsed_ms": 17172,
+          "input_tokens": 1126,
+          "output_tokens": 236,
+          "repairs": 2,
+          "previews": [
+            false
+          ],
+          "drafts": [
+            "aa589c4b3fffc9419e03f13b895d24ab326aa2a3e9c9d1709780e4ee02d6ea22",
+            "aa589c4b3fffc9419e03f13b895d24ab326aa2a3e9c9d1709780e4ee02d6ea22",
+            "aa589c4b3fffc9419e03f13b895d24ab326aa2a3e9c9d1709780e4ee02d6ea22"
+          ],
+          "issues": [],
+          "restarts": 1,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-page",
+          "initial": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/full",
+              "contract/empty",
+              "contract/one-page",
+              "contract/unit"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/full",
+              "contract/empty",
+              "contract/one-page",
+              "contract/unit"
+            ]
+          },
+          "elapsed_ms": 6772,
+          "input_tokens": 733,
+          "output_tokens": 74,
+          "repairs": 2,
+          "previews": [
+            false
+          ],
+          "drafts": [
+            "fd60a2d7bdf449a81d50be81ee52bdf29f8fc95d1b255407b23ef245124fc858",
+            "fd60a2d7bdf449a81d50be81ee52bdf29f8fc95d1b255407b23ef245124fc858",
+            "fd60a2d7bdf449a81d50be81ee52bdf29f8fc95d1b255407b23ef245124fc858"
+          ],
+          "issues": [],
+          "restarts": 1,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tags",
+          "initial": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          },
+          "elapsed_ms": 10109,
+          "input_tokens": 756,
+          "output_tokens": 131,
+          "repairs": 2,
+          "previews": [
+            false
+          ],
+          "drafts": [
+            "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3",
+            "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3",
+            "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3"
+          ],
+          "issues": [],
+          "restarts": 1,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tests",
+          "initial": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/mutation",
+              "regression/slice"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/mutation",
+              "regression/slice"
+            ]
+          },
+          "elapsed_ms": 12533,
+          "input_tokens": 251,
+          "output_tokens": 185,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "3bfcd8c6b5167aabd8f52168f931bce908b355c255bc94a078abc113775e27c2"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "name": "qwen2.5-coder:3b",
+      "strategy": "direct",
+      "started": "2026-12-24T01:56:08.610306+00:00",
+      "image": "sha256:ab7afc2618ba519726244852ce69e91a95b476da2c6fd1194c9242dad95c49c4",
+      "node": "v22.24.0",
+      "summary": {
+        "solved": 1,
+        "evaluated": 7,
+        "errors": 0,
+        "limits": 1,
+        "paired": 6,
+        "gained": 0,
+        "lost": 0,
+        "repairs": 0,
+        "input_tokens": 2118,
+        "output_tokens": 1804
+      },
+      "trials": [
+        {
+          "task": "workshop-filters",
+          "initial": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          },
+          "elapsed_ms": 18668,
+          "input_tokens": 638,
+          "output_tokens": 57,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [
+            "3f337b3e222a39845227093b70fe72079052f60bbdace61a611a7ba1bc4e6db6"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-format",
+          "initial": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/anchor",
+              "regression/path",
+              "regression/empty"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/anchor",
+              "regression/path",
+              "regression/empty"
+            ]
+          },
+          "elapsed_ms": 5439,
+          "input_tokens": 226,
+          "output_tokens": 24,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [
+            "d8b65eab8e247a31a3f6158a5c3847571fc8db16665588cc70ce8e0451da4c86"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-lookup",
+          "initial": {
+            "outcome": "failed",
+            "passed": 6,
+            "failed": [
+              "contract/duplicate"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 6,
+            "failed": [
+              "contract/duplicate"
+            ]
+          },
+          "elapsed_ms": 8682,
+          "input_tokens": 302,
+          "output_tokens": 46,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [
+            "9893bb75dca3449a02bbb8a5f13d99765b0c1f8d6a0288f488cf575785b2da02"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-merge",
+          "initial": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/touch",
+              "contract/nested",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/touch",
+              "contract/nested",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "elapsed_ms": 11958,
+          "input_tokens": 305,
+          "output_tokens": 74,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [
+            "2a1ebd71864c34e0de8daca71f21ac904f2e0235271c7d137c2edd94fe50646a"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-page",
+          "initial": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "final": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "elapsed_ms": 4864,
+          "input_tokens": 199,
+          "output_tokens": 22,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [
+            "c18cd6e5be010d8911190916fc1607d75f8c999c4d20118b6bdf1c9272a4913a"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tags",
+          "initial": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          },
+          "elapsed_ms": 7357,
+          "input_tokens": 197,
+          "output_tokens": 45,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [
+            "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tests",
+          "initial": null,
+          "final": {
+            "outcome": "limit"
+          },
+          "elapsed_ms": 188398,
+          "input_tokens": 251,
+          "output_tokens": 1536,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "name": "qwen2.5-coder:3b",
+      "strategy": "feedback",
+      "started": "2026-12-24T01:55:58.158929+00:00",
+      "image": "sha256:25c5a8dcd4794e73619b35521515a0020ba992fcb777e7da3f584a10007d319c",
+      "node": "v22.24.0",
+      "summary": {
+        "solved": 1,
+        "evaluated": 7,
+        "errors": 0,
+        "limits": 1,
+        "paired": 6,
+        "gained": 0,
+        "lost": 0,
+        "repairs": 3,
+        "input_tokens": 3856,
+        "output_tokens": 2024
+      },
+      "trials": [
+        {
+          "task": "workshop-filters",
+          "initial": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          },
+          "elapsed_ms": 33008,
+          "input_tokens": 1630,
+          "output_tokens": 110,
+          "repairs": 1,
+          "previews": [
+            false
+          ],
+          "drafts": [
+            "3f337b3e222a39845227093b70fe72079052f60bbdace61a611a7ba1bc4e6db6",
+            "3f337b3e222a39845227093b70fe72079052f60bbdace61a611a7ba1bc4e6db6"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-format",
+          "initial": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/anchor",
+              "regression/path",
+              "regression/empty"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/anchor",
+              "regression/path",
+              "regression/empty"
+            ]
+          },
+          "elapsed_ms": 8751,
+          "input_tokens": 226,
+          "output_tokens": 24,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "d8b65eab8e247a31a3f6158a5c3847571fc8db16665588cc70ce8e0451da4c86"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-lookup",
+          "initial": {
+            "outcome": "failed",
+            "passed": 6,
+            "failed": [
+              "contract/duplicate"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 6,
+            "failed": [
+              "contract/duplicate"
+            ]
+          },
+          "elapsed_ms": 12926,
+          "input_tokens": 302,
+          "output_tokens": 46,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "9893bb75dca3449a02bbb8a5f13d99765b0c1f8d6a0288f488cf575785b2da02"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-merge",
+          "initial": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/touch",
+              "contract/nested",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "elapsed_ms": 37652,
+          "input_tokens": 749,
+          "output_tokens": 200,
+          "repairs": 1,
+          "previews": [
+            false
+          ],
+          "drafts": [
+            "2a1ebd71864c34e0de8daca71f21ac904f2e0235271c7d137c2edd94fe50646a",
+            "649bb3c737e10debabc77e5c8280681e95aebfdf4c5c9c5c8b46547f7f4cfd86"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-page",
+          "initial": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "final": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "elapsed_ms": 11001,
+          "input_tokens": 199,
+          "output_tokens": 22,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "c18cd6e5be010d8911190916fc1607d75f8c999c4d20118b6bdf1c9272a4913a"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tags",
+          "initial": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          },
+          "elapsed_ms": 18756,
+          "input_tokens": 499,
+          "output_tokens": 86,
+          "repairs": 1,
+          "previews": [
+            false
+          ],
+          "drafts": [
+            "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3",
+            "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tests",
+          "initial": null,
+          "final": {
+            "outcome": "limit"
+          },
+          "elapsed_ms": 215669,
+          "input_tokens": 251,
+          "output_tokens": 1536,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "name": "qwen2.5-coder:3b",
+      "strategy": "iterate",
+      "started": "2026-12-24T01:56:15.553241+00:00",
+      "image": "sha256:7344ea8acfac4e7d04f8df0f0b52811e01285aecef313ea3d523bacfc711d7e3",
+      "node": "v22.24.0",
+      "summary": {
+        "solved": 1,
+        "evaluated": 7,
+        "errors": 0,
+        "limits": 1,
+        "paired": 6,
+        "gained": 0,
+        "lost": 0,
+        "repairs": 9,
+        "input_tokens": 9294,
+        "output_tokens": 2468
+      },
+      "trials": [
+        {
+          "task": "workshop-filters",
+          "initial": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          },
+          "elapsed_ms": 53217,
+          "input_tokens": 4676,
+          "output_tokens": 216,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "3f337b3e222a39845227093b70fe72079052f60bbdace61a611a7ba1bc4e6db6",
+            "3f337b3e222a39845227093b70fe72079052f60bbdace61a611a7ba1bc4e6db6",
+            "3f337b3e222a39845227093b70fe72079052f60bbdace61a611a7ba1bc4e6db6",
+            "3f337b3e222a39845227093b70fe72079052f60bbdace61a611a7ba1bc4e6db6"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-format",
+          "initial": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/anchor",
+              "regression/path",
+              "regression/empty"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/anchor",
+              "regression/path",
+              "regression/empty"
+            ]
+          },
+          "elapsed_ms": 7183,
+          "input_tokens": 226,
+          "output_tokens": 24,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "d8b65eab8e247a31a3f6158a5c3847571fc8db16665588cc70ce8e0451da4c86"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-lookup",
+          "initial": {
+            "outcome": "failed",
+            "passed": 6,
+            "failed": [
+              "contract/duplicate"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 6,
+            "failed": [
+              "contract/duplicate"
+            ]
+          },
+          "elapsed_ms": 11557,
+          "input_tokens": 302,
+          "output_tokens": 46,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "9893bb75dca3449a02bbb8a5f13d99765b0c1f8d6a0288f488cf575785b2da02"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-merge",
+          "initial": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/touch",
+              "contract/nested",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "elapsed_ms": 79679,
+          "input_tokens": 2222,
+          "output_tokens": 452,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "2a1ebd71864c34e0de8daca71f21ac904f2e0235271c7d137c2edd94fe50646a",
+            "649bb3c737e10debabc77e5c8280681e95aebfdf4c5c9c5c8b46547f7f4cfd86",
+            "649bb3c737e10debabc77e5c8280681e95aebfdf4c5c9c5c8b46547f7f4cfd86",
+            "649bb3c737e10debabc77e5c8280681e95aebfdf4c5c9c5c8b46547f7f4cfd86"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-page",
+          "initial": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "final": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "elapsed_ms": 6241,
+          "input_tokens": 199,
+          "output_tokens": 22,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "c18cd6e5be010d8911190916fc1607d75f8c999c4d20118b6bdf1c9272a4913a"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tags",
+          "initial": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          },
+          "elapsed_ms": 33957,
+          "input_tokens": 1418,
+          "output_tokens": 172,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3",
+            "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3",
+            "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3",
+            "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tests",
+          "initial": null,
+          "final": {
+            "outcome": "limit"
+          },
+          "elapsed_ms": 246483,
+          "input_tokens": 251,
+          "output_tokens": 1536,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "name": "qwen2.5-coder:3b",
+      "strategy": "plan",
+      "started": "2026-12-24T01:56:11.402590+00:00",
+      "image": "sha256:fa32f5c8e769309d9a3bea28f237e0b2b0e4564b6fde2aec10d0447723fb3d6a",
+      "node": "v22.24.0",
+      "summary": {
+        "solved": 2,
+        "evaluated": 7,
+        "errors": 0,
+        "limits": 0,
+        "paired": 7,
+        "gained": 0,
+        "lost": 0,
+        "repairs": 12,
+        "input_tokens": 15518,
+        "output_tokens": 2334
+      },
+      "trials": [
+        {
+          "task": "workshop-filters",
+          "initial": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          },
+          "elapsed_ms": 39503,
+          "input_tokens": 5338,
+          "output_tokens": 218,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a",
+            "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a",
+            "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a",
+            "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-format",
+          "initial": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "final": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "elapsed_ms": 12792,
+          "input_tokens": 530,
+          "output_tokens": 107,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "8bfd6adf63a4dcc9b4cece0d50b380a1514ca88fcee7937f4466ce907bbcb7f5"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-lookup",
+          "initial": {
+            "outcome": "failed",
+            "passed": 6,
+            "failed": [
+              "contract/duplicate"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 6,
+            "failed": [
+              "contract/duplicate"
+            ]
+          },
+          "elapsed_ms": 14892,
+          "input_tokens": 691,
+          "output_tokens": 113,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "b58908ced9b48b2d49b00697dee96eba451af90318d524854233eb801c6ed3e0"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-merge",
+          "initial": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/touch",
+              "contract/nested",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/touch",
+              "contract/nested",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "elapsed_ms": 38132,
+          "input_tokens": 2722,
+          "output_tokens": 386,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "46adfbaf3c523f774906a3cfaab9a05179804021e6f54f7addff0b2b4fc81ba6",
+            "46adfbaf3c523f774906a3cfaab9a05179804021e6f54f7addff0b2b4fc81ba6",
+            "46adfbaf3c523f774906a3cfaab9a05179804021e6f54f7addff0b2b4fc81ba6",
+            "46adfbaf3c523f774906a3cfaab9a05179804021e6f54f7addff0b2b4fc81ba6"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-page",
+          "initial": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "final": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "elapsed_ms": 12593,
+          "input_tokens": 495,
+          "output_tokens": 108,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "6ef1f1653380795ea1d29929fe83f756b133f7aae25e2132e35e1275d4e86fbe"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tags",
+          "initial": {
+            "outcome": "failed",
+            "passed": 0,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/empty",
+              "regression/order",
+              "regression/inner"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 0,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/empty",
+              "regression/order",
+              "regression/inner"
+            ]
+          },
+          "elapsed_ms": 29147,
+          "input_tokens": 1979,
+          "output_tokens": 281,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "b9397209914a814d867c8630eda47ce6be686207d4745cc979720ccd882d2efd",
+            "b9397209914a814d867c8630eda47ce6be686207d4745cc979720ccd882d2efd",
+            "b9397209914a814d867c8630eda47ce6be686207d4745cc979720ccd882d2efd",
+            "b9397209914a814d867c8630eda47ce6be686207d4745cc979720ccd882d2efd"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tests",
+          "initial": {
+            "outcome": "candidate_error"
+          },
+          "final": {
+            "outcome": "candidate_error"
+          },
+          "elapsed_ms": 96542,
+          "input_tokens": 3763,
+          "output_tokens": 1121,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "135b99059ec67f117c374258e4d4984f2d3dc1fee8195d04fcfbbe6465e623e5",
+            "135b99059ec67f117c374258e4d4984f2d3dc1fee8195d04fcfbbe6465e623e5",
+            "135b99059ec67f117c374258e4d4984f2d3dc1fee8195d04fcfbbe6465e623e5",
+            "135b99059ec67f117c374258e4d4984f2d3dc1fee8195d04fcfbbe6465e623e5"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "name": "qwen2.5-coder:3b",
+      "strategy": "tools",
+      "started": "2026-12-24T01:56:04.706201+00:00",
+      "image": "sha256:024eedefe898d9d32162a643b3862a1045295669e5c05ce5decf2c1f7b1d43b2",
+      "node": "v22.24.0",
+      "summary": {
+        "solved": 2,
+        "evaluated": 7,
+        "errors": 0,
+        "limits": 1,
+        "paired": 6,
+        "gained": 1,
+        "lost": 0,
+        "repairs": 7,
+        "input_tokens": 5629,
+        "output_tokens": 2202
+      },
+      "trials": [
+        {
+          "task": "workshop-filters",
+          "initial": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          },
+          "elapsed_ms": 30523,
+          "input_tokens": 2446,
+          "output_tokens": 167,
+          "repairs": 2,
+          "previews": [
+            false
+          ],
+          "drafts": [
+            "3f337b3e222a39845227093b70fe72079052f60bbdace61a611a7ba1bc4e6db6",
+            "3f337b3e222a39845227093b70fe72079052f60bbdace61a611a7ba1bc4e6db6",
+            "3f337b3e222a39845227093b70fe72079052f60bbdace61a611a7ba1bc4e6db6"
+          ],
+          "issues": [],
+          "restarts": 1,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-format",
+          "initial": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/anchor",
+              "regression/path",
+              "regression/empty"
+            ]
+          },
+          "final": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "elapsed_ms": 10530,
+          "input_tokens": 555,
+          "output_tokens": 74,
+          "repairs": 1,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "d8b65eab8e247a31a3f6158a5c3847571fc8db16665588cc70ce8e0451da4c86",
+            "f600f9d4164be6999d8deb482baf9e5e23b403b745f62b0174ba8ad324748c75"
+          ],
+          "issues": [
+            "export",
+            "export"
+          ],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-lookup",
+          "initial": {
+            "outcome": "failed",
+            "passed": 6,
+            "failed": [
+              "contract/duplicate"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 6,
+            "failed": [
+              "contract/duplicate"
+            ]
+          },
+          "elapsed_ms": 8512,
+          "input_tokens": 302,
+          "output_tokens": 50,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "b58908ced9b48b2d49b00697dee96eba451af90318d524854233eb801c6ed3e0"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-merge",
+          "initial": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/touch",
+              "contract/nested",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/touch",
+              "contract/nested",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "elapsed_ms": 22727,
+          "input_tokens": 1120,
+          "output_tokens": 218,
+          "repairs": 2,
+          "previews": [
+            false
+          ],
+          "drafts": [
+            "2a1ebd71864c34e0de8daca71f21ac904f2e0235271c7d137c2edd94fe50646a",
+            "2a1ebd71864c34e0de8daca71f21ac904f2e0235271c7d137c2edd94fe50646a",
+            "2a1ebd71864c34e0de8daca71f21ac904f2e0235271c7d137c2edd94fe50646a"
+          ],
+          "issues": [],
+          "restarts": 1,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-page",
+          "initial": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "final": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "elapsed_ms": 5013,
+          "input_tokens": 199,
+          "output_tokens": 22,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "c18cd6e5be010d8911190916fc1607d75f8c999c4d20118b6bdf1c9272a4913a"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tags",
+          "initial": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          },
+          "elapsed_ms": 15058,
+          "input_tokens": 756,
+          "output_tokens": 135,
+          "repairs": 2,
+          "previews": [
+            false
+          ],
+          "drafts": [
+            "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3",
+            "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3",
+            "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3"
+          ],
+          "issues": [],
+          "restarts": 1,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tests",
+          "initial": null,
+          "final": {
+            "outcome": "limit"
+          },
+          "elapsed_ms": 99499,
+          "input_tokens": 251,
+          "output_tokens": 1536,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "name": "qwen2.5:3b",
+      "strategy": "direct",
+      "started": "2026-12-24T01:55:52.961790+00:00",
+      "image": "sha256:708d8edde46c932831bd73cd6e6bb68cefc32bfe3924f965478b4f7d8593670b",
+      "node": "v22.24.0",
+      "summary": {
+        "solved": 1,
+        "evaluated": 7,
+        "errors": 0,
+        "limits": 0,
+        "paired": 7,
+        "gained": 0,
+        "lost": 0,
+        "repairs": 0,
+        "input_tokens": 2126,
+        "output_tokens": 496
+      },
+      "trials": [
+        {
+          "task": "workshop-filters",
+          "initial": {
+            "outcome": "failed",
+            "passed": 7,
+            "failed": [
+              "contract/spaces"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 7,
+            "failed": [
+              "contract/spaces"
+            ]
+          },
+          "elapsed_ms": 22165,
+          "input_tokens": 646,
+          "output_tokens": 80,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [
+            "8ec301735baa7afa4af364481649f5f6d89a2d40b74f63dd461474464bda79a2"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-format",
+          "initial": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/path"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/path"
+            ]
+          },
+          "elapsed_ms": 11475,
+          "input_tokens": 226,
+          "output_tokens": 64,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [
+            "370cb1b56a85ca597eb5f50bb326eccdbccb8bf273f22fa2a9f36675c6ed19ec"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-lookup",
+          "initial": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/order"
+            ]
+          },
+          "elapsed_ms": 11975,
+          "input_tokens": 302,
+          "output_tokens": 35,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [
+            "78d86887bc03536540e9a415a911c05d797634e8878669bbd2c2537c0bc9d031"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-merge",
+          "initial": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "elapsed_ms": 14965,
+          "input_tokens": 305,
+          "output_tokens": 76,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [
+            "aa589c4b3fffc9419e03f13b895d24ab326aa2a3e9c9d1709780e4ee02d6ea22"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-page",
+          "initial": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "final": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "elapsed_ms": 7031,
+          "input_tokens": 199,
+          "output_tokens": 18,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [
+            "c18cd6e5be010d8911190916fc1607d75f8c999c4d20118b6bdf1c9272a4913a"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tags",
+          "initial": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/case",
+              "regression/inner"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/case",
+              "regression/inner"
+            ]
+          },
+          "elapsed_ms": 11424,
+          "input_tokens": 197,
+          "output_tokens": 75,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [
+            "5f72e8d9f8ae48001098cb7b2b8e9b9041caab9df95d6eea8413844c03471cf7"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tests",
+          "initial": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "regression/slice",
+              "regression/filter"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "regression/slice",
+              "regression/filter"
+            ]
+          },
+          "elapsed_ms": 19185,
+          "input_tokens": 251,
+          "output_tokens": 148,
+          "repairs": 0,
+          "previews": [],
+          "drafts": [
+            "6a052ab25dcf93d02911dc159c34dfb26c003f364bb5c0f29162668e4d1b5044"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "name": "qwen2.5:3b",
+      "strategy": "feedback",
+      "started": "2026-12-24T01:55:41.926024+00:00",
+      "image": "sha256:6175909923b80f7cfac40baf486b1c1ac9b4e74d3764270322deadf9199b9ce0",
+      "node": "v22.24.0",
+      "summary": {
+        "solved": 1,
+        "evaluated": 7,
+        "errors": 0,
+        "limits": 0,
+        "paired": 7,
+        "gained": 0,
+        "lost": 0,
+        "repairs": 4,
+        "input_tokens": 3678,
+        "output_tokens": 756
+      },
+      "trials": [
+        {
+          "task": "workshop-filters",
+          "initial": {
+            "outcome": "failed",
+            "passed": 7,
+            "failed": [
+              "contract/spaces"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 7,
+            "failed": [
+              "contract/spaces"
+            ]
+          },
+          "elapsed_ms": 22620,
+          "input_tokens": 646,
+          "output_tokens": 80,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "8ec301735baa7afa4af364481649f5f6d89a2d40b74f63dd461474464bda79a2"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-format",
+          "initial": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/path"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/path"
+            ]
+          },
+          "elapsed_ms": 20970,
+          "input_tokens": 574,
+          "output_tokens": 131,
+          "repairs": 1,
+          "previews": [
+            false
+          ],
+          "drafts": [
+            "370cb1b56a85ca597eb5f50bb326eccdbccb8bf273f22fa2a9f36675c6ed19ec",
+            "72cf0f7d51be8b1dcfc35085d418040ca629ca03637903050e643a7a809dfaba"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-lookup",
+          "initial": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/order"
+            ]
+          },
+          "elapsed_ms": 17331,
+          "input_tokens": 718,
+          "output_tokens": 70,
+          "repairs": 1,
+          "previews": [
+            false
+          ],
+          "drafts": [
+            "78d86887bc03536540e9a415a911c05d797634e8878669bbd2c2537c0bc9d031",
+            "78d86887bc03536540e9a415a911c05d797634e8878669bbd2c2537c0bc9d031"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-merge",
+          "initial": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "elapsed_ms": 24324,
+          "input_tokens": 755,
+          "output_tokens": 159,
+          "repairs": 1,
+          "previews": [
+            false
+          ],
+          "drafts": [
+            "aa589c4b3fffc9419e03f13b895d24ab326aa2a3e9c9d1709780e4ee02d6ea22",
+            "a729b9c692e600f3737709a36a3cc29ecf591a206dac5436c5e68bc5e6d05287"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-page",
+          "initial": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "final": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "elapsed_ms": 7232,
+          "input_tokens": 199,
+          "output_tokens": 18,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "c18cd6e5be010d8911190916fc1607d75f8c999c4d20118b6bdf1c9272a4913a"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tags",
+          "initial": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/case",
+              "regression/inner"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/case",
+              "regression/inner"
+            ]
+          },
+          "elapsed_ms": 19754,
+          "input_tokens": 535,
+          "output_tokens": 150,
+          "repairs": 1,
+          "previews": [
+            false
+          ],
+          "drafts": [
+            "5f72e8d9f8ae48001098cb7b2b8e9b9041caab9df95d6eea8413844c03471cf7",
+            "5f72e8d9f8ae48001098cb7b2b8e9b9041caab9df95d6eea8413844c03471cf7"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tests",
+          "initial": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "regression/slice",
+              "regression/filter"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "regression/slice",
+              "regression/filter"
+            ]
+          },
+          "elapsed_ms": 19757,
+          "input_tokens": 251,
+          "output_tokens": 148,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "6a052ab25dcf93d02911dc159c34dfb26c003f364bb5c0f29162668e4d1b5044"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "name": "qwen2.5:3b",
+      "strategy": "iterate",
+      "started": "2026-12-24T01:56:15.272760+00:00",
+      "image": "sha256:f0cc8c5c241d7f5b74e5022e974ffe2a125fdab382d1368b647955c0973bf429",
+      "node": "v22.24.0",
+      "summary": {
+        "solved": 1,
+        "evaluated": 7,
+        "errors": 0,
+        "limits": 0,
+        "paired": 7,
+        "gained": 0,
+        "lost": 0,
+        "repairs": 12,
+        "input_tokens": 8455,
+        "output_tokens": 1284
+      },
+      "trials": [
+        {
+          "task": "workshop-filters",
+          "initial": {
+            "outcome": "failed",
+            "passed": 7,
+            "failed": [
+              "contract/spaces"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 7,
+            "failed": [
+              "contract/spaces"
+            ]
+          },
+          "elapsed_ms": 17632,
+          "input_tokens": 646,
+          "output_tokens": 80,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "c238ef75d3f1830945eb5d93799acb7bbe553f2440283ada0502178eafc62369"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-format",
+          "initial": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path"
+            ]
+          },
+          "elapsed_ms": 39085,
+          "input_tokens": 1719,
+          "output_tokens": 306,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "ec4b04347dc5a10a1c780f0ec055da8752d2f5ab4498ee14c5f4c1cd08e3f7e4",
+            "ec4b04347dc5a10a1c780f0ec055da8752d2f5ab4498ee14c5f4c1cd08e3f7e4",
+            "7b9e8a13b7b5741a9a36d02a1f2249cdf5e27a257d8953c321c8683febeee26b",
+            "7b9e8a13b7b5741a9a36d02a1f2249cdf5e27a257d8953c321c8683febeee26b"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-lookup",
+          "initial": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/order"
+            ]
+          },
+          "elapsed_ms": 22864,
+          "input_tokens": 1892,
+          "output_tokens": 140,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "78d86887bc03536540e9a415a911c05d797634e8878669bbd2c2537c0bc9d031",
+            "78d86887bc03536540e9a415a911c05d797634e8878669bbd2c2537c0bc9d031",
+            "78d86887bc03536540e9a415a911c05d797634e8878669bbd2c2537c0bc9d031",
+            "78d86887bc03536540e9a415a911c05d797634e8878669bbd2c2537c0bc9d031"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-merge",
+          "initial": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "elapsed_ms": 43275,
+          "input_tokens": 2111,
+          "output_tokens": 325,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "aa589c4b3fffc9419e03f13b895d24ab326aa2a3e9c9d1709780e4ee02d6ea22",
+            "a729b9c692e600f3737709a36a3cc29ecf591a206dac5436c5e68bc5e6d05287",
+            "a729b9c692e600f3737709a36a3cc29ecf591a206dac5436c5e68bc5e6d05287",
+            "a729b9c692e600f3737709a36a3cc29ecf591a206dac5436c5e68bc5e6d05287"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-page",
+          "initial": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "final": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "elapsed_ms": 4181,
+          "input_tokens": 199,
+          "output_tokens": 18,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "c18cd6e5be010d8911190916fc1607d75f8c999c4d20118b6bdf1c9272a4913a"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tags",
+          "initial": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/case",
+              "regression/inner"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/case",
+              "regression/inner"
+            ]
+          },
+          "elapsed_ms": 39260,
+          "input_tokens": 1637,
+          "output_tokens": 310,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "5f72e8d9f8ae48001098cb7b2b8e9b9041caab9df95d6eea8413844c03471cf7",
+            "5f72e8d9f8ae48001098cb7b2b8e9b9041caab9df95d6eea8413844c03471cf7",
+            "2e9f312c9c6956340a144e7eb9d845a1ceaa49da10058aed1608821e353b94cd",
+            "2e9f312c9c6956340a144e7eb9d845a1ceaa49da10058aed1608821e353b94cd"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tests",
+          "initial": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "regression/slice",
+              "regression/filter"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "regression/slice",
+              "regression/filter"
+            ]
+          },
+          "elapsed_ms": 14391,
+          "input_tokens": 251,
+          "output_tokens": 105,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "c34067ef91bf39a6d03ee3009f22f489b4d1a7227d5706b13b8f2f8face2bb7d"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "name": "qwen2.5:3b",
+      "strategy": "plan",
+      "started": "2026-12-24T01:56:08.151025+00:00",
+      "image": "sha256:755cafda3d074c9df5c3a2515a5f53a9d4a2f1554b023ea9ad59e5b4787d642f",
+      "node": "v22.24.0",
+      "summary": {
+        "solved": 1,
+        "evaluated": 7,
+        "errors": 0,
+        "limits": 0,
+        "paired": 7,
+        "gained": 1,
+        "lost": 0,
+        "repairs": 14,
+        "input_tokens": 17641,
+        "output_tokens": 2879
+      },
+      "trials": [
+        {
+          "task": "workshop-filters",
+          "initial": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/roundtrip"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/roundtrip"
+            ]
+          },
+          "elapsed_ms": 70271,
+          "input_tokens": 6343,
+          "output_tokens": 439,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "2b184a16c8999f88322be1b7d609615e6ff3a7602dcc6ad80382871223219a80",
+            "40c80348dda699928bd92a699e5fccd3b2250a2567970d9efcd9faca0325cdd7",
+            "40c80348dda699928bd92a699e5fccd3b2250a2567970d9efcd9faca0325cdd7",
+            "40c80348dda699928bd92a699e5fccd3b2250a2567970d9efcd9faca0325cdd7"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-format",
+          "initial": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/shared-anchor",
+              "contract/shared-path"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/shared-anchor",
+              "contract/shared-path"
+            ]
+          },
+          "elapsed_ms": 18612,
+          "input_tokens": 534,
+          "output_tokens": 126,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "9e7b0144d3153a68a0cada52d46060d835b83fa6fee24f94a6c71cc731e99410"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-lookup",
+          "initial": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/missing",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/missing",
+              "contract/order"
+            ]
+          },
+          "elapsed_ms": 23708,
+          "input_tokens": 690,
+          "output_tokens": 158,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "5f9f53f2f4e6cbd6b2563b4adfb3a5e76eb4f5f778dfc059b651a36f2a8ee68d"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-merge",
+          "initial": {
+            "outcome": "candidate_error"
+          },
+          "final": {
+            "outcome": "candidate_error"
+          },
+          "elapsed_ms": 84722,
+          "input_tokens": 3140,
+          "output_tokens": 623,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "aad9c021d694a3a7043838e589dabab2edd019fa2f2a0848f0d9f6bd322acd64",
+            "aad9c021d694a3a7043838e589dabab2edd019fa2f2a0848f0d9f6bd322acd64",
+            "aad9c021d694a3a7043838e589dabab2edd019fa2f2a0848f0d9f6bd322acd64",
+            "aad9c021d694a3a7043838e589dabab2edd019fa2f2a0848f0d9f6bd322acd64"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-page",
+          "initial": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/full",
+              "contract/one-page",
+              "contract/unit"
+            ]
+          },
+          "final": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "elapsed_ms": 28131,
+          "input_tokens": 1369,
+          "output_tokens": 191,
+          "repairs": 2,
+          "previews": [
+            false,
+            false,
+            true
+          ],
+          "drafts": [
+            "1dd8ad4e2998adc4d38d671bbb92bd07b93c3bbb70ab8439c15fc55da7f03dc8",
+            "1dd8ad4e2998adc4d38d671bbb92bd07b93c3bbb70ab8439c15fc55da7f03dc8",
+            "aeb69a022ba63b0cc50444840d6e6fc5b68a0f052bd5982cfdf9be7ea2d02c6c"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tags",
+          "initial": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          },
+          "elapsed_ms": 41467,
+          "input_tokens": 2118,
+          "output_tokens": 295,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "5bb58c21cebc57ac176d069a4d83e020a1dbb30daef0c0b2f0955acfe94e2249",
+            "f5e155c825f825f04757ac33b3eaefb7ff768468b38b579d9540e6c7fc559f4b",
+            "f5e155c825f825f04757ac33b3eaefb7ff768468b38b579d9540e6c7fc559f4b",
+            "f5e155c825f825f04757ac33b3eaefb7ff768468b38b579d9540e6c7fc559f4b"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tests",
+          "initial": {
+            "outcome": "candidate_error"
+          },
+          "final": {
+            "outcome": "candidate_error"
+          },
+          "elapsed_ms": 136241,
+          "input_tokens": 3447,
+          "output_tokens": 1047,
+          "repairs": 3,
+          "previews": [
+            false,
+            false,
+            false
+          ],
+          "drafts": [
+            "c01874965bdb5d281a6e730696d952485982d331be1984e6c74a88071df4b278",
+            "cc6100b3ce781706a4a54e3c194b2aea2ff448070f7847241b4d8d7c98681906",
+            "cc6100b3ce781706a4a54e3c194b2aea2ff448070f7847241b4d8d7c98681906",
+            "cc6100b3ce781706a4a54e3c194b2aea2ff448070f7847241b4d8d7c98681906"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "name": "qwen2.5:3b",
+      "strategy": "tools",
+      "started": "2026-12-24T01:55:59.312965+00:00",
+      "image": "sha256:af477475ecf9b2c64043c9e117225c1344d902e2edab0ef68e94255c664d3abc",
+      "node": "v22.24.0",
+      "summary": {
+        "solved": 1,
+        "evaluated": 7,
+        "errors": 0,
+        "limits": 0,
+        "paired": 7,
+        "gained": 0,
+        "lost": 0,
+        "repairs": 12,
+        "input_tokens": 6376,
+        "output_tokens": 1341
+      },
+      "trials": [
+        {
+          "task": "workshop-filters",
+          "initial": {
+            "outcome": "failed",
+            "passed": 7,
+            "failed": [
+              "contract/spaces"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 7,
+            "failed": [
+              "contract/spaces"
+            ]
+          },
+          "elapsed_ms": 18357,
+          "input_tokens": 646,
+          "output_tokens": 80,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "c238ef75d3f1830945eb5d93799acb7bbe553f2440283ada0502178eafc62369"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-format",
+          "initial": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/shared-anchor",
+              "contract/shared-path"
+            ]
+          },
+          "elapsed_ms": 37026,
+          "input_tokens": 1148,
+          "output_tokens": 292,
+          "repairs": 3,
+          "previews": [
+            false,
+            false
+          ],
+          "drafts": [
+            "ec4b04347dc5a10a1c780f0ec055da8752d2f5ab4498ee14c5f4c1cd08e3f7e4",
+            "ec4b04347dc5a10a1c780f0ec055da8752d2f5ab4498ee14c5f4c1cd08e3f7e4",
+            "083ed561d2f3dc0948cf812b321104483c1307293a008dcab464a31996803d90",
+            "1b599cae56609c2df9fdaf79096f30fa919a599fffc6f377cff0f014f7d1760a"
+          ],
+          "issues": [],
+          "restarts": 2,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-lookup",
+          "initial": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/order"
+            ]
+          },
+          "elapsed_ms": 24077,
+          "input_tokens": 1454,
+          "output_tokens": 172,
+          "repairs": 3,
+          "previews": [
+            false,
+            false
+          ],
+          "drafts": [
+            "78d86887bc03536540e9a415a911c05d797634e8878669bbd2c2537c0bc9d031",
+            "78d86887bc03536540e9a415a911c05d797634e8878669bbd2c2537c0bc9d031",
+            "a5447293af0ea246a99604859bd0e277c30987e28454c70456c8203e9b9cfeb4",
+            "a5447293af0ea246a99604859bd0e277c30987e28454c70456c8203e9b9cfeb4"
+          ],
+          "issues": [],
+          "restarts": 2,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-merge",
+          "initial": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          },
+          "elapsed_ms": 43939,
+          "input_tokens": 1480,
+          "output_tokens": 362,
+          "repairs": 3,
+          "previews": [
+            false,
+            false
+          ],
+          "drafts": [
+            "aa589c4b3fffc9419e03f13b895d24ab326aa2a3e9c9d1709780e4ee02d6ea22",
+            "aa589c4b3fffc9419e03f13b895d24ab326aa2a3e9c9d1709780e4ee02d6ea22",
+            "ed73de3f1acb0fece36e30f72662948b42eb2969d0a1b9b242c613347f50dadb",
+            "ed73de3f1acb0fece36e30f72662948b42eb2969d0a1b9b242c613347f50dadb"
+          ],
+          "issues": [],
+          "restarts": 2,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-page",
+          "initial": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "final": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          },
+          "elapsed_ms": 4379,
+          "input_tokens": 199,
+          "output_tokens": 18,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "c18cd6e5be010d8911190916fc1607d75f8c999c4d20118b6bdf1c9272a4913a"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tags",
+          "initial": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/case",
+              "regression/inner"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/case",
+              "regression/inner"
+            ]
+          },
+          "elapsed_ms": 38158,
+          "input_tokens": 1198,
+          "output_tokens": 312,
+          "repairs": 3,
+          "previews": [
+            false,
+            false
+          ],
+          "drafts": [
+            "5f72e8d9f8ae48001098cb7b2b8e9b9041caab9df95d6eea8413844c03471cf7",
+            "5f72e8d9f8ae48001098cb7b2b8e9b9041caab9df95d6eea8413844c03471cf7",
+            "3484e37736da3e26e972cd20fa589ffe689450aafc94e23d1de50af7c60c5f53",
+            "3484e37736da3e26e972cd20fa589ffe689450aafc94e23d1de50af7c60c5f53"
+          ],
+          "issues": [],
+          "restarts": 1,
+          "fallback": false,
+          "errors": []
+        },
+        {
+          "task": "workshop-tests",
+          "initial": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "regression/slice",
+              "regression/filter"
+            ]
+          },
+          "final": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "regression/slice",
+              "regression/filter"
+            ]
+          },
+          "elapsed_ms": 13985,
+          "input_tokens": 251,
+          "output_tokens": 105,
+          "repairs": 0,
+          "previews": [
+            true
+          ],
+          "drafts": [
+            "c34067ef91bf39a6d03ee3009f22f489b4d1a7227d5706b13b8f2f8face2bb7d"
+          ],
+          "issues": [],
+          "restarts": 0,
+          "fallback": false,
+          "errors": []
+        }
+      ]
+    }
+  ]
+}

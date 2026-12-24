@@ -261,6 +261,12 @@ def save_report(output: Path, report: dict) -> None:
     ]
     for row in report["trials"]:
         scores = [f"{v['passed']}/{v['total']}" for v in (row["checks"] or {}).values()]
+        initial = row.get("initial", {}).get("checks")
+        if initial and row["checks"]:
+            for index, group in enumerate(("contract", "regression")):
+                before = initial[group]["passed"]
+                if before != row["checks"][group]["passed"]:
+                    scores[index] = f"{before} → {scores[index]}"
         agent = row["agent"]
         if row["patch"]:
             agent = f"[{agent}]({row['patch']})"
@@ -280,6 +286,11 @@ def save_report(output: Path, report: dict) -> None:
             )
             + " |"
         )
+    if model and report.get("suite") == "workshop":
+        lines += [
+            "",
+            "Pfeile zeigen Änderungen der bestandenen Fälle vom ersten vollständigen Entwurf bis zur Abgabe.",
+        ]
     has_failures = False
     for row in report["trials"]:
         groups = row["checks"] or {}

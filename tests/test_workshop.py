@@ -65,6 +65,18 @@ def test_blind_replay_after_submission(tmp_path, monkeypatch, second):
     assert row["outcome"] == ("solved" if second == "fixed" else "failed")
     assert calls[:3] == ["chat", "preview", "chat"]
     assert calls.count("evaluate") == (2 if second == "fixed" else 1)
+    if second == "fixed":
+        save_report(
+            tmp_path,
+            {
+                "suite": "workshop",
+                "model": {"name": "local:3b"},
+                "solved": 1,
+                "trials": [row],
+                "runtime": "docker",
+            },
+        )
+        assert "0 → 4/4" in (tmp_path / "report.md").read_text(encoding="utf-8")
     if second == "limit":
         assert row["checks"] is None and "generation_limit" in row and "agent" not in calls
 

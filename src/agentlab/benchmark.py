@@ -24,6 +24,10 @@ def usage(trace: Path) -> dict:
     events = (
         [json.loads(line) for line in trace.read_bytes().splitlines()] if trace.exists() else []
     )
+    return event_usage(events)
+
+
+def event_usage(events: list[dict]) -> dict:
     replies = [e for e in events if e["action"] == "response"]
     requests = sum(e["action"] == "request" for e in events)
 
