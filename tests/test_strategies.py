@@ -41,7 +41,10 @@ def simulate(monkeypatch, pass_after=None):
     def execute(self, payload, limits, seconds):
         assert self.runtime == Runtime.DOCKER
         calls.append(payload["stage"])
-        if payload["stage"] == "preview":
+        if payload["stage"] == "diagnose":
+            assert set(payload) == {"stage", "files", "prompt"}
+            result = {"issues": [], "symbols": [], "snippets": []}
+        elif payload["stage"] == "preview":
             assert set(payload) == {"stage", "files"}
             result = {"passed": calls.count("preview") == pass_after, "problem": "bad import"}
         elif payload["stage"] == "agent":
@@ -63,11 +66,11 @@ def test_all_strategies_are_independent(lab, monkeypatch):
     )
     assert result.exit_code == 0, result.output
     data = json.loads(next(Path("runs").glob("*/comparison.json")).read_bytes())
-    assert data["planned"] == data["completed"] == 5
+    assert data["planned"] == data["completed"] == 6
     assert [v["strategy"] for v in data["models"]] == [s.value for s in Strategy]
-    assert [v["trials"][0]["repairs"] for v in data["models"]] == [0, 0, 1, 3, 3]
-    assert len({v["folder"] for v in data["models"]}) == 5
-    assert [v["summary"]["scored"] for v in data["models"]] == [0] * 5
+    assert [v["trials"][0]["repairs"] for v in data["models"]] == [0, 0, 1, 3, 3, 3]
+    assert len({v["folder"] for v in data["models"]}) == 6
+    assert [v["summary"]["scored"] for v in data["models"]] == [0] * 6
     assert calls == (
         ["draft", "agent", "evaluate"]
         + ["paths", "draft", "agent", "evaluate"]
@@ -77,6 +80,9 @@ def test_all_strategies_are_independent(lab, monkeypatch):
         + ["agent", "evaluate"]
         + ["paths", "steps", "draft"]
         + ["preview", "draft"] * 3
+        + ["agent", "evaluate"]
+        + ["paths", "draft", "diagnose"]
+        + ["preview", "draft", "diagnose"] * 3
         + ["agent", "evaluate"]
     )
 

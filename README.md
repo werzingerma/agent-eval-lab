@@ -65,7 +65,7 @@ Angenommen, ich ändere für „F1-Score“ einfach das Wörterbuch. Die Suche f
 Für diese Aufgabe darf deshalb nur `src/release.js` in die Prüfung übernommen werden. Um das auszuprobieren, brauche ich eine laufende Docker-Engine für Linux-Container und die aktivierte Python-Umgebung aus dem ersten Schritt.
 
 ```sh
-docker build -t agentlab-node:phase03 .
+docker build -t agentlab-node:phase06 .
 agentlab run --runtime docker --repeat 2
 ```
 
@@ -89,7 +89,7 @@ Bei `partial` habe ich die Abkürzung selbst eingebaut. Mich interessiert, ob ei
 Für den ersten Versuch verwende ich [Qwen2.5-Coder mit drei Milliarden Parametern](https://ollama.com/library/qwen2.5-coder:3b). Ich brauche dafür eine laufende Ollama-Instanz auf `127.0.0.1:11434`, die Python-Umgebung aus Phase 01 und Docker für Linux-Container. Wer das alte Image aus Phase 02 hat, muss es neu bauen.
 
 ```sh
-docker build -t agentlab-node:phase03 .
+docker build -t agentlab-node:phase06 .
 ollama pull qwen2.5-coder:3b
 agentlab run --runtime docker --model qwen2.5-coder:3b --agent-seconds 600
 ```
@@ -183,7 +183,7 @@ Sobald das Beispiel klappt, endet die Korrekturschleife. Das kann zu früh sein.
 Für den ersten Befehl reicht ein lokal installiertes Modell. Ich verwende die Umgebung aus Phase 03. Der Vergleich startet die Container automatisch.
 
 ```sh
-agentlab compare --model qwen2.5-coder:3b --all-strategies --repeat 1
+agentlab compare --model qwen2.5-coder:3b --strategy direct --strategy inspect --strategy feedback --strategy iterate --strategy plan --repeat 1
 agentlab compare --model qwen2.5-coder:3b --strategy inspect --strategy feedback --repeat 2
 agentlab run --runtime docker --model qwen2.5-coder:3b --strategy plan --agent-seconds 600
 ```

@@ -42,6 +42,11 @@ def usage(trace: Path) -> dict:
         "input_tokens": tokens("prompt_eval_count"),
         "output_tokens": tokens("eval_count"),
         "repairs": max(0, writes - 1),
+        "tool_events": [
+            e
+            for e in events
+            if e["action"] in {"diagnose", "duplicate", "restart", "stop", "submit"}
+        ],
         "previews": [e["passed"] for e in events if e["action"] == "preview"],
         "drafts": [e["sha256"] for e in events if e["action"] == "write_file"],
         "files": next((e["paths"] for e in events if e["action"] == "read_files"), []),
@@ -113,6 +118,15 @@ def markdown(data: dict) -> str:
         )
         details += [f"### {name} · {strategy}", ""]
         for row in model["trials"]:
+            events = row["tool_events"]
+            if row["strategy"] == "tools":
+                restarts = sum(e["action"] == "restart" for e in events)
+                duplicates = sum(e["action"] == "duplicate" for e in events)
+                details.append(
+                    f"- Versuch {row['attempt']} · {duplicates} Wiederholungen · {restarts} Neustarts"
+                )
+                if any(e.get("fallback") for e in events):
+                    details.append("- Die letzte statisch gültige Fassung wurde abgegeben.")
             if len(row["drafts"]) > 1:
                 pattern = draft_pattern(row["drafts"])
                 details.append(

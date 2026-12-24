@@ -131,3 +131,38 @@ def test_passing_the_example_stops_repairs_but_does_not_solve_the_task(tmp_path,
     assert row["outcome"] == "failed"
     assert row["checks"]["contract"]["passed"] == 7
     assert row["checks"]["regression"]["passed"] == 292
+
+
+def test_tools_restart_uses_snapshot_without_test_answers(tmp_path, monkeypatch):
+    task = discover(Path.cwd())[0]
+    source = snapshot(task)
+    broken = "import {profiles} from './missing.js'\n" + source.files["src/release.js"]
+    reference = (task.folder / "solutions/reference.js").read_text(encoding="utf-8")
+    replies = [
+        {"paths": ["src/search.js"]},
+        {"content": broken},
+        {"content": broken},
+        {"content": reference},
+    ]
+
+    def chat(self, messages, schema, timeout):
+        assert "probe-022" not in str(messages)
+        if len(replies) == 2:
+            assert "import { profiles } from './search.js'" in messages[-1]["content"]
+        if len(replies) == 1:
+            assert len(messages) == 2
+            assert "First JSON array item" in messages[-1]["content"]
+            assert "keywordSearch(engine, query, profile" in messages[-1]["content"]
+        return replies.pop(0), {}
+
+    monkeypatch.setattr(Ollama, "chat", chat)
+    row = trial(
+        Backend(Path.cwd(), Runtime.DOCKER, resolve_image()),
+        task,
+        source,
+        Ollama("mock", "a" * 64, 30),
+        1,
+        tmp_path,
+        strategy=Strategy.TOOLS,
+    )
+    assert not replies and row["outcome"] == "solved", row

@@ -24,12 +24,13 @@ class Strategy(StrEnum):
     FEEDBACK = "feedback"
     ITERATE = "iterate"
     PLAN = "plan"
+    TOOLS = "tools"
 
     @property
     def repairs(self) -> int:
-        return {self.DIRECT: 0, self.INSPECT: 0, self.FEEDBACK: 1, self.ITERATE: 3, self.PLAN: 3}[
-            self
-        ]
+        if self in (self.DIRECT, self.INSPECT):
+            return 0
+        return 1 if self == self.FEEDBACK else 3
 
 
 def schema(key: str, value: dict) -> dict:
@@ -84,7 +85,8 @@ def generate(
     # The corpus is input to the search engine. It need not fit in the chat context.
     available = sorted(set(source.files) - {TARGET, "data/corpus.json"})
     log("start", model=model.name, target=TARGET, strategy=strategy.value)
-    context = f"{task.prompt}\n{TARGET}\n{source.files[TARGET]}"
+    initial = f"{task.prompt}\n{TARGET}\n{source.files[TARGET]}"
+    context = initial
     if strategy != Strategy.DIRECT:
         paths = ask(
             "read_files",
@@ -137,6 +139,23 @@ def generate(
         return content
 
     code = write(context)
+    if strategy == Strategy.TOOLS:
+
+        def check(stage, candidate):
+            payload = {"stage": stage, "files": {**source.files, TARGET: candidate}}
+            if stage == "diagnose":
+                payload["prompt"] = task.prompt
+            return backend.execute(
+                payload,
+                task.spec.limits,
+                min(task.spec.timeout_seconds, deadline - time.perf_counter()),
+            )["result"]
+
+        def restart(text):
+            del messages[1:]
+            return write(initial + "\n" + text)
+
+        return improve(code, strategy.repairs, check, write, restart, log)
     # Each repair consumes the same wall-clock budget. No final verdicts enter the chat.
     for _ in range(strategy.repairs):
         preview = backend.execute(
@@ -155,3 +174,61 @@ def generate(
         code = write(f"The public example failed. Diagnostic: {reason}\nFix the module.")
     log("submit")
     return code
+
+
+def improve(code: str, repairs: int, check, write, restart, log) -> str:
+    """Inspect every draft. Reuse diagnostics for exact repeats within this trial."""
+    cache = {}
+    failures = set()
+    last_valid = None
+    restarted = False
+    for attempt in range(repairs + 1):
+        digest = hashlib.sha256(code.encode()).hexdigest()
+        repeated = digest in cache
+        if repeated:
+            diagnostics, problem = cache[digest]
+            if not diagnostics["issues"]:
+                last_valid = code
+            log("duplicate", sha256=digest)
+        else:
+            diagnostics = check("diagnose", code)
+            issues = diagnostics["issues"]
+            log("diagnose", sha256=digest, issues=issues, symbols=diagnostics["symbols"])
+            problem = "\n".join(issue["detail"] for issue in issues)
+            if not issues:
+                last_valid = code
+                if attempt == repairs:
+                    break
+                result = check("preview", code)
+                if not isinstance(result, dict) or type(result.get("passed")) is not bool:
+                    raise ValueError("Ungültiges Ergebnis für das öffentliche Beispiel")
+                problem = None if result["passed"] else str(result.get("problem"))[:500]
+                log("preview", query="F1-Score", passed=result["passed"], problem=problem)
+                if result["passed"]:
+                    break
+            cache[digest] = (diagnostics, problem)
+        if attempt == repairs:
+            break
+        context = (
+            "Diagnostic: "
+            + problem
+            + "\nMatching symbols in this snapshot:\n"
+            + "\n".join(diagnostics["symbols"])
+        )
+        if repeated or problem in failures:
+            if restarted and repeated:
+                log("stop", reason="cycle_after_restart")
+                break
+            log("restart", reason="duplicate" if repeated else "same_diagnostic")
+            context += "\nRelevant source excerpts:\n" + "\n".join(diagnostics["snippets"])
+            code = restart(
+                context + "\nRebuild the module from these declarations. Resolve the diagnostic."
+            )
+            restarted = True
+        else:
+            code = write(context + "\nCorrect the module. Use the actual named exports and paths.")
+        failures.add(problem)
+    # A broken final edit should not replace a draft that passed the static checks.
+    chosen = last_valid or code
+    log("submit", sha256=hashlib.sha256(chosen.encode()).hexdigest(), fallback=chosen != code)
+    return chosen

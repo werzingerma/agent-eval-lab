@@ -34,7 +34,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: python -m pip install -c constraints.txt -e ".[dev]"
-      - run: docker build -t agentlab-node:phase03 .
+      - run: docker build -t agentlab-node:phase06 .
       - uses: actions/checkout@v4
         with:
           repository: werzingerma/wiki-search

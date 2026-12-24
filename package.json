@@ -5,6 +5,7 @@
   "engines": { "node": ">=22.15.0" },
   "dependencies": {
     "@orama/stemmers": "3.1.18",
+    "acorn": "8.15.0",
     "minisearch": "7.2.0"
   }
 }

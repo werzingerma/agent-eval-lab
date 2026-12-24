@@ -57,7 +57,7 @@ def compare_models(
         list[Strategy] | None, typer.Option(help="Strategie auswählen, mehrfach möglich")
     ] = None,
     all_strategies: Annotated[
-        bool, typer.Option("--all-strategies", help="Alle fünf Strategien vergleichen")
+        bool, typer.Option("--all-strategies", help="Alle Strategien vergleichen")
     ] = False,
     suite: str = "wiki-search",
     repeat: Annotated[int, typer.Option(min=1, max=100)] = 2,

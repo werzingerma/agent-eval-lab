@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 
 const payload = JSON.parse(readFileSync(0, 'utf8'))
-if (!['agent', 'preview', 'evaluate'].includes(payload.stage)) throw Error('Unknown stage')
+if (!['agent', 'preview', 'evaluate', 'diagnose'].includes(payload.stage)) throw Error('Unknown stage')
 mkdirSync('src')
 mkdirSync('data')
 for (const [path, content] of Object.entries(payload.files)) {
@@ -50,5 +50,13 @@ function runCases(engine, empty, keywordSearch, completeEmpty) {
   }
 }
 
-const result = payload.stage === 'agent' ? control() : await evaluate()
+async function run() {
+  if (payload.stage === 'diagnose') {
+    const { diagnose } = await import('./diagnostics.mjs')
+    return diagnose(payload.files, payload.prompt)
+  }
+  return payload.stage === 'agent' ? control() : evaluate()
+}
+
+const result = await run()
 process.stdout.write(JSON.stringify({ node: process.version, result }))
