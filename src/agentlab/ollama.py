@@ -8,6 +8,14 @@ from http.client import HTTPConnection, HTTPException
 OPTIONS = {"temperature": 0, "seed": 42, "num_ctx": 8192, "num_predict": 1536}
 
 
+class TokenLimit(ValueError):
+    """Ollama finished normally but used the entire generation budget."""
+
+    def __init__(self, usage):
+        super().__init__("Tokenlimit erreicht, keine vollständige Abgabe")
+        self.usage = usage
+
+
 def request(path: str, seconds: float, body: dict | None = None) -> dict:
     if seconds <= 0:
         raise TimeoutError("Zeitbudget für das Modell aufgebraucht")
@@ -74,8 +82,11 @@ class Ollama:
                 "options": OPTIONS,
             },
         )
-        if result.get("done") is not True or result.get("done_reason") == "length":
-            raise ValueError("Abgebrochene Modellantwort oder Tokenlimit erreicht")
+        if result.get("done") is not True:
+            raise ValueError("Abgebrochene Modellantwort")
+        usage = {k: result.get(k) for k in ("prompt_eval_count", "eval_count")}
+        if result.get("done_reason") == "length":
+            raise TokenLimit(usage)
         raw = result["message"]["content"]
         if schema:
             content = json.loads(raw)
@@ -86,5 +97,4 @@ class Ollama:
                 r"```(?:javascript|js|mjs)?[ \t]*\r?\n(.*?)\r?\n```", raw, re.DOTALL | re.IGNORECASE
             )
             content = {"content": block[1] if block else raw}
-        usage = {k: result.get(k) for k in ("prompt_eval_count", "eval_count")}
         return content, usage

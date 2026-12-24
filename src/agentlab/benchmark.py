@@ -58,6 +58,8 @@ def summarize(rows: list[dict]) -> dict:
     solved = sum(r["outcome"] == "solved" for r in measured)
     failures = Counter()
     for row in measured:
+        if "generation_limit" in row:
+            failures["Tokenlimit"] += 1
         if "candidate_error" in row:
             kind = row["candidate_error"].partition(":")[0]
             if kind not in {"SyntaxError", "TypeError", "ReferenceError", "RangeError"}:

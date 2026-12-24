@@ -268,6 +268,8 @@ Auf GitHub startet **Run workflow → workshop** im [Ollama-Experiment](.github/
 
 Bei diesen Übungen sind alle Quelldateien schon im ersten Prompt. Deshalb haben `inspect` und `direct` hier dieselben Informationen. Die Strategien mit Feedback sehen vor der Abgabe nur das erste Beispiel aus der Aufgabenstellung. Bei `tools` prüfe ich zusätzlich Syntax und Exportnamen. Die Schwierigkeitsgrade im Katalog sind meine Einschätzung.
 
+Seit Phase 07 unterscheide ich bei allen Modellversuchen zwei Fälle. Meldet Ollama am Ende der Antwort ausdrücklich `done_reason: length`, hat das Modell sein Budget aufgebraucht. Der Versuch zählt als ungelöst und bekommt keine Testwerte. Der Runner verwirft den unvollständigen Code. Bricht die Übertragung ab oder fehlt die Abschlussmeldung, bleibt das ein Lauffehler.
+
 ## Woher der Code kommt
 
 Der [Ausschnitt aus Phase 09](https://github.com/werzingerma/wiki-search/tree/a14679399d091b5d96b7a030923a729b9dffc5d4) enthält die Wortsuche, 113 Dokumente und das Wörterbuch. Für die Aufgabe habe ich eine leere Implementierung von `completeEmpty` als Schnittstelle ergänzt. Die Lösung und die erwarteten Listen stammen aus [Phase 10](https://github.com/werzingerma/wiki-search/tree/5bb3358e6599de08a3837704cd2963ac130009a1).

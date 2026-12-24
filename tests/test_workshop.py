@@ -3,16 +3,61 @@ from pathlib import Path
 
 import pytest
 
+from agentlab.benchmark import summarize, usage
 from agentlab.coding import Strategy, generate
 from agentlab.grading import Cases
 from agentlab.ollama import Ollama
-from agentlab.runner import trial
+from agentlab.runner import save_report, trial
 from agentlab.sandbox import Backend, Runtime
 from agentlab.snapshot import snapshot
 from agentlab.tasks import Agent, TaskSpec, discover
 
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = {t.spec.id: t for t in discover(ROOT) if t.workshop}
+
+
+@pytest.mark.parametrize("done", [True, False])
+def test_incomplete_response_never_reaches_worker(tmp_path, monkeypatch, done):
+    task = TASKS["workshop-tests"]
+
+    def response(*args):
+        return {"done": done, "done_reason": "length", "eval_count": 1536, "prompt_eval_count": 200}
+
+    monkeypatch.setattr("agentlab.ollama.request", response)
+    monkeypatch.setattr(Backend, "execute", lambda *args: pytest.fail("incomplete code"))
+    row = trial(
+        Backend(ROOT, Runtime.DOCKER, "test"),
+        task,
+        snapshot(task),
+        Ollama("local:3b", "a" * 64, 60),
+        1,
+        tmp_path,
+        strategy=Strategy.DIRECT,
+    )
+    assert row["checks"] is None and row["patch"] is None
+    if not done:
+        assert row["outcome"] == "error" and "Abgebrochene Modellantwort" in row["errors"][0]
+        return
+    assert row["outcome"] == "failed" and not row["errors"]
+    row.update(usage(tmp_path / row["trace"]))
+    assert row["output_tokens"] == 1536
+    summary = summarize([row])
+    assert (
+        summary["evaluated"] == 1
+        and summary["scored"] == 0
+        and summary["failures"] == {"Tokenlimit": 1}
+    )
+    save_report(
+        tmp_path,
+        {
+            "suite": "workshop",
+            "model": {"name": "local:3b"},
+            "solved": 0,
+            "trials": [row],
+            "runtime": "docker",
+        },
+    )
+    assert "Tokenlimit" in (tmp_path / "report.md").read_text(encoding="utf-8")
 
 
 @pytest.fixture

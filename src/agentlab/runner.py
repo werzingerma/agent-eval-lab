@@ -9,7 +9,7 @@ from pydantic import Field, model_validator
 
 from .coding import Strategy, generate
 from .grading import Cases
-from .ollama import Ollama
+from .ollama import Ollama, TokenLimit
 from .sandbox import Backend, Runtime
 from .snapshot import TARGET, Snapshot
 from .tasks import Agent, Schema, Task
@@ -167,6 +167,9 @@ def trial(
             raise ValueError("Unvollständige Testsuite")
         solved = all(not group.failures for _, group in evaluation)
         record["outcome"] = "solved" if solved else "failed"
+    except TokenLimit as exc:
+        record["generation_limit"] = str(exc)
+        record["outcome"] = "failed"
     except (
         OSError,
         ValueError,
@@ -239,12 +242,19 @@ def save_report(output: Path, report: dict) -> None:
     for row in report["trials"]:
         groups = row["checks"] or {}
         failures = [item for group in groups.values() for item in group["failures"]]
-        if not failures and not row["errors"] and "candidate_error" not in row:
+        if (
+            not failures
+            and not row["errors"]
+            and "candidate_error" not in row
+            and "generation_limit" not in row
+        ):
             continue
         if not has_failures:
             lines += ["", "## Fehlgeschlagene Fälle", ""]
             has_failures = True
         lines += [f"### {row['task']} · {row['agent']} · Versuch {row['attempt']}", ""]
+        if "generation_limit" in row:
+            lines += [row["generation_limit"] + ". Die Tests wurden nicht gestartet.", ""]
         if "candidate_error" in row:
             lines += [
                 "Der Lösungscode hat einen Fehler ausgelöst. Details stehen in `report.json`.",

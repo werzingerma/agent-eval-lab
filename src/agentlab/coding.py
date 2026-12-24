@@ -7,7 +7,7 @@ from enum import StrEnum
 from pathlib import Path
 
 from .grading import Cases
-from .ollama import Ollama
+from .ollama import Ollama, TokenLimit
 from .sandbox import Backend, Runtime
 from .snapshot import TARGET, Snapshot
 from .tasks import Task
@@ -69,9 +69,13 @@ def generate(
     def ask(action, text, key, spec):
         messages.append({"role": "user", "content": text})
         log("request", tool=action)
-        reply, usage = model.chat(
-            messages, schema(key, spec) if spec else None, deadline - time.perf_counter()
-        )
+        try:
+            reply, usage = model.chat(
+                messages, schema(key, spec) if spec else None, deadline - time.perf_counter()
+            )
+        except TokenLimit as exc:
+            log("response", tool=action, done_reason="length", **exc.usage)
+            raise
         if time.perf_counter() > deadline:
             raise TimeoutError("Zeitbudget für den Agenten aufgebraucht")
         messages.append(
