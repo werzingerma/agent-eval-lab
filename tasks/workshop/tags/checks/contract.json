@@ -1,0 +1,6 @@
+[
+  {"id":"case","input":[[" AI ","ai","Java"]],"expected":["AI","Java"]},
+  {"id":"blank","input":[[""," \t","A"]],"expected":["A"]},
+  {"id":"umlaut","input":[["Öl","öl","ÖL"]],"expected":["Öl"]},
+  {"id":"duplicate","input":[["A","A"]],"expected":["A"]}
+]

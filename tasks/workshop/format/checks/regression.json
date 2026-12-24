@@ -1,0 +1,5 @@
+[
+  {"id":"anchor","input":["anchor"," A B "],"expected":"#a-b"},
+  {"id":"path","input":["path","Über  Uns"],"expected":"/wiki/über--uns"},
+  {"id":"empty","input":["path"," "],"expected":"/wiki/"}
+]

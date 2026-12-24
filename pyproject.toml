@@ -19,7 +19,7 @@ agentlab = "agentlab.cli:app"
 where = ["src"]
 
 [tool.setuptools.package-data]
-agentlab = ["worker.mjs", "diagnostics.mjs"]
+agentlab = ["worker.mjs", "diagnostics.mjs", "workshop.mjs"]
 
 [tool.ruff]
 line-length = 100

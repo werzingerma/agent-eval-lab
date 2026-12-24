@@ -1,0 +1,6 @@
+[
+  {"id":"full","input":[20,10],"expected":2},
+  {"id":"empty","input":[0,10],"expected":0},
+  {"id":"one-page","input":[7,7],"expected":1},
+  {"id":"unit","input":[5,1],"expected":5}
+]

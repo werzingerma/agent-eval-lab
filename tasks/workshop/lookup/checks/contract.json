@@ -1,0 +1,6 @@
+[
+  {"id":"repeat","input":[[{"id":1,"title":"A"}],[1,1]],"expected":{"values":["A","A"],"withinBudget":true}},
+  {"id":"missing","input":[[{"id":1,"title":"A"},{"id":2,"title":"B"}],[9,1,7]],"expected":{"values":[null,"A",null],"withinBudget":true}},
+  {"id":"duplicate","input":[[{"id":1,"title":"A"},{"id":2,"title":"B"},{"id":1,"title":"C"}],[1,2]],"expected":{"values":["A","B"],"withinBudget":true}},
+  {"id":"order","input":[[{"id":1,"title":"A"},{"id":2,"title":"B"}],[2,1,2]],"expected":{"values":["B","A","B"],"withinBudget":true}}
+]

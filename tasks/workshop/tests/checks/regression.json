@@ -1,0 +1,4 @@
+[
+  {"id":"slice","input":["slice"],"expected":true},
+  {"id":"filter","input":["filter"],"expected":true}
+]

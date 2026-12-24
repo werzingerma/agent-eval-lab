@@ -1,0 +1,23 @@
+version: 2
+id: workshop-merge
+title: Überlappende Markierungen zusammenführen
+suite: workshop
+category: bugfix
+difficulty: hard
+repository: werzingerma/agent-eval-lab
+commit: null
+evaluator: workshop-v1
+targets: [src/merge.js]
+timeout_seconds: 30
+limits: {cpus: 1.0, memory_mb: 256, pids: 64}
+totals: {contract: 5, regression: 3}
+expected_failures:
+  noop:
+    contract: [touch, nested, chain, invalid, order]
+    regression: []
+  partial:
+    contract: [invalid]
+    regression: []
+  reference:
+    contract: []
+    regression: []

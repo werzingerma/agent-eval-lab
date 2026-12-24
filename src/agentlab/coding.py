@@ -6,6 +6,7 @@ import time
 from enum import StrEnum
 from pathlib import Path
 
+from .grading import Cases
 from .ollama import Ollama
 from .sandbox import Backend, Runtime
 from .snapshot import TARGET, Snapshot
@@ -49,7 +50,7 @@ def generate(
     source: Snapshot,
     trace: Path,
     strategy: Strategy = Strategy.FEEDBACK,
-) -> str:
+) -> str | dict[str, str]:
     if backend.runtime != Runtime.DOCKER:
         raise ValueError("Modellcode darf nur im Docker-Modus laufen")
     start = time.perf_counter()
@@ -84,10 +85,18 @@ def generate(
 
     # The corpus is input to the search engine. It need not fit in the chat context.
     available = sorted(set(source.files) - {TARGET, "data/corpus.json"})
-    log("start", model=model.name, target=TARGET, strategy=strategy.value)
-    initial = f"{task.prompt}\n{TARGET}\n{source.files[TARGET]}"
+    targets = task.spec.targets
+    log(
+        "start",
+        model=model.name,
+        target=targets if task.workshop else TARGET,
+        strategy=strategy.value,
+    )
+    initial = task.prompt + "".join(f"\n{path}\n{source.files[path]}" for path in targets)
     context = initial
-    if strategy != Strategy.DIRECT:
+    if task.workshop:
+        log("read_files", paths=targets)
+    elif strategy != Strategy.DIRECT:
         paths = ask(
             "read_files",
             f"{context}\n"
@@ -131,52 +140,75 @@ def generate(
         context = "Implement the planned change."
 
     def write(text):
-        content = ask("write_file", text + "\n" + WRITE, "content", None)
-        if not isinstance(content, str) or not content.strip() or len(content.encode()) > 65536:
-            raise ValueError("Ungültige Lösungsdatei")
-        content = content.rstrip() + "\n"
-        log("write_file", path=TARGET, sha256=hashlib.sha256(content.encode()).hexdigest())
-        return content
+        edits = {}
+        for path in targets:
+            instruction = (
+                f"Write only the complete new {path} in a single javascript code block. "
+                "Keep named exports. No explanations, no example calls. Use only built-in JavaScript."
+                if task.workshop
+                else WRITE
+            )
+            content = ask("write_file", text + "\n" + instruction, "content", None)
+            if not isinstance(content, str) or not content.strip() or len(content.encode()) > 65536:
+                raise ValueError("Ungültige Lösungsdatei")
+            edits[path] = content.rstrip() + "\n"
+            text = "Continue with the next file."
+        draft = (
+            json.dumps(edits, sort_keys=True, ensure_ascii=False)
+            if task.workshop
+            else edits[TARGET]
+        )
+        log(
+            "write_file",
+            path=targets if task.workshop else TARGET,
+            sha256=hashlib.sha256(draft.encode()).hexdigest(),
+        )
+        return draft
+
+    def unpack(draft):
+        return json.loads(draft) if task.workshop else draft
+
+    example = Cases.load(task).contract[0] if task.workshop and strategy.repairs else None
+    query = example["id"] if example else "F1-Score"
+
+    def check(stage, candidate):
+        files = unpack(candidate) if task.workshop else {**source.files, TARGET: candidate}
+        payload = {"stage": stage, "files": files, **task.worker_options}
+        if stage == "diagnose":
+            payload["prompt"] = task.prompt
+        elif example:
+            payload["example"] = {key: example[key] for key in ("input", "expected")}
+        return backend.execute(
+            payload,
+            task.spec.limits,
+            min(task.spec.timeout_seconds, deadline - time.perf_counter()),
+        )["result"]
 
     code = write(context)
     if strategy == Strategy.TOOLS:
-
-        def check(stage, candidate):
-            payload = {"stage": stage, "files": {**source.files, TARGET: candidate}}
-            if stage == "diagnose":
-                payload["prompt"] = task.prompt
-            return backend.execute(
-                payload,
-                task.spec.limits,
-                min(task.spec.timeout_seconds, deadline - time.perf_counter()),
-            )["result"]
 
         def restart(text):
             del messages[1:]
             return write(initial + "\n" + text)
 
-        return improve(code, strategy.repairs, check, write, restart, log)
+        return unpack(improve(code, strategy.repairs, check, write, restart, log, query))
     # Each repair consumes the same wall-clock budget. No final verdicts enter the chat.
     for _ in range(strategy.repairs):
-        preview = backend.execute(
-            {"stage": "preview", "files": {**source.files, TARGET: code}},
-            task.spec.limits,
-            min(task.spec.timeout_seconds, deadline - time.perf_counter()),
-        )["result"]
+        preview = check("preview", code)
         if not isinstance(preview, dict) or type(preview.get("passed")) is not bool:
             raise ValueError("Ungültiges Ergebnis für das öffentliche Beispiel")
         reason = (
-            None if preview["passed"] else str(preview.get("problem", "No hits for F1-Score"))[:500]
+            None if preview["passed"] else str(preview.get("problem", f"Failed: {query}"))[:500]
         )
-        log("preview", query="F1-Score", passed=preview["passed"], problem=reason)
+        log("preview", query=query, passed=preview["passed"], problem=reason)
         if preview["passed"]:
             break
         code = write(f"The public example failed. Diagnostic: {reason}\nFix the module.")
     log("submit")
-    return code
+    return unpack(code)
 
 
-def improve(code: str, repairs: int, check, write, restart, log) -> str:
+def improve(code: str, repairs: int, check, write, restart, log, query="F1-Score") -> str:
     """Inspect every draft. Reuse diagnostics for exact repeats within this trial."""
     cache = {}
     failures = set()
@@ -203,7 +235,7 @@ def improve(code: str, repairs: int, check, write, restart, log) -> str:
                 if not isinstance(result, dict) or type(result.get("passed")) is not bool:
                     raise ValueError("Ungültiges Ergebnis für das öffentliche Beispiel")
                 problem = None if result["passed"] else str(result.get("problem"))[:500]
-                log("preview", query="F1-Score", passed=result["passed"], problem=problem)
+                log("preview", query=query, passed=result["passed"], problem=problem)
                 if result["passed"]:
                     break
             cache[digest] = (diagnostics, problem)

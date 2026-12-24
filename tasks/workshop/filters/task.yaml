@@ -1,0 +1,23 @@
+version: 2
+id: workshop-filters
+title: Suchfilter in Links speichern und wiederherstellen
+suite: workshop
+category: multi-file
+difficulty: medium
+repository: werzingerma/agent-eval-lab
+commit: null
+evaluator: workshop-v1
+targets: [src/encode.js, src/decode.js]
+timeout_seconds: 30
+limits: {cpus: 1.0, memory_mb: 256, pids: 64}
+totals: {contract: 5, regression: 3}
+expected_failures:
+  noop:
+    contract: [encode, spaces, read, roundtrip, other]
+    regression: []
+  partial:
+    contract: [read, roundtrip, other]
+    regression: []
+  reference:
+    contract: []
+    regression: []

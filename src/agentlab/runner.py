@@ -70,6 +70,8 @@ def trial(
     deadline = start + task.spec.timeout_seconds
     record = {
         "task": task.spec.id,
+        "category": task.spec.category,
+        "difficulty": task.spec.difficulty,
         "commit": task.spec.commit,
         "snapshot": {"source": source.source, "sha256": source.digest},
         "timeout_seconds": task.spec.timeout_seconds,
@@ -90,6 +92,11 @@ def trial(
             record["strategy"] = strategy.value
             replacement = generate(agent, backend, task, source, trace, strategy)
             deadline = time.perf_counter() + task.spec.timeout_seconds
+        elif task.workshop and agent != Agent.NOOP:
+            replacement = {
+                path: (task.folder / "solutions" / agent.value / path).read_text(encoding="utf-8")
+                for path in task.spec.targets
+            }
         elif agent != Agent.NOOP:
             replacement = (task.folder / "solutions" / f"{agent.value}.js").read_text(
                 encoding="utf-8"
@@ -100,20 +107,28 @@ def trial(
                 "files": source.files,
                 "prompt": task.prompt,
                 "replacement": replacement,
+                **task.worker_options,
             },
             task.spec.limits,
             deadline - time.perf_counter(),
         )
         record["node"] = answer["node"]
-        updated = answer["result"]
-        if not isinstance(updated, str) or len(updated.encode()) > 65536:
+        edits = answer["result"] if task.workshop else {TARGET: answer["result"]}
+        if not isinstance(edits, dict) or set(edits) != set(task.spec.targets):
+            raise ValueError("Ungültige Zieldateien")
+        if any(
+            not isinstance(content, str) or len(content.encode()) > 65536
+            for content in edits.values()
+        ):
             raise ValueError("Ungültige oder zu große Lösungsdatei")
         patch = "".join(
-            difflib.unified_diff(
-                source.files[TARGET].splitlines(keepends=True),
-                updated.splitlines(keepends=True),
-                fromfile=f"a/{TARGET}",
-                tofile=f"b/{TARGET}",
+            line
+            for path in task.spec.targets
+            for line in difflib.unified_diff(
+                source.files[path].splitlines(keepends=True),
+                edits[path].splitlines(keepends=True),
+                fromfile=f"a/{path}",
+                tofile=f"b/{path}",
             )
         )
         if patch:
@@ -123,7 +138,12 @@ def trial(
         if cases is None:
             cases = Cases.load(task)
         answer = backend.execute(
-            {"stage": stage, "files": {**source.files, TARGET: updated}, **cases.inputs()},
+            {
+                "stage": stage,
+                "files": {**source.files, **edits},
+                **cases.inputs(),
+                **task.worker_options,
+            },
             task.spec.limits,
             deadline - time.perf_counter(),
         )
@@ -166,7 +186,7 @@ def check_runtime(root: Path) -> str:
     ).stdout.strip()
     if tuple(map(int, node.lstrip("v").split("."))) < (22, 15, 0):
         raise ValueError("Node.js ab 22.15 erforderlich.")
-    for name in ("minisearch", "@orama/stemmers"):
+    for name in ("minisearch", "@orama/stemmers", "acorn"):
         if not (root / "node_modules" / name / "package.json").is_file():
             raise ValueError("JS-Abhängigkeiten fehlen. Bitte npm ci --ignore-scripts ausführen.")
     return node
@@ -177,6 +197,7 @@ def save_report(output: Path, report: dict) -> None:
         json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     model = report.get("model")
+    regression = "Regression" if report.get("suite") == "workshop" else "Suchlisten"
     lines = [
         "# Agent Evaluation Lab · " + ("Modellversuch" if model else "Kontrolllauf"),
         "",
@@ -188,7 +209,7 @@ def save_report(output: Path, report: dict) -> None:
         "",
         f"Modus `{report['runtime']}` · Quelle `{report['trials'][0]['snapshot']['source']}`",
         "",
-        "| Aufgabe | Agent | Versuch | Verhalten | Suchlisten | Gelöst | "
+        f"| Aufgabe | Agent | Versuch | Verhalten | {regression} | Gelöst | "
         + ("Schritte" if model else "Wie erwartet")
         + " |",
         "| --- | --- | ---: | ---: | ---: | --- | --- |",
@@ -233,7 +254,7 @@ def save_report(output: Path, report: dict) -> None:
             lines += ["```text", error, "```", ""]
         for name, group in groups.items():
             if group["failures"]:
-                title = "Verhalten" if name == "contract" else "Suchlisten"
+                title = "Verhalten" if name == "contract" else regression
                 lines += [f"**{title}**", ""]
                 for item in group["failures"]:
                     lines.append(f"- `{item['id']}` · `{item['query']}`")

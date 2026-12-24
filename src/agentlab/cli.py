@@ -36,7 +36,8 @@ def load_tasks() -> list[Task]:
 def list_tasks():
     """Verfügbare Aufgaben anzeigen."""
     for task in load_tasks():
-        typer.echo(f"{task.spec.id}  [{task.spec.suite}]  {task.spec.title}")
+        details = f" · {task.spec.category} · {task.spec.difficulty}" if task.workshop else ""
+        typer.echo(f"{task.spec.id}  [{task.spec.suite}{details}]  {task.spec.title}")
 
 
 @app.command()
@@ -44,7 +45,11 @@ def show(task_id: str):
     """Aufgabenbeschreibung und Basis-Commit anzeigen."""
     for task in load_tasks():
         if task.spec.id == task_id:
-            typer.echo(f"{task.spec.repository} @ {task.spec.commit}")
+            typer.echo(
+                f"Übung · {', '.join(task.spec.targets)}"
+                if task.workshop
+                else f"{task.spec.repository} @ {task.spec.commit}"
+            )
             typer.echo(task.prompt)
             return
     raise typer.BadParameter(f"Unbekannte Aufgabe: {task_id}")
@@ -177,7 +182,7 @@ def run(
         "Agent",
         "Nr.",
         "Verhalten",
-        "Listen",
+        "Regression" if suite == "workshop" else "Listen",
         "Gelöst",
         "Dauer" if llm else "Erwartet",
     ):

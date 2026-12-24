@@ -1,0 +1,23 @@
+version: 2
+id: workshop-tags
+title: Schlagwörter für die Suchfilter
+suite: workshop
+category: feature
+difficulty: medium
+repository: werzingerma/agent-eval-lab
+commit: null
+evaluator: workshop-v1
+targets: [src/tags.js]
+timeout_seconds: 30
+limits: {cpus: 1.0, memory_mb: 256, pids: 64}
+totals: {contract: 4, regression: 3}
+expected_failures:
+  noop:
+    contract: [case, blank, umlaut, duplicate]
+    regression: []
+  partial:
+    contract: [case, umlaut]
+    regression: []
+  reference:
+    contract: []
+    regression: []

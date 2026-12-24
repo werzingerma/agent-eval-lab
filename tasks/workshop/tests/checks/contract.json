@@ -1,0 +1,7 @@
+[
+  {"id":"unlimited","input":["unlimited"],"expected":false},
+  {"id":"reversed","input":["reversed"],"expected":false},
+  {"id":"zero","input":["zero"],"expected":false},
+  {"id":"mutation","input":["mutation"],"expected":false},
+  {"id":"oversize","input":["oversize"],"expected":false}
+]

@@ -1,0 +1,5 @@
+[
+  {"id":"empty","input":[[],[1]],"expected":{"values":[null],"withinBudget":true}},
+  {"id":"none","input":[[{"id":1,"title":"A"}],[]],"expected":{"values":[],"withinBudget":true}},
+  {"id":"single","input":[[{"id":2,"title":"B"}],[2]],"expected":{"values":["B"],"withinBudget":true}}
+]

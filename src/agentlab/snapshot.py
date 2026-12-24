@@ -28,10 +28,13 @@ class Snapshot:
 
 def snapshot(task: Task, repo: Path | None = None) -> Snapshot:
     manifest = json.loads((task.folder / "snapshot.json").read_bytes())
-    if manifest["commit"] != task.spec.commit or set(manifest["files"]) != {*BASE_FILES, TARGET}:
+    if task.workshop and repo:
+        raise ValueError("--repo ist nur für Aufgaben mit Git-Commit verfügbar")
+    names = task.spec.targets if task.workshop else [*BASE_FILES, TARGET]
+    if manifest["commit"] != task.spec.commit or set(manifest["files"]) != set(names):
         raise ValueError("Snapshot passt nicht zur Aufgabe")
     files = {}
-    for name in (*BASE_FILES, TARGET):
+    for name in names:
         if repo is not None and name != TARGET:
             blob = subprocess.run(
                 [

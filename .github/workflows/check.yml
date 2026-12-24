@@ -34,7 +34,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: python -m pip install -c constraints.txt -e ".[dev]"
-      - run: docker build -t agentlab-node:phase06 .
+      - run: docker build -t agentlab-node:phase07 .
       - uses: actions/checkout@v4
         with:
           repository: werzingerma/wiki-search
@@ -45,6 +45,7 @@ jobs:
         env:
           AGENTLAB_DOCKER_TESTS: '1'
       - run: agentlab run --runtime docker --repo .agentlab/wiki-search --repeat 2
+      - run: agentlab run --suite workshop --runtime docker
       - name: Check for leftover containers
         if: always()
         run: |

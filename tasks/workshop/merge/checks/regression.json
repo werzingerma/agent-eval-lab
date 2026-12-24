@@ -1,0 +1,5 @@
+[
+  {"id":"none","input":[[]],"expected":[]},
+  {"id":"overlap","input":[[[0,3],[2,4]]],"expected":[[0,4]]},
+  {"id":"gap","input":[[[1,2],[4,5]]],"expected":[[1,2],[4,5]]}
+]

@@ -1,0 +1,5 @@
+[
+  {"id":"empty","input":[[]],"expected":[]},
+  {"id":"order","input":[["Z","B","A"]],"expected":["Z","B","A"]},
+  {"id":"inner","input":[["x  y","x y"]],"expected":["x  y","x y"]}
+]

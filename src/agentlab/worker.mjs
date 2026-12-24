@@ -51,6 +51,10 @@ function runCases(engine, empty, keywordSearch, completeEmpty) {
 }
 
 async function run() {
+  if (payload.exercise) {
+    const { workshop } = await import('./workshop.mjs')
+    return workshop(payload)
+  }
   if (payload.stage === 'diagnose') {
     const { diagnose } = await import('./diagnostics.mjs')
     return diagnose(payload.files, payload.prompt)

@@ -1,0 +1,6 @@
+[
+  {"id":"slug","input":["slug"," A B "],"expected":"a-b"},
+  {"id":"double","input":["slug"," A  B "],"expected":"a--b"},
+  {"id":"shared-anchor","input":["uses","anchor"],"expected":true},
+  {"id":"shared-path","input":["uses","path"],"expected":true}
+]

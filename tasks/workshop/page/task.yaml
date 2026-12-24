@@ -1,0 +1,23 @@
+version: 2
+id: workshop-page
+title: Seitenzahl bei voller letzter Seite
+suite: workshop
+category: bugfix
+difficulty: easy
+repository: werzingerma/agent-eval-lab
+commit: null
+evaluator: workshop-v1
+targets: [src/page.js]
+timeout_seconds: 30
+limits: {cpus: 1.0, memory_mb: 256, pids: 64}
+totals: {contract: 4, regression: 3}
+expected_failures:
+  noop:
+    contract: [full, empty, one-page, unit]
+    regression: []
+  partial:
+    contract: [empty]
+    regression: []
+  reference:
+    contract: []
+    regression: []

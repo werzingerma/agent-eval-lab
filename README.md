@@ -6,6 +6,8 @@ Wie gut muss ein Test sein, damit er eine schlechte Lösung erkennt? Das wollte 
 
 Für den ersten Versuch habe ich einen Fehler aus meiner [Wiki-Suche](https://werzingerma.github.io/#suchprojekt) genommen. Suche ich nach „F1“, finde ich den Artikel zur Klassifikation. Gebe ich „F1-Score“ ein, bleibt die Liste leer. Mit einer einzelnen `if`-Abfrage kann ich genau dieses Beispiel reparieren. Bei „kNN“ habe ich dann aber immer noch dasselbe Problem.
 
+Neu in [Phase 07](#phase-07--sieben-aufgaben-rund-um-die-suche) sind sieben kleine Aufgaben, vom Zählen der Seiten bis zum Schreiben von Tests.
+
 ## Phase 01 · Drei bekannte Lösungen
 
 Ich lasse dieselbe Aufgabe mit drei kleinen Skriptlösungen laufen. Dadurch weiß ich schon vorher, welche Tests fehlschlagen müssen. Ein Sprachmodell brauche ich für diesen Schritt noch nicht.
@@ -65,7 +67,7 @@ Angenommen, ich ändere für „F1-Score“ einfach das Wörterbuch. Die Suche f
 Für diese Aufgabe darf deshalb nur `src/release.js` in die Prüfung übernommen werden. Um das auszuprobieren, brauche ich eine laufende Docker-Engine für Linux-Container und die aktivierte Python-Umgebung aus dem ersten Schritt.
 
 ```sh
-docker build -t agentlab-node:phase06 .
+docker build -t agentlab-node:phase07 .
 agentlab run --runtime docker --repeat 2
 ```
 
@@ -89,7 +91,7 @@ Bei `partial` habe ich die Abkürzung selbst eingebaut. Mich interessiert, ob ei
 Für den ersten Versuch verwende ich [Qwen2.5-Coder mit drei Milliarden Parametern](https://ollama.com/library/qwen2.5-coder:3b). Ich brauche dafür eine laufende Ollama-Instanz auf `127.0.0.1:11434`, die Python-Umgebung aus Phase 01 und Docker für Linux-Container. Wer das alte Image aus Phase 02 hat, muss es neu bauen.
 
 ```sh
-docker build -t agentlab-node:phase06 .
+docker build -t agentlab-node:phase07 .
 ollama pull qwen2.5-coder:3b
 agentlab run --runtime docker --model qwen2.5-coder:3b --agent-seconds 600
 ```
@@ -226,11 +228,45 @@ Der Abgleich ist auf die Module dieser Aufgabe zugeschnitten. Er prüft beispiel
 Das Docker-Image aus den früheren Phasen enthält den Parser noch nicht. Mit der Python-Umgebung aus Phase 01 und dem Modell aus Phase 03 starte ich beide Varianten so.
 
 ```sh
-docker build -t agentlab-node:phase06 .
+docker build -t agentlab-node:phase07 .
 agentlab compare --model qwen2.5-coder:3b --strategy iterate --strategy tools --repeat 1 --agent-seconds 600
 ```
 
 Auf [GitHub](https://github.com/werzingerma/agent-eval-lab/actions/workflows/model.yml) führt **Run workflow → tools** diesen Vergleich mit allen drei Modellen aus. Pro Variante sind vier Entwürfe und insgesamt 600 Sekunden für die Arbeit am Code erlaubt. Auch ein Neustart zählt zu diesem Budget. Für die Schlussprüfung bleiben 30 Sekunden. Der Workflow `strategies` wiederholt weiterhin die fünf Varianten aus Phase 05. Lokal nimmt `--all-strategies` auch `tools` mit.
+
+## Phase 07 · Sieben Aufgaben rund um die Suche
+
+Bei der ersten Aufgabe konnte ein Modell schon am Import der Suchfunktion hängen bleiben. Mich interessiert, was passiert, wenn der nötige Code direkt vor ihm liegt. Dafür habe ich sieben kleine JavaScript-Übungen geschrieben. Jede startet mit einem eigenen Stand. Ich kann die Reihenfolge also ändern, ohne dass eine kaputte Lösung den nächsten Versuch beeinflusst.
+
+| Aufgabe | Was ich prüfen will | Fälle |
+| --- | --- | ---: |
+| [Seiten zählen](tasks/workshop/page/prompt.md) | Bei 20 Treffern und 10 pro Seite brauche ich zwei Seiten. Was passiert bei null Treffern? | 7 |
+| [Markierungen zusammenführen](tasks/workshop/merge/prompt.md) | Zwei Treffer können direkt aneinandergrenzen. Erst bei einer echten Überschneidung darf ich sie zusammenfassen. | 8 |
+| [Tags ergänzen](tasks/workshop/tags/prompt.md) | „AI“ und „ai“ meinen dasselbe. Die erste Schreibweise soll im Filter stehen bleiben. | 7 |
+| [Formatierung auslagern](tasks/workshop/format/prompt.md) | Verwenden Link und Anker nach dem Umbau wirklich dieselbe Funktion? | 7 |
+| [Tests schreiben](tasks/workshop/tests/prompt.md) | Erkennen die Tests auch, wenn die richtige Liste zurückkommt und die Eingabe dabei verändert wird? | 7 |
+| [Titel nachladen](tasks/workshop/lookup/prompt.md) | Wie oft muss ich durch die Tabelle gehen, wenn dieselbe ID dreimal auftaucht? | 7 |
+| [Filter in Links speichern](tasks/workshop/filters/prompt.md) | Zwei Dateien müssen zusammenpassen. Aus „C++“ wird im Link „C%2B%2B“ und beim Öffnen wieder „C++“. | 8 |
+
+Beim Refactoring könnte ich an beiden Stellen denselben Ausdruck stehen lassen. Die normalen Beispiele wären trotzdem grün. Deshalb ersetze ich in einer Kopie die neue Funktion durch eine, die immer denselben Testwert liefert. Taucht der Wert im Link und im Anker auf, verwenden beide den Helfer. Der Versuch setzt die in der Aufgabe verlangten Funktionsdeklarationen voraus.
+
+Für die Testaufgabe bekommt die geschriebene Prüffunktion nacheinander sieben Varianten von `take`. Fünf haben jeweils einen Fehler. Zwei sind korrekt, einmal mit `slice` und einmal mit `filter`. Damit fällt auch ein Test auf, der grundsätzlich alles ablehnt. Bei der Performance-Aufgabe zähle ich mit einem Proxy die Lesezugriffe auf die Zeilen. Das prüft das vorgegebene Zugriffslimit für diese Eingaben. Wie viel Zeit eine große Tabelle spart, müsste ich separat messen.
+
+### Selbst ausprobieren
+
+```sh
+agentlab list
+agentlab show workshop-filters
+agentlab run --suite workshop
+docker build -t agentlab-node:phase07 .
+agentlab run --suite workshop --runtime docker --model qwen2.5-coder:3b --strategy direct
+```
+
+Ohne Modell erwarte ich 21 Kontrollläufe. Pro Aufgabe müssen die Ausgangsversion und die Teillösung an den vorher festgelegten Fällen scheitern. Die Referenz muss alle Fälle bestehen. Im Bericht stehen die einzelnen Fehler und der Patch. Für die Übungen liegen alle Ausgangsdateien mit Prüfsummen im [Katalog](tasks/workshop). Die Option `--repo` gehört zur ursprünglichen Wiki-Aufgabe.
+
+Auf GitHub startet **Run workflow → workshop** im [Ollama-Experiment](.github/workflows/model.yml) drei getrennte Läufe. Jedes Modell hat pro Aufgabe 300 Sekunden und einen Entwurf. Bei den Filtern frage ich beide Dateien nacheinander im selben Chat ab. Zum Schluss prüft der Runner beide zusammen. Die Zeiten verschiedener Runner sind nur bedingt vergleichbar.
+
+Bei diesen Übungen sind alle Quelldateien schon im ersten Prompt. Deshalb haben `inspect` und `direct` hier dieselben Informationen. Die Strategien mit Feedback sehen vor der Abgabe nur das erste Beispiel aus der Aufgabenstellung. Bei `tools` prüfe ich zusätzlich Syntax und Exportnamen. Die Schwierigkeitsgrade im Katalog sind meine Einschätzung.
 
 ## Woher der Code kommt
 

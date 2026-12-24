@@ -1,0 +1,5 @@
+[
+  {"id":"empty","input":["encode",[]],"expected":""},
+  {"id":"none","input":["decode",""],"expected":[]},
+  {"id":"one","input":["roundtrip",["AI"]],"expected":["AI"]}
+]

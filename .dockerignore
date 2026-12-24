@@ -8,3 +8,4 @@ src/*
 src/agentlab/*
 !src/agentlab/worker.mjs
 !src/agentlab/diagnostics.mjs
+!src/agentlab/workshop.mjs

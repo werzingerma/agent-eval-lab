@@ -1,0 +1,23 @@
+version: 2
+id: workshop-format
+title: Doppelte URL-Formatierung entfernen
+suite: workshop
+category: refactor
+difficulty: medium
+repository: werzingerma/agent-eval-lab
+commit: null
+evaluator: workshop-v1
+targets: [src/format.js]
+timeout_seconds: 30
+limits: {cpus: 1.0, memory_mb: 256, pids: 64}
+totals: {contract: 4, regression: 3}
+expected_failures:
+  noop:
+    contract: [slug, double, shared-anchor, shared-path]
+    regression: []
+  partial:
+    contract: [shared-path]
+    regression: []
+  reference:
+    contract: []
+    regression: []
