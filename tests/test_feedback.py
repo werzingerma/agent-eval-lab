@@ -1,11 +1,13 @@
 import json
 from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
 from typer.testing import CliRunner
 
 from agentlab.cli import app
 from agentlab.feedback import Feedback, inspect_draft, public_cases, run_lab
+from agentlab.feedback_report import collect, save_comparison, summarize
 from agentlab.grading import Cases
 from agentlab.ollama import Ollama, TokenLimit
 from agentlab.sandbox import Backend, Runtime
@@ -92,6 +94,51 @@ def test_shared_prefix_and_delayed_grading(tmp_path, monkeypatch, kind):
     assert row["branches"]["diagnosis"]["score"]["outcome"] == "solved"
     if kind == "repair_limit":
         assert row["branches"]["basic"]["score"]["outcome"] == "limit"
+
+    root = tmp_path / "run"
+    archive = tmp_path / "run.zip"
+    with ZipFile(archive, "w") as z:
+        for file in root.rglob("*"):
+            if file.is_file():
+                z.write(file, file.relative_to(tmp_path))
+    combined = collect([archive], [task])
+    assert combined == collect([root], [task])
+    assert combined["summary"]["methods"]["values"]["gained"] == 1
+    assert combined["summary"]["methods"]["values"]["hidden_fixed"] == 0
+    assert combined["summary"]["comparable"] == int(kind == "revise")
+    save_comparison(tmp_path / "report", combined)
+    assert (tmp_path / "report/comparison.md").exists()
+    with pytest.raises(ValueError, match="doppelte"):
+        collect([archive, root], [task])
+    with pytest.raises(ValueError, match="gesamte"):
+        collect([root], list(TASKS.values()))
+    (root / task.spec.id / (row["initial"]["draft"] + ".json")).write_text("{}")
+    with pytest.raises(ValueError, match="Prüfsumme"):
+        collect([root], [task])
+
+
+def test_hidden_changes_exclude_the_prompt_case_and_unscored_pairs():
+    def submission(failures):
+        return {
+            "draft": "draft",
+            "input_tokens": 10,
+            "output_tokens": 5,
+            "score": {"outcome": "failed", "passed": 2, "failed": failures},
+        }
+
+    row = {
+        "task": "page",
+        "status": "revise",
+        "initial": submission(["contract/full", "contract/unit"]),
+        "branches": {m: submission(["regression/partial", "regression/single"]) for m in Feedback},
+    }
+    other = json.loads(json.dumps(row))
+    other["branches"]["diagnosis"]["score"] = {"outcome": "candidate_error"}
+    summary = summarize([row, other], {"page": "contract/full"})
+    assert summary["comparable"] == 1
+    assert all(
+        m["hidden_fixed"] == 1 and m["hidden_broken"] == 2 for m in summary["methods"].values()
+    )
 
 
 def test_invalid_task_selection():

@@ -1,0 +1,3178 @@
+{
+  "settings": {
+    "schema": 1,
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 1536
+    },
+    "seconds": 600
+  },
+  "models": {
+    "qwen2.5-coder:3b": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+    "qwen2.5-coder:1.5b": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+    "qwen2.5:3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "summary": {
+    "attempts": 21,
+    "revised": 17,
+    "comparable": 16,
+    "initial_solved": 2,
+    "initial_limits": 1,
+    "initial_tokens": {
+      "input_tokens": 6362,
+      "output_tokens": 2797
+    },
+    "methods": {
+      "basic": {
+        "solved": 3,
+        "gained": 1,
+        "lost": 0,
+        "unchanged": 8,
+        "limits": 0,
+        "hidden_fixed": 6,
+        "hidden_broken": 5,
+        "input_tokens": 7920,
+        "output_tokens": 1881
+      },
+      "values": {
+        "solved": 3,
+        "gained": 1,
+        "lost": 0,
+        "unchanged": 11,
+        "limits": 0,
+        "hidden_fixed": 7,
+        "hidden_broken": 7,
+        "input_tokens": 8612,
+        "output_tokens": 1127
+      },
+      "rule": {
+        "solved": 3,
+        "gained": 1,
+        "lost": 0,
+        "unchanged": 5,
+        "limits": 0,
+        "hidden_fixed": 9,
+        "hidden_broken": 10,
+        "input_tokens": 8900,
+        "output_tokens": 1226
+      },
+      "examples": {
+        "solved": 4,
+        "gained": 2,
+        "lost": 0,
+        "unchanged": 6,
+        "limits": 0,
+        "hidden_fixed": 9,
+        "hidden_broken": 11,
+        "input_tokens": 9967,
+        "output_tokens": 1254
+      },
+      "diagnosis": {
+        "solved": 4,
+        "gained": 2,
+        "lost": 0,
+        "unchanged": 8,
+        "limits": 0,
+        "hidden_fixed": 10,
+        "hidden_broken": 3,
+        "input_tokens": 8991,
+        "output_tokens": 1304
+      }
+    }
+  },
+  "rows": [
+    {
+      "task": "workshop-filters",
+      "snapshot": "9e6473d4d69129039e87ea66ad38a38493074f2b43cd890f446439c915a9fa2a",
+      "prompt_sha256": "eff32e54edef8fdddee411ecec57d872c8ebec59216cb1f7bb889ad87d554bd2",
+      "checks_sha256": "a4eb09b160077916bf22c572e61e945d992f370af331ed633675f27fd5bcb38b",
+      "public_sha256": "dd9a1d50c62d672c7b9765d1dfcca38f32dc2d2dc5bea6b6a09ef0e4960fc02d",
+      "initial": {
+        "draft": "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a",
+        "input_tokens": 638,
+        "output_tokens": 53,
+        "score": {
+          "outcome": "failed",
+          "passed": 3,
+          "failed": [
+            "contract/encode",
+            "contract/spaces",
+            "contract/read",
+            "contract/roundtrip",
+            "contract/other"
+          ]
+        }
+      },
+      "branches": {
+        "basic": {
+          "draft": "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a",
+          "input_tokens": 934,
+          "output_tokens": 49,
+          "feedback": "A public test failed.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          }
+        },
+        "values": {
+          "draft": "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a",
+          "input_tokens": 1004,
+          "output_tokens": 49,
+          "feedback": "A public test failed.\nInput [\"encode\", [\"AI\", \"C++\"]], expected \"tag=AI&tag=C%2B%2B\", got \"tag=AI,C++\".\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          }
+        },
+        "rule": {
+          "draft": "a582f6844654455b56b51ab0f965fe4233313c0596d81cf6d2875fd9069b0f26",
+          "input_tokens": 1036,
+          "output_tokens": 54,
+          "feedback": "A public test failed.\nInput [\"encode\", [\"AI\", \"C++\"]], expected \"tag=AI&tag=C%2B%2B\", got \"tag=AI,C++\".\nRequirement: Use one URLSearchParams tag entry per value and escape plus signs.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/other"
+            ]
+          }
+        },
+        "examples": {
+          "draft": "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a",
+          "input_tokens": 1134,
+          "output_tokens": 49,
+          "feedback": "A public test failed.\nInput [\"encode\", [\"AI\", \"C++\"]], expected \"tag=AI&tag=C%2B%2B\", got \"tag=AI,C++\".\nInput [\"decode\", \"tag=X&lang=en&tag=X\"], expected [\"X\", \"X\"], got [\"X&lang=en&tag=X\"].\nInput [\"encode\", [\"x y\", \"a,b\"]], expected \"tag=x+y&tag=a%2Cb\", got \"tag=x y,a,b\".\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          }
+        },
+        "diagnosis": {
+          "draft": "cef79878fe787117dd2a08143fd9c1bc91f1f6dcdd96f2357c9823a2ade8ba2a",
+          "input_tokens": 1050,
+          "output_tokens": 49,
+          "feedback": "A public test failed.\nInput [\"encode\", [\"AI\", \"C++\"]], expected \"tag=AI&tag=C%2B%2B\", got \"tag=AI,C++\".\nDiagnostic: First mismatch at zero-based position 6. Expected length 18, actual length 10.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          }
+        }
+      },
+      "public": [
+        {
+          "input": [
+            "encode",
+            [
+              "AI",
+              "C++"
+            ]
+          ],
+          "expected": "tag=AI&tag=C%2B%2B",
+          "actual": "tag=AI,C++",
+          "rule": "Use one URLSearchParams tag entry per value and escape plus signs.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            "decode",
+            "tag=X&lang=en&tag=X"
+          ],
+          "expected": [
+            "X",
+            "X"
+          ],
+          "actual": [
+            "X&lang=en&tag=X"
+          ],
+          "rule": "Read all tag values in order, ignoring other keys.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            "encode",
+            [
+              "x y",
+              "a,b"
+            ]
+          ],
+          "expected": "tag=x+y&tag=a%2Cb",
+          "actual": "tag=x y,a,b",
+          "rule": "Use URLSearchParams escaping for spaces and commas.",
+          "error": null,
+          "passed": false
+        }
+      ],
+      "issues": [],
+      "history_sha256": "0250bff86e13fb59b0a2742f48756452971fd0a93066f179965fd7fc5ba25d8f",
+      "status": "revise",
+      "model": "qwen2.5-coder:1.5b",
+      "image": "sha256:b64eb719b8eff94d4446fa48d8b600e2b69099c11fd0a60c2ec23fb5313f058e"
+    },
+    {
+      "task": "workshop-format",
+      "snapshot": "afbd444505878626e4d48f882350ca84e90094d319300c57bf1d063cd64be212",
+      "prompt_sha256": "c42dd2383d1830c76ba573ed0e6303880e77bcc3ca7b54cbd16677d6a7827eec",
+      "checks_sha256": "34d458eeb624d632b85da2773830433fbf5735bf78234a4f80df852944fc9d7f",
+      "public_sha256": "df38c70a4601f99a76be1fbeddd8ea1eae71a668675e0b4fd0163c1be54991fc",
+      "initial": {
+        "draft": "cbcefbec5043d9e27756cb2ce91e8c5c1b052f8cdc1e3f293d656d9dcc00aab3",
+        "input_tokens": 226,
+        "output_tokens": 49,
+        "score": {
+          "outcome": "failed",
+          "passed": 2,
+          "failed": [
+            "contract/slug",
+            "contract/double",
+            "contract/shared-anchor",
+            "contract/shared-path",
+            "regression/anchor"
+          ]
+        }
+      },
+      "branches": {
+        "basic": {
+          "draft": "cbcefbec5043d9e27756cb2ce91e8c5c1b052f8cdc1e3f293d656d9dcc00aab3",
+          "input_tokens": 321,
+          "output_tokens": 118,
+          "feedback": "A public test failed.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/anchor"
+            ]
+          }
+        },
+        "values": {
+          "draft": "cbcefbec5043d9e27756cb2ce91e8c5c1b052f8cdc1e3f293d656d9dcc00aab3",
+          "input_tokens": 340,
+          "output_tokens": 45,
+          "feedback": "A public test failed.\nInput [\"slug\", \" A B \"], expected \"a-b\", got \"#a-b\".\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/anchor"
+            ]
+          }
+        },
+        "rule": {
+          "draft": "ed3e5c36e0e4a16e5e80fef07ca3565bdf2fcd3240c8df39a87031ef5d291cd3",
+          "input_tokens": 349,
+          "output_tokens": 43,
+          "feedback": "A public test failed.\nInput [\"slug\", \" A B \"], expected \"a-b\", got \"#a-b\".\nRequirement: Export slug without a URL prefix.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/anchor"
+            ]
+          }
+        },
+        "examples": {
+          "draft": "69e186cf1e278c70b5f35cff30d2779777bfa7c5997deaa8590e6ff01e416202",
+          "input_tokens": 382,
+          "output_tokens": 66,
+          "feedback": "A public test failed.\nInput [\"slug\", \" A B \"], expected \"a-b\", got \"#a-b\".\nInput [\"anchor\", \" ML Basics \"], expected \"#ml-basics\", got null.\nInput [\"path\", \" My  Notes \"], expected \"/wiki/my--notes\", got \"/wiki/my--notes\".\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path"
+            ]
+          }
+        },
+        "diagnosis": {
+          "draft": "419fabda84db070505bf31acab9b27c98af02e8eab6d28c92ac1972d328be661",
+          "input_tokens": 353,
+          "output_tokens": 66,
+          "feedback": "A public test failed.\nInput [\"slug\", \" A B \"], expected \"a-b\", got \"#a-b\".\nDiagnostic: Static check: src/format.js: missing export anchor\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path"
+            ]
+          }
+        }
+      },
+      "public": [
+        {
+          "input": [
+            "slug",
+            " A B "
+          ],
+          "expected": "a-b",
+          "actual": "#a-b",
+          "rule": "Export slug without a URL prefix.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            "anchor",
+            " ML Basics "
+          ],
+          "expected": "#ml-basics",
+          "actual": null,
+          "rule": "Keep anchor as a named export with its # prefix.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            "path",
+            " My  Notes "
+          ],
+          "expected": "/wiki/my--notes",
+          "actual": "/wiki/my--notes",
+          "rule": "Keep the path export, /wiki/ prefix and each space.",
+          "error": null,
+          "passed": true
+        }
+      ],
+      "issues": [
+        {
+          "kind": "export",
+          "detail": "src/format.js: missing export anchor"
+        }
+      ],
+      "history_sha256": "47fbcd078f94c56290a96cbf95cc081905e53a6a12b8a536f5fa59e084af23a8",
+      "status": "revise",
+      "model": "qwen2.5-coder:1.5b",
+      "image": "sha256:d169b6827ea300f622550f93be98d8057f77ebf63dee73bb554e2ffd0fb6404e"
+    },
+    {
+      "task": "workshop-lookup",
+      "snapshot": "30336464d1c8ed603a3e3367582e1d3005c78f962c94e48ed06b6c636d6a77e1",
+      "prompt_sha256": "837b0f2a3bae8d8c623b2b1b8cf7113eeb3a47b4806e8aab0333e9326a23d0b0",
+      "checks_sha256": "48a944ee4b5150499250d9dd61104ae1df766a50c2ee08a94dcac37298857831",
+      "public_sha256": "bb77c5f6c2afb43f46d53891472d8aef144168fddbe90d083e90b26a8512ff46",
+      "initial": {
+        "draft": "845075a10f80a7a592ce4cb9ed40b6ed67922d12bc7870c1ad3f4e8cb7d7e43e",
+        "input_tokens": 302,
+        "output_tokens": 33,
+        "score": {
+          "outcome": "failed",
+          "passed": 4,
+          "failed": [
+            "contract/repeat",
+            "contract/missing",
+            "contract/order"
+          ]
+        }
+      },
+      "branches": {
+        "basic": {
+          "draft": "7f763f498a3eddd6645a4d1625a7e83e0e04c8f53c5bb0fba5246fb61a3a3e6e",
+          "input_tokens": 382,
+          "output_tokens": 305,
+          "feedback": "A public test failed.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 6,
+            "failed": [
+              "contract/duplicate"
+            ]
+          }
+        },
+        "values": {
+          "draft": "845075a10f80a7a592ce4cb9ed40b6ed67922d12bc7870c1ad3f4e8cb7d7e43e",
+          "input_tokens": 448,
+          "output_tokens": 29,
+          "feedback": "A public test failed.\nInput [[{\"id\": 1, \"title\": \"A\"}], [1, 1]] (values = returned array, withinBudget = read limit respected), expected {\"values\": [\"A\", \"A\"], \"withinBudget\": true}, got {\"values\": [\"A\", \"A\"], \"withinBudget\": false}.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/order"
+            ]
+          }
+        },
+        "rule": {
+          "draft": "f270f334e71edb5e409a7b66eddb65b899416d6afc265c828ee00982bc096df3",
+          "input_tokens": 464,
+          "output_tokens": 99,
+          "feedback": "A public test failed.\nInput [[{\"id\": 1, \"title\": \"A\"}], [1, 1]] (values = returned array, withinBudget = read limit respected), expected {\"values\": [\"A\", \"A\"], \"withinBudget\": true}, got {\"values\": [\"A\", \"A\"], \"withinBudget\": false}.\nRequirement: Keep repeated IDs and read at most rows.length array elements in total.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 0,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/duplicate",
+              "contract/order",
+              "regression/empty",
+              "regression/none",
+              "regression/single"
+            ]
+          }
+        },
+        "examples": {
+          "draft": "31fa3f5a8ef29e0cc3b0fc6ce1c5f7cf88f82f759eb703e83199c2259a32964e",
+          "input_tokens": 583,
+          "output_tokens": 55,
+          "feedback": "A public test failed.\nInput [[{\"id\": 1, \"title\": \"A\"}], [1, 1]] (values = returned array, withinBudget = read limit respected), expected {\"values\": [\"A\", \"A\"], \"withinBudget\": true}, got {\"values\": [\"A\", \"A\"], \"withinBudget\": false}.\nInput [[{\"id\": 7, \"title\": \"Red\"}, {\"id\": 7, \"title\": \"Blue\"}], [7]] (values = returned array, withinBudget = read limit respected), expected {\"values\": [\"Red\"], \"withinBudget\": true}, got {\"values\": [\"Red\"], \"withinBudget\": true}.\nInput [[{\"id\": 4, \"title\": \"X\"}], [3, 4]] (values = returned array, withinBudget = read limit respected), expected {\"values\": [null, \"X\"], \"withinBudget\": true}, got {\"values\": [null, \"X\"], \"withinBudget\": false}.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 0,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/duplicate",
+              "contract/order",
+              "regression/empty",
+              "regression/none",
+              "regression/single"
+            ]
+          }
+        },
+        "diagnosis": {
+          "draft": "b07eef99e7fc9b9aa34bc4d7504e0e40d039af16fdf9b9587950e27da47f239a",
+          "input_tokens": 461,
+          "output_tokens": 163,
+          "feedback": "A public test failed.\nInput [[{\"id\": 1, \"title\": \"A\"}], [1, 1]] (values = returned array, withinBudget = read limit respected), expected {\"values\": [\"A\", \"A\"], \"withinBudget\": true}, got {\"values\": [\"A\", \"A\"], \"withinBudget\": false}.\nDiagnostic: Too many indexed reads of rows. Check repeated scans.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/order"
+            ]
+          }
+        }
+      },
+      "public": [
+        {
+          "input": [
+            [
+              {
+                "id": 1,
+                "title": "A"
+              }
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "expected": {
+            "values": [
+              "A",
+              "A"
+            ],
+            "withinBudget": true
+          },
+          "actual": {
+            "values": [
+              "A",
+              "A"
+            ],
+            "withinBudget": false
+          },
+          "rule": "Keep repeated IDs and read at most rows.length array elements in total.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              {
+                "id": 7,
+                "title": "Red"
+              },
+              {
+                "id": 7,
+                "title": "Blue"
+              }
+            ],
+            [
+              7
+            ]
+          ],
+          "expected": {
+            "values": [
+              "Red"
+            ],
+            "withinBudget": true
+          },
+          "actual": {
+            "values": [
+              "Red"
+            ],
+            "withinBudget": true
+          },
+          "rule": "The first row wins for duplicate IDs.",
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              {
+                "id": 4,
+                "title": "X"
+              }
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "expected": {
+            "values": [
+              null,
+              "X"
+            ],
+            "withinBudget": true
+          },
+          "actual": {
+            "values": [
+              null,
+              "X"
+            ],
+            "withinBudget": false
+          },
+          "rule": "Keep null at each missing ID and respect the read budget.",
+          "error": null,
+          "passed": false
+        }
+      ],
+      "issues": [],
+      "history_sha256": "56b91de39172f0d4344193b4e71b1768b2777ab92ffabac62bbdf926af2df4d7",
+      "status": "revise",
+      "model": "qwen2.5-coder:1.5b",
+      "image": "sha256:bb6b764ed669ec973b47e9b3a59c88ac9c7826177c37ffab07b88e4bc7c53916"
+    },
+    {
+      "task": "workshop-merge",
+      "snapshot": "d99edeeb3d6a88e88f0dca1a85f5ae0c95481859f11a65a1f1e6e81056f8d96d",
+      "prompt_sha256": "1dd42fcdc66946097084b508cddf52b2a2f16c015ec5561f7cbefef0b3403fb8",
+      "checks_sha256": "9b6eac3ad4b241049b19be5dbac93f0fd70637cdd49248148736e8462466c9bf",
+      "public_sha256": "2a70de80ef110513dc1924758c22b0dd9bbaabd30ed18c034f3f19d6563fdf3e",
+      "initial": {
+        "draft": "aa589c4b3fffc9419e03f13b895d24ab326aa2a3e9c9d1709780e4ee02d6ea22",
+        "input_tokens": 305,
+        "output_tokens": 80,
+        "score": {
+          "outcome": "failed",
+          "passed": 4,
+          "failed": [
+            "contract/touch",
+            "contract/chain",
+            "contract/invalid",
+            "contract/order"
+          ]
+        }
+      },
+      "branches": {
+        "basic": {
+          "draft": "219b8aff1adebfba4aebda4c5c7d87493ec861b396b3df13f64404807b2110f8",
+          "input_tokens": 432,
+          "output_tokens": 337,
+          "feedback": "A public test failed.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          }
+        },
+        "values": {
+          "draft": "aa589c4b3fffc9419e03f13b895d24ab326aa2a3e9c9d1709780e4ee02d6ea22",
+          "input_tokens": 467,
+          "output_tokens": 76,
+          "feedback": "A public test failed.\nInput [[[0, 3], [3, 5]]], expected [[0, 3], [3, 5]], got [[0, 5]].\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          }
+        },
+        "rule": {
+          "draft": "966ecf0cb5c9e23cc38b275a44e0116992738c01ef4ea717ca293cae84e4fba4",
+          "input_tokens": 478,
+          "output_tokens": 90,
+          "feedback": "A public test failed.\nInput [[[0, 3], [3, 5]]], expected [[0, 3], [3, 5]], got [[0, 5]].\nRequirement: Intervals touching at an endpoint stay separate.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/nested",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order",
+              "regression/overlap"
+            ]
+          }
+        },
+        "examples": {
+          "draft": "aa589c4b3fffc9419e03f13b895d24ab326aa2a3e9c9d1709780e4ee02d6ea22",
+          "input_tokens": 531,
+          "output_tokens": 76,
+          "feedback": "A public test failed.\nInput [[[0, 3], [3, 5]]], expected [[0, 3], [3, 5]], got [[0, 5]].\nInput [[[6, 8], [1, 7]]], expected [[1, 8]], got [[6, 8]].\nInput [[[2, 9], [4, 6], [9, 9]]], expected [[2, 9]], got [[2, 9]].\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          }
+        },
+        "diagnosis": {
+          "draft": "aa589c4b3fffc9419e03f13b895d24ab326aa2a3e9c9d1709780e4ee02d6ea22",
+          "input_tokens": 488,
+          "output_tokens": 76,
+          "feedback": "A public test failed.\nInput [[[0, 3], [3, 5]]], expected [[0, 3], [3, 5]], got [[0, 5]].\nDiagnostic: First mismatch at zero-based position 0. Expected length 2, actual length 1.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          }
+        }
+      },
+      "public": [
+        {
+          "input": [
+            [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                5
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "actual": [
+            [
+              0,
+              5
+            ]
+          ],
+          "rule": "Intervals touching at an endpoint stay separate.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              [
+                6,
+                8
+              ],
+              [
+                1,
+                7
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              8
+            ]
+          ],
+          "actual": [
+            [
+              6,
+              8
+            ]
+          ],
+          "rule": "Sort before merging overlaps and preserve the original input.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              [
+                2,
+                9
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                9,
+                9
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              2,
+              9
+            ]
+          ],
+          "actual": [
+            [
+              2,
+              9
+            ]
+          ],
+          "rule": "Ignore empty ranges and preserve the outer range.",
+          "error": null,
+          "passed": true
+        }
+      ],
+      "issues": [],
+      "history_sha256": "177a31ac106628476369bdfa7869afabba6f83d717fcef446764dee6a833c168",
+      "status": "revise",
+      "model": "qwen2.5-coder:1.5b",
+      "image": "sha256:bb6b764ed669ec973b47e9b3a59c88ac9c7826177c37ffab07b88e4bc7c53916"
+    },
+    {
+      "task": "workshop-page",
+      "snapshot": "fe68071f4fb11fedcbcc2970e04c080fbba46ab93621d8a18972df99b501b63a",
+      "prompt_sha256": "01b956e846d1096ef639e237ceb8f418e016f838c80cb16ac7f5beb99069eefc",
+      "checks_sha256": "a42964b0c87fbc6d69d70254525775f2f04274ce78f68aff9d07b12cf9adbfd8",
+      "public_sha256": "0a10d0b3449df5a65697f5392d1edd3566fe2d84e13dc2d30d6786beb91111fd",
+      "initial": {
+        "draft": "fd60a2d7bdf449a81d50be81ee52bdf29f8fc95d1b255407b23ef245124fc858",
+        "input_tokens": 199,
+        "output_tokens": 26,
+        "score": {
+          "outcome": "failed",
+          "passed": 3,
+          "failed": [
+            "contract/full",
+            "contract/empty",
+            "contract/one-page",
+            "contract/unit"
+          ]
+        }
+      },
+      "branches": {
+        "basic": {
+          "draft": "204dd21c3257e5f04b97221475e22b33e09053534a7bc7d7f9a6a6e752154873",
+          "input_tokens": 271,
+          "output_tokens": 82,
+          "feedback": "A public test failed.\nFix the module.",
+          "score": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          }
+        },
+        "values": {
+          "draft": "204dd21c3257e5f04b97221475e22b33e09053534a7bc7d7f9a6a6e752154873",
+          "input_tokens": 288,
+          "output_tokens": 18,
+          "feedback": "A public test failed.\nInput [20, 10], expected 2, got 3.\nFix the module.",
+          "score": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          }
+        },
+        "rule": {
+          "draft": "204dd21c3257e5f04b97221475e22b33e09053534a7bc7d7f9a6a6e752154873",
+          "input_tokens": 300,
+          "output_tokens": 18,
+          "feedback": "A public test failed.\nInput [20, 10], expected 2, got 3.\nRequirement: A full final page does not create another page.\nFix the module.",
+          "score": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          }
+        },
+        "examples": {
+          "draft": "204dd21c3257e5f04b97221475e22b33e09053534a7bc7d7f9a6a6e752154873",
+          "input_tokens": 318,
+          "output_tokens": 18,
+          "feedback": "A public test failed.\nInput [20, 10], expected 2, got 3.\nInput [0, 4], expected 0, got 1.\nInput [9, 4], expected 3, got 3.\nFix the module.",
+          "score": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          }
+        },
+        "diagnosis": {
+          "draft": "204dd21c3257e5f04b97221475e22b33e09053534a7bc7d7f9a6a6e752154873",
+          "input_tokens": 300,
+          "output_tokens": 18,
+          "feedback": "A public test failed.\nInput [20, 10], expected 2, got 3.\nDiagnostic: Numeric result differs from the target by +1.\nFix the module.",
+          "score": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          }
+        }
+      },
+      "public": [
+        {
+          "input": [
+            20,
+            10
+          ],
+          "expected": 2,
+          "actual": 3,
+          "rule": "A full final page does not create another page.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            0,
+            4
+          ],
+          "expected": 0,
+          "actual": 1,
+          "rule": "Zero results require zero pages.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            9,
+            4
+          ],
+          "expected": 3,
+          "actual": 3,
+          "rule": "A partial final page counts as one page.",
+          "error": null,
+          "passed": true
+        }
+      ],
+      "issues": [],
+      "history_sha256": "27c216d8007fb7b37f4622dec89c7b8f155e257354d0b5763298b1e6f9d3fdbb",
+      "status": "revise",
+      "model": "qwen2.5-coder:1.5b",
+      "image": "sha256:d169b6827ea300f622550f93be98d8057f77ebf63dee73bb554e2ffd0fb6404e"
+    },
+    {
+      "task": "workshop-tags",
+      "snapshot": "621ff28230ca2dcf0eca7cda26f4a52e1db03f5d4a8fc7c590a9bce5bd090aa9",
+      "prompt_sha256": "a69c12f5200053d9b60e6e8d1cd8d041c9823e2ee454e9dbda9b838727bf8445",
+      "checks_sha256": "6761d728f826b7791c0ad412d9483a70c0f783a12e507bd0742c0bf9efb67e31",
+      "public_sha256": "03038a9cb5b18bec6d38ad109080a0bc37910857a3e8092cf8a844e2d89c8f3f",
+      "initial": {
+        "draft": "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3",
+        "input_tokens": 197,
+        "output_tokens": 45,
+        "score": {
+          "outcome": "failed",
+          "passed": 2,
+          "failed": [
+            "contract/case",
+            "contract/blank",
+            "contract/umlaut",
+            "contract/duplicate",
+            "regression/order"
+          ]
+        }
+      },
+      "branches": {
+        "basic": {
+          "draft": "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3",
+          "input_tokens": 288,
+          "output_tokens": 171,
+          "feedback": "A public test failed.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          }
+        },
+        "values": {
+          "draft": "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3",
+          "input_tokens": 314,
+          "output_tokens": 41,
+          "feedback": "A public test failed.\nInput [[\" AI \", \"ai\", \"Java\"]], expected [\"AI\", \"Java\"], got [\"ai\", \"java\"].\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          }
+        },
+        "rule": {
+          "draft": "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3",
+          "input_tokens": 331,
+          "output_tokens": 41,
+          "feedback": "A public test failed.\nInput [[\" AI \", \"ai\", \"Java\"]], expected [\"AI\", \"Java\"], got [\"ai\", \"java\"].\nRequirement: Trim and deduplicate case-insensitively while retaining the first spelling.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          }
+        },
+        "examples": {
+          "draft": "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3",
+          "input_tokens": 365,
+          "output_tokens": 41,
+          "feedback": "A public test failed.\nInput [[\" AI \", \"ai\", \"Java\"]], expected [\"AI\", \"Java\"], got [\"ai\", \"java\"].\nInput [[\"  \", \" Python \", \"PYTHON\"]], expected [\"Python\"], got [\"\", \"python\"].\nInput [[\"Dev Ops\", \" Go\", \"go\"]], expected [\"Dev Ops\", \"Go\"], got [\"dev ops\", \"go\"].\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          }
+        },
+        "diagnosis": {
+          "draft": "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3",
+          "input_tokens": 335,
+          "output_tokens": 41,
+          "feedback": "A public test failed.\nInput [[\" AI \", \"ai\", \"Java\"]], expected [\"AI\", \"Java\"], got [\"ai\", \"java\"].\nDiagnostic: First mismatch at zero-based position 0. Expected length 2, actual length 2.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          }
+        }
+      },
+      "public": [
+        {
+          "input": [
+            [
+              " AI ",
+              "ai",
+              "Java"
+            ]
+          ],
+          "expected": [
+            "AI",
+            "Java"
+          ],
+          "actual": [
+            "ai",
+            "java"
+          ],
+          "rule": "Trim and deduplicate case-insensitively while retaining the first spelling.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              "  ",
+              " Python ",
+              "PYTHON"
+            ]
+          ],
+          "expected": [
+            "Python"
+          ],
+          "actual": [
+            "",
+            "python"
+          ],
+          "rule": "Skip blank tags and keep the first trimmed spelling.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              "Dev Ops",
+              " Go",
+              "go"
+            ]
+          ],
+          "expected": [
+            "Dev Ops",
+            "Go"
+          ],
+          "actual": [
+            "dev ops",
+            "go"
+          ],
+          "rule": "Preserve tag order and internal whitespace.",
+          "error": null,
+          "passed": false
+        }
+      ],
+      "issues": [],
+      "history_sha256": "f6ff459fa2b1815afd02f437ba783c95951b8fcd073c09adcbdb51ed177b25ff",
+      "status": "revise",
+      "model": "qwen2.5-coder:1.5b",
+      "image": "sha256:b64eb719b8eff94d4446fa48d8b600e2b69099c11fd0a60c2ec23fb5313f058e"
+    },
+    {
+      "task": "workshop-tests",
+      "snapshot": "c2b0d6ade9fddbfbd63bfcfafa0213a9aa5d5b29e3afb07fcefa2ecf51d7715d",
+      "prompt_sha256": "eecd4f1a0736984a13195390e0f6be6764ef748af49faa88649f1e2e5eeae35d",
+      "checks_sha256": "78901e46b10534f539549be9db8357931a18a2e3e5606915b5efb43e1b7dc151",
+      "public_sha256": "de7557f9fc217de031a3b59f0d86b370f1c48d713c0b7f551b6c0dfb00146a21",
+      "initial": {
+        "draft": "3bfcd8c6b5167aabd8f52168f931bce908b355c255bc94a078abc113775e27c2",
+        "input_tokens": 251,
+        "output_tokens": 185,
+        "score": {
+          "outcome": "failed",
+          "passed": 5,
+          "failed": [
+            "contract/mutation",
+            "regression/slice"
+          ]
+        }
+      },
+      "branches": {},
+      "public": [
+        {
+          "input": [
+            "unlimited"
+          ],
+          "expected": false,
+          "actual": false,
+          "rule": "Return false when take ignores the limit, including when a check fails.",
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            "prefix"
+          ],
+          "expected": true,
+          "actual": true,
+          "rule": "Accept a correct implementation that copies the first min(limit, length) elements.",
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            "suffix"
+          ],
+          "expected": false,
+          "actual": false,
+          "rule": "Reject an implementation returning the last limit elements.",
+          "error": null,
+          "passed": true
+        }
+      ],
+      "issues": [],
+      "history_sha256": "736c014b05ed2bb13ce87f75cfbc03ccddcffb60719aafefaa788c92bd1f5108",
+      "status": "pass",
+      "model": "qwen2.5-coder:1.5b",
+      "image": "sha256:e88cbbc84f1484f043fc9ec8981c7da2330737826133416dc74ec1a8ebff22a6"
+    },
+    {
+      "task": "workshop-filters",
+      "snapshot": "9e6473d4d69129039e87ea66ad38a38493074f2b43cd890f446439c915a9fa2a",
+      "prompt_sha256": "eff32e54edef8fdddee411ecec57d872c8ebec59216cb1f7bb889ad87d554bd2",
+      "checks_sha256": "a4eb09b160077916bf22c572e61e945d992f370af331ed633675f27fd5bcb38b",
+      "public_sha256": "dd9a1d50c62d672c7b9765d1dfcca38f32dc2d2dc5bea6b6a09ef0e4960fc02d",
+      "initial": {
+        "draft": "3f337b3e222a39845227093b70fe72079052f60bbdace61a611a7ba1bc4e6db6",
+        "input_tokens": 638,
+        "output_tokens": 57,
+        "score": {
+          "outcome": "failed",
+          "passed": 3,
+          "failed": [
+            "contract/encode",
+            "contract/spaces",
+            "contract/read",
+            "contract/roundtrip",
+            "contract/other"
+          ]
+        }
+      },
+      "branches": {
+        "basic": {
+          "draft": "3f337b3e222a39845227093b70fe72079052f60bbdace61a611a7ba1bc4e6db6",
+          "input_tokens": 942,
+          "output_tokens": 53,
+          "feedback": "A public test failed.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          }
+        },
+        "values": {
+          "draft": "3f337b3e222a39845227093b70fe72079052f60bbdace61a611a7ba1bc4e6db6",
+          "input_tokens": 1012,
+          "output_tokens": 53,
+          "feedback": "A public test failed.\nInput [\"encode\", [\"AI\", \"C++\"]], expected \"tag=AI&tag=C%2B%2B\", got \"tag=AI,C++\".\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          }
+        },
+        "rule": {
+          "draft": "bd880c96df376becd880e9df41c645beb7dc01beb1bc2e7d284567b75f987b6f",
+          "input_tokens": 1051,
+          "output_tokens": 74,
+          "feedback": "A public test failed.\nInput [\"encode\", [\"AI\", \"C++\"]], expected \"tag=AI&tag=C%2B%2B\", got \"tag=AI,C++\".\nRequirement: Use one URLSearchParams tag entry per value and escape plus signs.\nFix the module.",
+          "score": {
+            "outcome": "candidate_error"
+          }
+        },
+        "examples": {
+          "draft": "9a73fee1157acef97746d53a90aa909aa56ed63c47c8b6525c020d16d9bdccc0",
+          "input_tokens": 1148,
+          "output_tokens": 64,
+          "feedback": "A public test failed.\nInput [\"encode\", [\"AI\", \"C++\"]], expected \"tag=AI&tag=C%2B%2B\", got \"tag=AI,C++\".\nInput [\"decode\", \"tag=X&lang=en&tag=X\"], expected [\"X\", \"X\"], got [\"X&lang=en&tag=X\"].\nInput [\"encode\", [\"x y\", \"a,b\"]], expected \"tag=x+y&tag=a%2Cb\", got \"tag=x y,a,b\".\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          }
+        },
+        "diagnosis": {
+          "draft": "3f337b3e222a39845227093b70fe72079052f60bbdace61a611a7ba1bc4e6db6",
+          "input_tokens": 1058,
+          "output_tokens": 53,
+          "feedback": "A public test failed.\nInput [\"encode\", [\"AI\", \"C++\"]], expected \"tag=AI&tag=C%2B%2B\", got \"tag=AI,C++\".\nDiagnostic: First mismatch at zero-based position 6. Expected length 18, actual length 10.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "contract/other"
+            ]
+          }
+        }
+      },
+      "public": [
+        {
+          "input": [
+            "encode",
+            [
+              "AI",
+              "C++"
+            ]
+          ],
+          "expected": "tag=AI&tag=C%2B%2B",
+          "actual": "tag=AI,C++",
+          "rule": "Use one URLSearchParams tag entry per value and escape plus signs.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            "decode",
+            "tag=X&lang=en&tag=X"
+          ],
+          "expected": [
+            "X",
+            "X"
+          ],
+          "actual": [
+            "X&lang=en&tag=X"
+          ],
+          "rule": "Read all tag values in order, ignoring other keys.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            "encode",
+            [
+              "x y",
+              "a,b"
+            ]
+          ],
+          "expected": "tag=x+y&tag=a%2Cb",
+          "actual": "tag=x y,a,b",
+          "rule": "Use URLSearchParams escaping for spaces and commas.",
+          "error": null,
+          "passed": false
+        }
+      ],
+      "issues": [],
+      "history_sha256": "c90baa865fc784a73b37d492345f76e4bec377d41d506cbe608edec343595655",
+      "status": "revise",
+      "model": "qwen2.5-coder:3b",
+      "image": "sha256:3341a46e51f1bf0ebc8d3e6741e0f4bf6e3a68069abe5396b487840d7f62b53f"
+    },
+    {
+      "task": "workshop-format",
+      "snapshot": "afbd444505878626e4d48f882350ca84e90094d319300c57bf1d063cd64be212",
+      "prompt_sha256": "c42dd2383d1830c76ba573ed0e6303880e77bcc3ca7b54cbd16677d6a7827eec",
+      "checks_sha256": "34d458eeb624d632b85da2773830433fbf5735bf78234a4f80df852944fc9d7f",
+      "public_sha256": "df38c70a4601f99a76be1fbeddd8ea1eae71a668675e0b4fd0163c1be54991fc",
+      "initial": {
+        "draft": "d8b65eab8e247a31a3f6158a5c3847571fc8db16665588cc70ce8e0451da4c86",
+        "input_tokens": 226,
+        "output_tokens": 24,
+        "score": {
+          "outcome": "failed",
+          "passed": 2,
+          "failed": [
+            "contract/shared-anchor",
+            "contract/shared-path",
+            "regression/anchor",
+            "regression/path",
+            "regression/empty"
+          ]
+        }
+      },
+      "branches": {
+        "basic": {
+          "draft": "801bfdff1424bb077eadb6e1225996d8ad7456dbaa5ced410ce18334a166b9c4",
+          "input_tokens": 296,
+          "output_tokens": 26,
+          "feedback": "A public test failed.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 1,
+            "failed": [
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/anchor",
+              "regression/path",
+              "regression/empty"
+            ]
+          }
+        },
+        "values": {
+          "draft": "031b71c97f55ed12eacac5c6b8d327f8d05103636f57a2cbe54b16f618da45f7",
+          "input_tokens": 314,
+          "output_tokens": 53,
+          "feedback": "A public test failed.\nInput [\"anchor\", \" ML Basics \"], expected \"#ml-basics\", got null.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path"
+            ]
+          }
+        },
+        "rule": {
+          "draft": "70c503ad7bdd78aa27f9454c63449bf69e8fbb8cae6cbb1148d9856ab87c9eca",
+          "input_tokens": 327,
+          "output_tokens": 53,
+          "feedback": "A public test failed.\nInput [\"anchor\", \" ML Basics \"], expected \"#ml-basics\", got null.\nRequirement: Keep anchor as a named export with its # prefix.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path"
+            ]
+          }
+        },
+        "examples": {
+          "draft": "f600f9d4164be6999d8deb482baf9e5e23b403b745f62b0174ba8ad324748c75",
+          "input_tokens": 353,
+          "output_tokens": 54,
+          "feedback": "A public test failed.\nInput [\"slug\", \" A B \"], expected \"a-b\", got \"a-b\".\nInput [\"anchor\", \" ML Basics \"], expected \"#ml-basics\", got null.\nInput [\"path\", \" My  Notes \"], expected \"/wiki/my--notes\", got null.\nFix the module.",
+          "score": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          }
+        },
+        "diagnosis": {
+          "draft": "5177de5acf7d8a983beab44b5b699a60b46f569e53b0a71a3908c2625a250057",
+          "input_tokens": 334,
+          "output_tokens": 50,
+          "feedback": "A public test failed.\nInput [\"anchor\", \" ML Basics \"], expected \"#ml-basics\", got null.\nDiagnostic: Static check: src/format.js: missing export anchor src/format.js: missing export path\nFix the module.",
+          "score": {
+            "outcome": "solved",
+            "passed": 7,
+            "failed": []
+          }
+        }
+      },
+      "public": [
+        {
+          "input": [
+            "slug",
+            " A B "
+          ],
+          "expected": "a-b",
+          "actual": "a-b",
+          "rule": "Export slug without a URL prefix.",
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            "anchor",
+            " ML Basics "
+          ],
+          "expected": "#ml-basics",
+          "actual": null,
+          "rule": "Keep anchor as a named export with its # prefix.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            "path",
+            " My  Notes "
+          ],
+          "expected": "/wiki/my--notes",
+          "actual": null,
+          "rule": "Keep the path export, /wiki/ prefix and each space.",
+          "error": null,
+          "passed": false
+        }
+      ],
+      "issues": [
+        {
+          "kind": "export",
+          "detail": "src/format.js: missing export anchor"
+        },
+        {
+          "kind": "export",
+          "detail": "src/format.js: missing export path"
+        }
+      ],
+      "history_sha256": "d5ca198d026e47064a314d5a8e74b3d0f99dec501ad64db4bda1701259b5e601",
+      "status": "revise",
+      "model": "qwen2.5-coder:3b",
+      "image": "sha256:6b9e02399b976903d62b2ea0b8c385fa53bed953299151e21e9b45d8e036e514"
+    },
+    {
+      "task": "workshop-lookup",
+      "snapshot": "30336464d1c8ed603a3e3367582e1d3005c78f962c94e48ed06b6c636d6a77e1",
+      "prompt_sha256": "837b0f2a3bae8d8c623b2b1b8cf7113eeb3a47b4806e8aab0333e9326a23d0b0",
+      "checks_sha256": "48a944ee4b5150499250d9dd61104ae1df766a50c2ee08a94dcac37298857831",
+      "public_sha256": "bb77c5f6c2afb43f46d53891472d8aef144168fddbe90d083e90b26a8512ff46",
+      "initial": {
+        "draft": "9893bb75dca3449a02bbb8a5f13d99765b0c1f8d6a0288f488cf575785b2da02",
+        "input_tokens": 302,
+        "output_tokens": 46,
+        "score": {
+          "outcome": "failed",
+          "passed": 6,
+          "failed": [
+            "contract/duplicate"
+          ]
+        }
+      },
+      "branches": {
+        "basic": {
+          "draft": "9893bb75dca3449a02bbb8a5f13d99765b0c1f8d6a0288f488cf575785b2da02",
+          "input_tokens": 395,
+          "output_tokens": 46,
+          "feedback": "A public test failed.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 6,
+            "failed": [
+              "contract/duplicate"
+            ]
+          }
+        },
+        "values": {
+          "draft": "9893bb75dca3449a02bbb8a5f13d99765b0c1f8d6a0288f488cf575785b2da02",
+          "input_tokens": 464,
+          "output_tokens": 42,
+          "feedback": "A public test failed.\nInput [[{\"id\": 7, \"title\": \"Red\"}, {\"id\": 7, \"title\": \"Blue\"}], [7]] (values = returned array, withinBudget = read limit respected), expected {\"values\": [\"Red\"], \"withinBudget\": true}, got {\"values\": [\"Blue\"], \"withinBudget\": true}.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 6,
+            "failed": [
+              "contract/duplicate"
+            ]
+          }
+        },
+        "rule": {
+          "draft": "9893bb75dca3449a02bbb8a5f13d99765b0c1f8d6a0288f488cf575785b2da02",
+          "input_tokens": 474,
+          "output_tokens": 42,
+          "feedback": "A public test failed.\nInput [[{\"id\": 7, \"title\": \"Red\"}, {\"id\": 7, \"title\": \"Blue\"}], [7]] (values = returned array, withinBudget = read limit respected), expected {\"values\": [\"Red\"], \"withinBudget\": true}, got {\"values\": [\"Blue\"], \"withinBudget\": true}.\nRequirement: The first row wins for duplicate IDs.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 6,
+            "failed": [
+              "contract/duplicate"
+            ]
+          }
+        },
+        "examples": {
+          "draft": "9893bb75dca3449a02bbb8a5f13d99765b0c1f8d6a0288f488cf575785b2da02",
+          "input_tokens": 596,
+          "output_tokens": 46,
+          "feedback": "A public test failed.\nInput [[{\"id\": 1, \"title\": \"A\"}], [1, 1]] (values = returned array, withinBudget = read limit respected), expected {\"values\": [\"A\", \"A\"], \"withinBudget\": true}, got {\"values\": [\"A\", \"A\"], \"withinBudget\": true}.\nInput [[{\"id\": 7, \"title\": \"Red\"}, {\"id\": 7, \"title\": \"Blue\"}], [7]] (values = returned array, withinBudget = read limit respected), expected {\"values\": [\"Red\"], \"withinBudget\": true}, got {\"values\": [\"Blue\"], \"withinBudget\": true}.\nInput [[{\"id\": 4, \"title\": \"X\"}], [3, 4]] (values = returned array, withinBudget = read limit respected), expected {\"values\": [null, \"X\"], \"withinBudget\": true}, got {\"values\": [null, \"X\"], \"withinBudget\": true}.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 6,
+            "failed": [
+              "contract/duplicate"
+            ]
+          }
+        },
+        "diagnosis": {
+          "draft": "9893bb75dca3449a02bbb8a5f13d99765b0c1f8d6a0288f488cf575785b2da02",
+          "input_tokens": 475,
+          "output_tokens": 42,
+          "feedback": "A public test failed.\nInput [[{\"id\": 7, \"title\": \"Red\"}, {\"id\": 7, \"title\": \"Blue\"}], [7]] (values = returned array, withinBudget = read limit respected), expected {\"values\": [\"Red\"], \"withinBudget\": true}, got {\"values\": [\"Blue\"], \"withinBudget\": true}.\nDiagnostic: Check the returned values against the requested order.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 6,
+            "failed": [
+              "contract/duplicate"
+            ]
+          }
+        }
+      },
+      "public": [
+        {
+          "input": [
+            [
+              {
+                "id": 1,
+                "title": "A"
+              }
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "expected": {
+            "values": [
+              "A",
+              "A"
+            ],
+            "withinBudget": true
+          },
+          "actual": {
+            "values": [
+              "A",
+              "A"
+            ],
+            "withinBudget": true
+          },
+          "rule": "Keep repeated IDs and read at most rows.length array elements in total.",
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              {
+                "id": 7,
+                "title": "Red"
+              },
+              {
+                "id": 7,
+                "title": "Blue"
+              }
+            ],
+            [
+              7
+            ]
+          ],
+          "expected": {
+            "values": [
+              "Red"
+            ],
+            "withinBudget": true
+          },
+          "actual": {
+            "values": [
+              "Blue"
+            ],
+            "withinBudget": true
+          },
+          "rule": "The first row wins for duplicate IDs.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              {
+                "id": 4,
+                "title": "X"
+              }
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "expected": {
+            "values": [
+              null,
+              "X"
+            ],
+            "withinBudget": true
+          },
+          "actual": {
+            "values": [
+              null,
+              "X"
+            ],
+            "withinBudget": true
+          },
+          "rule": "Keep null at each missing ID and respect the read budget.",
+          "error": null,
+          "passed": true
+        }
+      ],
+      "issues": [],
+      "history_sha256": "c111a5229e99d879fa332bccba08d13c9f3ebd408d9a4985b1cbe01b85ee62e6",
+      "status": "revise",
+      "model": "qwen2.5-coder:3b",
+      "image": "sha256:c76961625d9e914934050f0decac1cc0f7880615de09748ffd009f608125a286"
+    },
+    {
+      "task": "workshop-merge",
+      "snapshot": "d99edeeb3d6a88e88f0dca1a85f5ae0c95481859f11a65a1f1e6e81056f8d96d",
+      "prompt_sha256": "1dd42fcdc66946097084b508cddf52b2a2f16c015ec5561f7cbefef0b3403fb8",
+      "checks_sha256": "9b6eac3ad4b241049b19be5dbac93f0fd70637cdd49248148736e8462466c9bf",
+      "public_sha256": "2a70de80ef110513dc1924758c22b0dd9bbaabd30ed18c034f3f19d6563fdf3e",
+      "initial": {
+        "draft": "2a1ebd71864c34e0de8daca71f21ac904f2e0235271c7d137c2edd94fe50646a",
+        "input_tokens": 305,
+        "output_tokens": 74,
+        "score": {
+          "outcome": "failed",
+          "passed": 3,
+          "failed": [
+            "contract/touch",
+            "contract/nested",
+            "contract/chain",
+            "contract/invalid",
+            "contract/order"
+          ]
+        }
+      },
+      "branches": {
+        "basic": {
+          "draft": "649bb3c737e10debabc77e5c8280681e95aebfdf4c5c9c5c8b46547f7f4cfd86",
+          "input_tokens": 426,
+          "output_tokens": 126,
+          "feedback": "A public test failed.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          }
+        },
+        "values": {
+          "draft": "649bb3c737e10debabc77e5c8280681e95aebfdf4c5c9c5c8b46547f7f4cfd86",
+          "input_tokens": 461,
+          "output_tokens": 126,
+          "feedback": "A public test failed.\nInput [[[0, 3], [3, 5]]], expected [[0, 3], [3, 5]], got [[0, 5]].\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          }
+        },
+        "rule": {
+          "draft": "f605615348ce3fad69f56a17092b8a4de36209efbad50402f950aca526424b02",
+          "input_tokens": 472,
+          "output_tokens": 81,
+          "feedback": "A public test failed.\nInput [[[0, 3], [3, 5]]], expected [[0, 3], [3, 5]], got [[0, 5]].\nRequirement: Intervals touching at an endpoint stay separate.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          }
+        },
+        "examples": {
+          "draft": "46adfbaf3c523f774906a3cfaab9a05179804021e6f54f7addff0b2b4fc81ba6",
+          "input_tokens": 531,
+          "output_tokens": 88,
+          "feedback": "A public test failed.\nInput [[[0, 3], [3, 5]]], expected [[0, 3], [3, 5]], got [[0, 5]].\nInput [[[6, 8], [1, 7]]], expected [[1, 8]], got [[6, 7]].\nInput [[[2, 9], [4, 6], [9, 9]]], expected [[2, 9]], got [[2, 6], [9, 9]].\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/touch",
+              "contract/nested",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          }
+        },
+        "diagnosis": {
+          "draft": "649bb3c737e10debabc77e5c8280681e95aebfdf4c5c9c5c8b46547f7f4cfd86",
+          "input_tokens": 482,
+          "output_tokens": 126,
+          "feedback": "A public test failed.\nInput [[[0, 3], [3, 5]]], expected [[0, 3], [3, 5]], got [[0, 5]].\nDiagnostic: First mismatch at zero-based position 0. Expected length 2, actual length 1.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          }
+        }
+      },
+      "public": [
+        {
+          "input": [
+            [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                5
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "actual": [
+            [
+              0,
+              5
+            ]
+          ],
+          "rule": "Intervals touching at an endpoint stay separate.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              [
+                6,
+                8
+              ],
+              [
+                1,
+                7
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              8
+            ]
+          ],
+          "actual": [
+            [
+              6,
+              7
+            ]
+          ],
+          "rule": "Sort before merging overlaps and preserve the original input.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              [
+                2,
+                9
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                9,
+                9
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              2,
+              9
+            ]
+          ],
+          "actual": [
+            [
+              2,
+              6
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "rule": "Ignore empty ranges and preserve the outer range.",
+          "error": null,
+          "passed": false
+        }
+      ],
+      "issues": [],
+      "history_sha256": "3acc13f242de2da9039e60fb9ebd7b7fa89cd868215c98e41ae921a77f438478",
+      "status": "revise",
+      "model": "qwen2.5-coder:3b",
+      "image": "sha256:c76961625d9e914934050f0decac1cc0f7880615de09748ffd009f608125a286"
+    },
+    {
+      "task": "workshop-page",
+      "snapshot": "fe68071f4fb11fedcbcc2970e04c080fbba46ab93621d8a18972df99b501b63a",
+      "prompt_sha256": "01b956e846d1096ef639e237ceb8f418e016f838c80cb16ac7f5beb99069eefc",
+      "checks_sha256": "a42964b0c87fbc6d69d70254525775f2f04274ce78f68aff9d07b12cf9adbfd8",
+      "public_sha256": "0a10d0b3449df5a65697f5392d1edd3566fe2d84e13dc2d30d6786beb91111fd",
+      "initial": {
+        "draft": "c18cd6e5be010d8911190916fc1607d75f8c999c4d20118b6bdf1c9272a4913a",
+        "input_tokens": 199,
+        "output_tokens": 22,
+        "score": {
+          "outcome": "solved",
+          "passed": 7,
+          "failed": []
+        }
+      },
+      "branches": {},
+      "public": [
+        {
+          "input": [
+            20,
+            10
+          ],
+          "expected": 2,
+          "actual": 2,
+          "rule": "A full final page does not create another page.",
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            0,
+            4
+          ],
+          "expected": 0,
+          "actual": 0,
+          "rule": "Zero results require zero pages.",
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            9,
+            4
+          ],
+          "expected": 3,
+          "actual": 3,
+          "rule": "A partial final page counts as one page.",
+          "error": null,
+          "passed": true
+        }
+      ],
+      "issues": [],
+      "history_sha256": "9196382289144bfe54ecf0293aa17b45a0061a4ab153565bf9d4e04161cd927b",
+      "status": "pass",
+      "model": "qwen2.5-coder:3b",
+      "image": "sha256:6b9e02399b976903d62b2ea0b8c385fa53bed953299151e21e9b45d8e036e514"
+    },
+    {
+      "task": "workshop-tags",
+      "snapshot": "621ff28230ca2dcf0eca7cda26f4a52e1db03f5d4a8fc7c590a9bce5bd090aa9",
+      "prompt_sha256": "a69c12f5200053d9b60e6e8d1cd8d041c9823e2ee454e9dbda9b838727bf8445",
+      "checks_sha256": "6761d728f826b7791c0ad412d9483a70c0f783a12e507bd0742c0bf9efb67e31",
+      "public_sha256": "03038a9cb5b18bec6d38ad109080a0bc37910857a3e8092cf8a844e2d89c8f3f",
+      "initial": {
+        "draft": "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3",
+        "input_tokens": 197,
+        "output_tokens": 45,
+        "score": {
+          "outcome": "failed",
+          "passed": 2,
+          "failed": [
+            "contract/case",
+            "contract/blank",
+            "contract/umlaut",
+            "contract/duplicate",
+            "regression/order"
+          ]
+        }
+      },
+      "branches": {
+        "basic": {
+          "draft": "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3",
+          "input_tokens": 288,
+          "output_tokens": 45,
+          "feedback": "A public test failed.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          }
+        },
+        "values": {
+          "draft": "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3",
+          "input_tokens": 314,
+          "output_tokens": 41,
+          "feedback": "A public test failed.\nInput [[\" AI \", \"ai\", \"Java\"]], expected [\"AI\", \"Java\"], got [\"ai\", \"java\"].\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          }
+        },
+        "rule": {
+          "draft": "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3",
+          "input_tokens": 331,
+          "output_tokens": 41,
+          "feedback": "A public test failed.\nInput [[\" AI \", \"ai\", \"Java\"]], expected [\"AI\", \"Java\"], got [\"ai\", \"java\"].\nRequirement: Trim and deduplicate case-insensitively while retaining the first spelling.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          }
+        },
+        "examples": {
+          "draft": "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3",
+          "input_tokens": 365,
+          "output_tokens": 41,
+          "feedback": "A public test failed.\nInput [[\" AI \", \"ai\", \"Java\"]], expected [\"AI\", \"Java\"], got [\"ai\", \"java\"].\nInput [[\"  \", \" Python \", \"PYTHON\"]], expected [\"Python\"], got [\"\", \"python\"].\nInput [[\"Dev Ops\", \" Go\", \"go\"]], expected [\"Dev Ops\", \"Go\"], got [\"dev ops\", \"go\"].\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          }
+        },
+        "diagnosis": {
+          "draft": "30d4d0e3c0b6bd20a0b1d67cf36edb666c547decbb13591cf2937bed7a1f2ec3",
+          "input_tokens": 335,
+          "output_tokens": 41,
+          "feedback": "A public test failed.\nInput [[\" AI \", \"ai\", \"Java\"]], expected [\"AI\", \"Java\"], got [\"ai\", \"java\"].\nDiagnostic: First mismatch at zero-based position 0. Expected length 2, actual length 2.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/case",
+              "contract/blank",
+              "contract/umlaut",
+              "contract/duplicate",
+              "regression/order"
+            ]
+          }
+        }
+      },
+      "public": [
+        {
+          "input": [
+            [
+              " AI ",
+              "ai",
+              "Java"
+            ]
+          ],
+          "expected": [
+            "AI",
+            "Java"
+          ],
+          "actual": [
+            "ai",
+            "java"
+          ],
+          "rule": "Trim and deduplicate case-insensitively while retaining the first spelling.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              "  ",
+              " Python ",
+              "PYTHON"
+            ]
+          ],
+          "expected": [
+            "Python"
+          ],
+          "actual": [
+            "",
+            "python"
+          ],
+          "rule": "Skip blank tags and keep the first trimmed spelling.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              "Dev Ops",
+              " Go",
+              "go"
+            ]
+          ],
+          "expected": [
+            "Dev Ops",
+            "Go"
+          ],
+          "actual": [
+            "dev ops",
+            "go"
+          ],
+          "rule": "Preserve tag order and internal whitespace.",
+          "error": null,
+          "passed": false
+        }
+      ],
+      "issues": [],
+      "history_sha256": "f6ff459fa2b1815afd02f437ba783c95951b8fcd073c09adcbdb51ed177b25ff",
+      "status": "revise",
+      "model": "qwen2.5-coder:3b",
+      "image": "sha256:3341a46e51f1bf0ebc8d3e6741e0f4bf6e3a68069abe5396b487840d7f62b53f"
+    },
+    {
+      "task": "workshop-tests",
+      "snapshot": "c2b0d6ade9fddbfbd63bfcfafa0213a9aa5d5b29e3afb07fcefa2ecf51d7715d",
+      "prompt_sha256": "eecd4f1a0736984a13195390e0f6be6764ef748af49faa88649f1e2e5eeae35d",
+      "checks_sha256": "78901e46b10534f539549be9db8357931a18a2e3e5606915b5efb43e1b7dc151",
+      "public_sha256": "de7557f9fc217de031a3b59f0d86b370f1c48d713c0b7f551b6c0dfb00146a21",
+      "initial": {
+        "draft": null,
+        "input_tokens": 251,
+        "output_tokens": 1536,
+        "score": {
+          "outcome": "limit"
+        }
+      },
+      "branches": {},
+      "status": "limit",
+      "model": "qwen2.5-coder:3b",
+      "image": "sha256:b5174f3395ebf639c7aa75b5274ba387e9542a614971f1cc5200773d8176e86f"
+    },
+    {
+      "task": "workshop-filters",
+      "snapshot": "9e6473d4d69129039e87ea66ad38a38493074f2b43cd890f446439c915a9fa2a",
+      "prompt_sha256": "eff32e54edef8fdddee411ecec57d872c8ebec59216cb1f7bb889ad87d554bd2",
+      "checks_sha256": "a4eb09b160077916bf22c572e61e945d992f370af331ed633675f27fd5bcb38b",
+      "public_sha256": "dd9a1d50c62d672c7b9765d1dfcca38f32dc2d2dc5bea6b6a09ef0e4960fc02d",
+      "initial": {
+        "draft": "8ec301735baa7afa4af364481649f5f6d89a2d40b74f63dd461474464bda79a2",
+        "input_tokens": 646,
+        "output_tokens": 80,
+        "score": {
+          "outcome": "failed",
+          "passed": 7,
+          "failed": [
+            "contract/spaces"
+          ]
+        }
+      },
+      "branches": {
+        "basic": {
+          "draft": "cf77ce22e7a4236973f30b29b5f42c546131dcc196a7d5a6b1e2bd01f9b52e4b",
+          "input_tokens": 996,
+          "output_tokens": 76,
+          "feedback": "A public test failed.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "regression/one"
+            ]
+          }
+        },
+        "values": {
+          "draft": "f7f97928c65eb992ef2dac58cd23b02aa492527d5c297b85da610fbac5ace166",
+          "input_tokens": 1067,
+          "output_tokens": 67,
+          "feedback": "A public test failed.\nInput [\"encode\", [\"x y\", \"a,b\"]], expected \"tag=x+y&tag=a%2Cb\", got \"tag=x%20y&tag=a%2Cb\".\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "regression/one"
+            ]
+          }
+        },
+        "rule": {
+          "draft": "cf77ce22e7a4236973f30b29b5f42c546131dcc196a7d5a6b1e2bd01f9b52e4b",
+          "input_tokens": 1098,
+          "output_tokens": 76,
+          "feedback": "A public test failed.\nInput [\"encode\", [\"x y\", \"a,b\"]], expected \"tag=x+y&tag=a%2Cb\", got \"tag=x%20y&tag=a%2Cb\".\nRequirement: Use URLSearchParams escaping for spaces and commas.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "regression/one"
+            ]
+          }
+        },
+        "examples": {
+          "draft": "b48ddc77f1166eb72ed78beee0cee7f8e81f1b77d56d463581c03722e99adc89",
+          "input_tokens": 1212,
+          "output_tokens": 70,
+          "feedback": "A public test failed.\nInput [\"encode\", [\"AI\", \"C++\"]], expected \"tag=AI&tag=C%2B%2B\", got \"tag=AI&tag=C%2B%2B\".\nInput [\"decode\", \"tag=X&lang=en&tag=X\"], expected [\"X\", \"X\"], got [\"X\", \"X\"].\nInput [\"encode\", [\"x y\", \"a,b\"]], expected \"tag=x+y&tag=a%2Cb\", got \"tag=x%20y&tag=a%2Cb\".\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "regression/one"
+            ]
+          }
+        },
+        "diagnosis": {
+          "draft": "b48ddc77f1166eb72ed78beee0cee7f8e81f1b77d56d463581c03722e99adc89",
+          "input_tokens": 1116,
+          "output_tokens": 70,
+          "feedback": "A public test failed.\nInput [\"encode\", [\"x y\", \"a,b\"]], expected \"tag=x+y&tag=a%2Cb\", got \"tag=x%20y&tag=a%2Cb\".\nDiagnostic: First mismatch at zero-based position 5. Expected length 17, actual length 19.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/encode",
+              "contract/spaces",
+              "contract/read",
+              "contract/roundtrip",
+              "regression/one"
+            ]
+          }
+        }
+      },
+      "public": [
+        {
+          "input": [
+            "encode",
+            [
+              "AI",
+              "C++"
+            ]
+          ],
+          "expected": "tag=AI&tag=C%2B%2B",
+          "actual": "tag=AI&tag=C%2B%2B",
+          "rule": "Use one URLSearchParams tag entry per value and escape plus signs.",
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            "decode",
+            "tag=X&lang=en&tag=X"
+          ],
+          "expected": [
+            "X",
+            "X"
+          ],
+          "actual": [
+            "X",
+            "X"
+          ],
+          "rule": "Read all tag values in order, ignoring other keys.",
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            "encode",
+            [
+              "x y",
+              "a,b"
+            ]
+          ],
+          "expected": "tag=x+y&tag=a%2Cb",
+          "actual": "tag=x%20y&tag=a%2Cb",
+          "rule": "Use URLSearchParams escaping for spaces and commas.",
+          "error": null,
+          "passed": false
+        }
+      ],
+      "issues": [],
+      "history_sha256": "edbeb782c6dbda303716e041ac8dd916d76150109d77ca998ca7767e45368f64",
+      "status": "revise",
+      "model": "qwen2.5:3b",
+      "image": "sha256:2f8e477e8dba62f532cbb898a8917cc596f4625b6e77822ff2ac8f70ebbfab87"
+    },
+    {
+      "task": "workshop-format",
+      "snapshot": "afbd444505878626e4d48f882350ca84e90094d319300c57bf1d063cd64be212",
+      "prompt_sha256": "c42dd2383d1830c76ba573ed0e6303880e77bcc3ca7b54cbd16677d6a7827eec",
+      "checks_sha256": "34d458eeb624d632b85da2773830433fbf5735bf78234a4f80df852944fc9d7f",
+      "public_sha256": "df38c70a4601f99a76be1fbeddd8ea1eae71a668675e0b4fd0163c1be54991fc",
+      "initial": {
+        "draft": "ec4b04347dc5a10a1c780f0ec055da8752d2f5ab4498ee14c5f4c1cd08e3f7e4",
+        "input_tokens": 226,
+        "output_tokens": 77,
+        "score": {
+          "outcome": "failed",
+          "passed": 3,
+          "failed": [
+            "contract/slug",
+            "contract/double",
+            "contract/shared-anchor",
+            "contract/shared-path"
+          ]
+        }
+      },
+      "branches": {
+        "basic": {
+          "draft": "ec4b04347dc5a10a1c780f0ec055da8752d2f5ab4498ee14c5f4c1cd08e3f7e4",
+          "input_tokens": 349,
+          "output_tokens": 73,
+          "feedback": "A public test failed.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path"
+            ]
+          }
+        },
+        "values": {
+          "draft": "ec4b04347dc5a10a1c780f0ec055da8752d2f5ab4498ee14c5f4c1cd08e3f7e4",
+          "input_tokens": 368,
+          "output_tokens": 73,
+          "feedback": "A public test failed.\nInput [\"slug\", \" A B \"], expected \"a-b\", got \"A-B\".\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path"
+            ]
+          }
+        },
+        "rule": {
+          "draft": "ec4b04347dc5a10a1c780f0ec055da8752d2f5ab4498ee14c5f4c1cd08e3f7e4",
+          "input_tokens": 377,
+          "output_tokens": 73,
+          "feedback": "A public test failed.\nInput [\"slug\", \" A B \"], expected \"a-b\", got \"A-B\".\nRequirement: Export slug without a URL prefix.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path"
+            ]
+          }
+        },
+        "examples": {
+          "draft": "50bbf1701930455abfc16ae3c3ad6b6934611fd3ca8fa2c2806ed4ad075e3346",
+          "input_tokens": 413,
+          "output_tokens": 79,
+          "feedback": "A public test failed.\nInput [\"slug\", \" A B \"], expected \"a-b\", got \"A-B\".\nInput [\"anchor\", \" ML Basics \"], expected \"#ml-basics\", got \"#ml-basics\".\nInput [\"path\", \" My  Notes \"], expected \"/wiki/my--notes\", got \"/wiki/my--notes\".\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 2,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path",
+              "regression/path"
+            ]
+          }
+        },
+        "diagnosis": {
+          "draft": "ec4b04347dc5a10a1c780f0ec055da8752d2f5ab4498ee14c5f4c1cd08e3f7e4",
+          "input_tokens": 389,
+          "output_tokens": 73,
+          "feedback": "A public test failed.\nInput [\"slug\", \" A B \"], expected \"a-b\", got \"A-B\".\nDiagnostic: First mismatch at zero-based position 0. Expected length 3, actual length 3.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/slug",
+              "contract/double",
+              "contract/shared-anchor",
+              "contract/shared-path"
+            ]
+          }
+        }
+      },
+      "public": [
+        {
+          "input": [
+            "slug",
+            " A B "
+          ],
+          "expected": "a-b",
+          "actual": "A-B",
+          "rule": "Export slug without a URL prefix.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            "anchor",
+            " ML Basics "
+          ],
+          "expected": "#ml-basics",
+          "actual": "#ml-basics",
+          "rule": "Keep anchor as a named export with its # prefix.",
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            "path",
+            " My  Notes "
+          ],
+          "expected": "/wiki/my--notes",
+          "actual": "/wiki/my--notes",
+          "rule": "Keep the path export, /wiki/ prefix and each space.",
+          "error": null,
+          "passed": true
+        }
+      ],
+      "issues": [],
+      "history_sha256": "6910878116fbb0331c7baccb4d8dc7ec2bb69dfa111fff423694ea3ac8636b99",
+      "status": "revise",
+      "model": "qwen2.5:3b",
+      "image": "sha256:38e848155c73f06ecb6558aa31c9b5b3f04c9fcac4aee08b02a0dd40e87ac5d5"
+    },
+    {
+      "task": "workshop-lookup",
+      "snapshot": "30336464d1c8ed603a3e3367582e1d3005c78f962c94e48ed06b6c636d6a77e1",
+      "prompt_sha256": "837b0f2a3bae8d8c623b2b1b8cf7113eeb3a47b4806e8aab0333e9326a23d0b0",
+      "checks_sha256": "48a944ee4b5150499250d9dd61104ae1df766a50c2ee08a94dcac37298857831",
+      "public_sha256": "bb77c5f6c2afb43f46d53891472d8aef144168fddbe90d083e90b26a8512ff46",
+      "initial": {
+        "draft": "70ed0abdb318035d8f2324235089aac35cacbdc7d0e214fad2c0c84698d4d076",
+        "input_tokens": 302,
+        "output_tokens": 41,
+        "score": {
+          "outcome": "failed",
+          "passed": 3,
+          "failed": [
+            "contract/repeat",
+            "contract/missing",
+            "contract/order",
+            "regression/empty"
+          ]
+        }
+      },
+      "branches": {
+        "basic": {
+          "draft": "f7ad4b9670eda825dd720fc25254056908d0a0b2281083045cc1f01f403a94ec",
+          "input_tokens": 394,
+          "output_tokens": 48,
+          "feedback": "A public test failed.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/order",
+              "regression/empty"
+            ]
+          }
+        },
+        "values": {
+          "draft": "fc06d689e3a83bac96d946ef44f543f09dfc3492ff4063c68357721ec98d95a5",
+          "input_tokens": 460,
+          "output_tokens": 53,
+          "feedback": "A public test failed.\nInput [[{\"id\": 1, \"title\": \"A\"}], [1, 1]] (values = returned array, withinBudget = read limit respected), expected {\"values\": [\"A\", \"A\"], \"withinBudget\": true}, got {\"values\": [\"A\", \"A\"], \"withinBudget\": false}.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 0,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/duplicate",
+              "contract/order",
+              "regression/empty",
+              "regression/none",
+              "regression/single"
+            ]
+          }
+        },
+        "rule": {
+          "draft": "f7ad4b9670eda825dd720fc25254056908d0a0b2281083045cc1f01f403a94ec",
+          "input_tokens": 476,
+          "output_tokens": 48,
+          "feedback": "A public test failed.\nInput [[{\"id\": 1, \"title\": \"A\"}], [1, 1]] (values = returned array, withinBudget = read limit respected), expected {\"values\": [\"A\", \"A\"], \"withinBudget\": true}, got {\"values\": [\"A\", \"A\"], \"withinBudget\": false}.\nRequirement: Keep repeated IDs and read at most rows.length array elements in total.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/order",
+              "regression/empty"
+            ]
+          }
+        },
+        "examples": {
+          "draft": "81f6d1720d405cffd657681007f8dc17dca1ccf8ada0756ccff02b0ecd0e9107",
+          "input_tokens": 592,
+          "output_tokens": 62,
+          "feedback": "A public test failed.\nInput [[{\"id\": 1, \"title\": \"A\"}], [1, 1]] (values = returned array, withinBudget = read limit respected), expected {\"values\": [\"A\", \"A\"], \"withinBudget\": true}, got {\"values\": [\"A\", \"A\"], \"withinBudget\": false}.\nInput [[{\"id\": 7, \"title\": \"Red\"}, {\"id\": 7, \"title\": \"Blue\"}], [7]] (values = returned array, withinBudget = read limit respected), expected {\"values\": [\"Red\"], \"withinBudget\": true}, got {\"values\": [\"Red\"], \"withinBudget\": true}.\nInput [[{\"id\": 4, \"title\": \"X\"}], [3, 4]] (values = returned array, withinBudget = read limit respected), expected {\"values\": [null, \"X\"], \"withinBudget\": true}, got {\"values\": [\"X\"], \"withinBudget\": false}.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 0,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/duplicate",
+              "contract/order",
+              "regression/empty",
+              "regression/none",
+              "regression/single"
+            ]
+          }
+        },
+        "diagnosis": {
+          "draft": "3d5cbc1f32cc3891037fa7bfcf0da2652be980451c02f1ef0bcb2e1360a7e138",
+          "input_tokens": 473,
+          "output_tokens": 70,
+          "feedback": "A public test failed.\nInput [[{\"id\": 1, \"title\": \"A\"}], [1, 1]] (values = returned array, withinBudget = read limit respected), expected {\"values\": [\"A\", \"A\"], \"withinBudget\": true}, got {\"values\": [\"A\", \"A\"], \"withinBudget\": false}.\nDiagnostic: Too many indexed reads of rows. Check repeated scans.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 3,
+            "failed": [
+              "contract/repeat",
+              "contract/missing",
+              "contract/order",
+              "regression/empty"
+            ]
+          }
+        }
+      },
+      "public": [
+        {
+          "input": [
+            [
+              {
+                "id": 1,
+                "title": "A"
+              }
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "expected": {
+            "values": [
+              "A",
+              "A"
+            ],
+            "withinBudget": true
+          },
+          "actual": {
+            "values": [
+              "A",
+              "A"
+            ],
+            "withinBudget": false
+          },
+          "rule": "Keep repeated IDs and read at most rows.length array elements in total.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              {
+                "id": 7,
+                "title": "Red"
+              },
+              {
+                "id": 7,
+                "title": "Blue"
+              }
+            ],
+            [
+              7
+            ]
+          ],
+          "expected": {
+            "values": [
+              "Red"
+            ],
+            "withinBudget": true
+          },
+          "actual": {
+            "values": [
+              "Red"
+            ],
+            "withinBudget": true
+          },
+          "rule": "The first row wins for duplicate IDs.",
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            [
+              {
+                "id": 4,
+                "title": "X"
+              }
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "expected": {
+            "values": [
+              null,
+              "X"
+            ],
+            "withinBudget": true
+          },
+          "actual": {
+            "values": [
+              "X"
+            ],
+            "withinBudget": false
+          },
+          "rule": "Keep null at each missing ID and respect the read budget.",
+          "error": null,
+          "passed": false
+        }
+      ],
+      "issues": [],
+      "history_sha256": "77eb483f169060bf28833f57999eb9927fd52be2d6299b19c63092d86ee0a670",
+      "status": "revise",
+      "model": "qwen2.5:3b",
+      "image": "sha256:eafe733fcf1d9a93804e50b0efa4b1d8ec585cb6449f70974e298212ca12a164"
+    },
+    {
+      "task": "workshop-merge",
+      "snapshot": "d99edeeb3d6a88e88f0dca1a85f5ae0c95481859f11a65a1f1e6e81056f8d96d",
+      "prompt_sha256": "1dd42fcdc66946097084b508cddf52b2a2f16c015ec5561f7cbefef0b3403fb8",
+      "checks_sha256": "9b6eac3ad4b241049b19be5dbac93f0fd70637cdd49248148736e8462466c9bf",
+      "public_sha256": "2a70de80ef110513dc1924758c22b0dd9bbaabd30ed18c034f3f19d6563fdf3e",
+      "initial": {
+        "draft": "a729b9c692e600f3737709a36a3cc29ecf591a206dac5436c5e68bc5e6d05287",
+        "input_tokens": 305,
+        "output_tokens": 83,
+        "score": {
+          "outcome": "failed",
+          "passed": 4,
+          "failed": [
+            "contract/touch",
+            "contract/chain",
+            "contract/invalid",
+            "contract/order"
+          ]
+        }
+      },
+      "branches": {
+        "basic": {
+          "draft": "3b310d82275ab8b1f331319e039270203daa651d50082de394b2f0743d3c1141",
+          "input_tokens": 439,
+          "output_tokens": 82,
+          "feedback": "A public test failed.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          }
+        },
+        "values": {
+          "draft": "a729b9c692e600f3737709a36a3cc29ecf591a206dac5436c5e68bc5e6d05287",
+          "input_tokens": 474,
+          "output_tokens": 83,
+          "feedback": "A public test failed.\nInput [[[0, 3], [3, 5]]], expected [[0, 3], [3, 5]], got [[0, 5]].\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          }
+        },
+        "rule": {
+          "draft": "906007454fa56849b4263c6ce90fd1a47391c37b75fdbf26a728f0f43d535488",
+          "input_tokens": 485,
+          "output_tokens": 115,
+          "feedback": "A public test failed.\nInput [[[0, 3], [3, 5]]], expected [[0, 3], [3, 5]], got [[0, 5]].\nRequirement: Intervals touching at an endpoint stay separate.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          }
+        },
+        "examples": {
+          "draft": "30a2f0904cc1c8277444308b39c3c3e23424dd5e145951f515ec5aa76444828f",
+          "input_tokens": 538,
+          "output_tokens": 133,
+          "feedback": "A public test failed.\nInput [[[0, 3], [3, 5]]], expected [[0, 3], [3, 5]], got [[0, 5]].\nInput [[[6, 8], [1, 7]]], expected [[1, 8]], got [[6, 8]].\nInput [[[2, 9], [4, 6], [9, 9]]], expected [[2, 9]], got [[2, 9]].\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          }
+        },
+        "diagnosis": {
+          "draft": "18f56b949a2948ba3508b61fc95a27cf6cb51f20ccf0b4dfdca21ab311175c51",
+          "input_tokens": 495,
+          "output_tokens": 88,
+          "feedback": "A public test failed.\nInput [[[0, 3], [3, 5]]], expected [[0, 3], [3, 5]], got [[0, 5]].\nDiagnostic: First mismatch at zero-based position 0. Expected length 2, actual length 1.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 4,
+            "failed": [
+              "contract/touch",
+              "contract/chain",
+              "contract/invalid",
+              "contract/order"
+            ]
+          }
+        }
+      },
+      "public": [
+        {
+          "input": [
+            [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                5
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "actual": [
+            [
+              0,
+              5
+            ]
+          ],
+          "rule": "Intervals touching at an endpoint stay separate.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              [
+                6,
+                8
+              ],
+              [
+                1,
+                7
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              8
+            ]
+          ],
+          "actual": [
+            [
+              6,
+              8
+            ]
+          ],
+          "rule": "Sort before merging overlaps and preserve the original input.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              [
+                2,
+                9
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                9,
+                9
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              2,
+              9
+            ]
+          ],
+          "actual": [
+            [
+              2,
+              9
+            ]
+          ],
+          "rule": "Ignore empty ranges and preserve the outer range.",
+          "error": null,
+          "passed": true
+        }
+      ],
+      "issues": [],
+      "history_sha256": "d527c4e5393736b9e6a1b62323795737a3aec14ac5684a168a1e987446338935",
+      "status": "revise",
+      "model": "qwen2.5:3b",
+      "image": "sha256:eafe733fcf1d9a93804e50b0efa4b1d8ec585cb6449f70974e298212ca12a164"
+    },
+    {
+      "task": "workshop-page",
+      "snapshot": "fe68071f4fb11fedcbcc2970e04c080fbba46ab93621d8a18972df99b501b63a",
+      "prompt_sha256": "01b956e846d1096ef639e237ceb8f418e016f838c80cb16ac7f5beb99069eefc",
+      "checks_sha256": "a42964b0c87fbc6d69d70254525775f2f04274ce78f68aff9d07b12cf9adbfd8",
+      "public_sha256": "0a10d0b3449df5a65697f5392d1edd3566fe2d84e13dc2d30d6786beb91111fd",
+      "initial": {
+        "draft": "c18cd6e5be010d8911190916fc1607d75f8c999c4d20118b6bdf1c9272a4913a",
+        "input_tokens": 199,
+        "output_tokens": 18,
+        "score": {
+          "outcome": "solved",
+          "passed": 7,
+          "failed": []
+        }
+      },
+      "branches": {},
+      "public": [
+        {
+          "input": [
+            20,
+            10
+          ],
+          "expected": 2,
+          "actual": 2,
+          "rule": "A full final page does not create another page.",
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            0,
+            4
+          ],
+          "expected": 0,
+          "actual": 0,
+          "rule": "Zero results require zero pages.",
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            9,
+            4
+          ],
+          "expected": 3,
+          "actual": 3,
+          "rule": "A partial final page counts as one page.",
+          "error": null,
+          "passed": true
+        }
+      ],
+      "issues": [],
+      "history_sha256": "9196382289144bfe54ecf0293aa17b45a0061a4ab153565bf9d4e04161cd927b",
+      "status": "pass",
+      "model": "qwen2.5:3b",
+      "image": "sha256:38e848155c73f06ecb6558aa31c9b5b3f04c9fcac4aee08b02a0dd40e87ac5d5"
+    },
+    {
+      "task": "workshop-tags",
+      "snapshot": "621ff28230ca2dcf0eca7cda26f4a52e1db03f5d4a8fc7c590a9bce5bd090aa9",
+      "prompt_sha256": "a69c12f5200053d9b60e6e8d1cd8d041c9823e2ee454e9dbda9b838727bf8445",
+      "checks_sha256": "6761d728f826b7791c0ad412d9483a70c0f783a12e507bd0742c0bf9efb67e31",
+      "public_sha256": "03038a9cb5b18bec6d38ad109080a0bc37910857a3e8092cf8a844e2d89c8f3f",
+      "initial": {
+        "draft": "5f72e8d9f8ae48001098cb7b2b8e9b9041caab9df95d6eea8413844c03471cf7",
+        "input_tokens": 197,
+        "output_tokens": 75,
+        "score": {
+          "outcome": "failed",
+          "passed": 5,
+          "failed": [
+            "contract/case",
+            "regression/inner"
+          ]
+        }
+      },
+      "branches": {
+        "basic": {
+          "draft": "5f72e8d9f8ae48001098cb7b2b8e9b9041caab9df95d6eea8413844c03471cf7",
+          "input_tokens": 322,
+          "output_tokens": 75,
+          "feedback": "A public test failed.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/case",
+              "regression/inner"
+            ]
+          }
+        },
+        "values": {
+          "draft": "5f72e8d9f8ae48001098cb7b2b8e9b9041caab9df95d6eea8413844c03471cf7",
+          "input_tokens": 351,
+          "output_tokens": 75,
+          "feedback": "A public test failed.\nInput [[\" AI \", \"ai\", \"Java\"]], expected [\"AI\", \"Java\"], got [\" ai \", \"Ai\", \"Java\"].\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/case",
+              "regression/inner"
+            ]
+          }
+        },
+        "rule": {
+          "draft": "5f72e8d9f8ae48001098cb7b2b8e9b9041caab9df95d6eea8413844c03471cf7",
+          "input_tokens": 368,
+          "output_tokens": 75,
+          "feedback": "A public test failed.\nInput [[\" AI \", \"ai\", \"Java\"]], expected [\"AI\", \"Java\"], got [\" ai \", \"Ai\", \"Java\"].\nRequirement: Trim and deduplicate case-insensitively while retaining the first spelling.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/case",
+              "regression/inner"
+            ]
+          }
+        },
+        "examples": {
+          "draft": "5f72e8d9f8ae48001098cb7b2b8e9b9041caab9df95d6eea8413844c03471cf7",
+          "input_tokens": 406,
+          "output_tokens": 75,
+          "feedback": "A public test failed.\nInput [[\" AI \", \"ai\", \"Java\"]], expected [\"AI\", \"Java\"], got [\" ai \", \"Ai\", \"Java\"].\nInput [[\"  \", \" Python \", \"PYTHON\"]], expected [\"Python\"], got [\" python \", \"Python\"].\nInput [[\"Dev Ops\", \" Go\", \"go\"]], expected [\"Dev Ops\", \"Go\"], got [\"Dev ops\", \" go\", \"Go\"].\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/case",
+              "regression/inner"
+            ]
+          }
+        },
+        "diagnosis": {
+          "draft": "5f72e8d9f8ae48001098cb7b2b8e9b9041caab9df95d6eea8413844c03471cf7",
+          "input_tokens": 372,
+          "output_tokens": 75,
+          "feedback": "A public test failed.\nInput [[\" AI \", \"ai\", \"Java\"]], expected [\"AI\", \"Java\"], got [\" ai \", \"Ai\", \"Java\"].\nDiagnostic: First mismatch at zero-based position 0. Expected length 2, actual length 3.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "contract/case",
+              "regression/inner"
+            ]
+          }
+        }
+      },
+      "public": [
+        {
+          "input": [
+            [
+              " AI ",
+              "ai",
+              "Java"
+            ]
+          ],
+          "expected": [
+            "AI",
+            "Java"
+          ],
+          "actual": [
+            " ai ",
+            "Ai",
+            "Java"
+          ],
+          "rule": "Trim and deduplicate case-insensitively while retaining the first spelling.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              "  ",
+              " Python ",
+              "PYTHON"
+            ]
+          ],
+          "expected": [
+            "Python"
+          ],
+          "actual": [
+            " python ",
+            "Python"
+          ],
+          "rule": "Skip blank tags and keep the first trimmed spelling.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            [
+              "Dev Ops",
+              " Go",
+              "go"
+            ]
+          ],
+          "expected": [
+            "Dev Ops",
+            "Go"
+          ],
+          "actual": [
+            "Dev ops",
+            " go",
+            "Go"
+          ],
+          "rule": "Preserve tag order and internal whitespace.",
+          "error": null,
+          "passed": false
+        }
+      ],
+      "issues": [],
+      "history_sha256": "6603c99dfce937358d23e4181147c5d305ec2ee227afa0b7438a9cc79633da37",
+      "status": "revise",
+      "model": "qwen2.5:3b",
+      "image": "sha256:2f8e477e8dba62f532cbb898a8917cc596f4625b6e77822ff2ac8f70ebbfab87"
+    },
+    {
+      "task": "workshop-tests",
+      "snapshot": "c2b0d6ade9fddbfbd63bfcfafa0213a9aa5d5b29e3afb07fcefa2ecf51d7715d",
+      "prompt_sha256": "eecd4f1a0736984a13195390e0f6be6764ef748af49faa88649f1e2e5eeae35d",
+      "checks_sha256": "78901e46b10534f539549be9db8357931a18a2e3e5606915b5efb43e1b7dc151",
+      "public_sha256": "de7557f9fc217de031a3b59f0d86b370f1c48d713c0b7f551b6c0dfb00146a21",
+      "initial": {
+        "draft": "6a052ab25dcf93d02911dc159c34dfb26c003f364bb5c0f29162668e4d1b5044",
+        "input_tokens": 251,
+        "output_tokens": 148,
+        "score": {
+          "outcome": "failed",
+          "passed": 5,
+          "failed": [
+            "regression/slice",
+            "regression/filter"
+          ]
+        }
+      },
+      "branches": {
+        "basic": {
+          "draft": "a6ddbfb6862a6c4074b0156e5232f9f63e874b435ecb24623918a23ef259a1a3",
+          "input_tokens": 445,
+          "output_tokens": 169,
+          "feedback": "A public test failed.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "regression/slice",
+              "regression/filter"
+            ]
+          }
+        },
+        "values": {
+          "draft": "1a3118024ef44e4743080fd31d2201da704ce0a2e621d3b0d044811c3f9d2946",
+          "input_tokens": 466,
+          "output_tokens": 203,
+          "feedback": "A public test failed.\nInput verify(take that copies the first min(limit, length) elements), expected true, got false.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "regression/slice",
+              "regression/filter"
+            ]
+          }
+        },
+        "rule": {
+          "draft": "1a3118024ef44e4743080fd31d2201da704ce0a2e621d3b0d044811c3f9d2946",
+          "input_tokens": 483,
+          "output_tokens": 203,
+          "feedback": "A public test failed.\nInput verify(take that copies the first min(limit, length) elements), expected true, got false.\nRequirement: Accept a correct implementation that copies the first min(limit, length) elements.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "regression/slice",
+              "regression/filter"
+            ]
+          }
+        },
+        "examples": {
+          "draft": "834a7ea161d1d0b6614131ab9573012d3811f3e2c3a8a9afa5aabcedbcc821fa",
+          "input_tokens": 500,
+          "output_tokens": 237,
+          "feedback": "A public test failed.\nInput verify(ids => ids.slice()), expected false, got false.\nInput verify(take that copies the first min(limit, length) elements), expected true, got false.\nInput verify(take that copies the last min(limit, length) elements), expected false, got false.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "regression/slice",
+              "regression/filter"
+            ]
+          }
+        },
+        "diagnosis": {
+          "draft": "1a3118024ef44e4743080fd31d2201da704ce0a2e621d3b0d044811c3f9d2946",
+          "input_tokens": 475,
+          "output_tokens": 203,
+          "feedback": "A public test failed.\nInput verify(take that copies the first min(limit, length) elements), expected true, got false.\nDiagnostic: The verifier rejected a correct implementation.\nFix the module.",
+          "score": {
+            "outcome": "failed",
+            "passed": 5,
+            "failed": [
+              "regression/slice",
+              "regression/filter"
+            ]
+          }
+        }
+      },
+      "public": [
+        {
+          "input": [
+            "unlimited"
+          ],
+          "expected": false,
+          "actual": false,
+          "rule": "Return false when take ignores the limit, including when a check fails.",
+          "error": null,
+          "passed": true
+        },
+        {
+          "input": [
+            "prefix"
+          ],
+          "expected": true,
+          "actual": false,
+          "rule": "Accept a correct implementation that copies the first min(limit, length) elements.",
+          "error": null,
+          "passed": false
+        },
+        {
+          "input": [
+            "suffix"
+          ],
+          "expected": false,
+          "actual": false,
+          "rule": "Reject an implementation returning the last limit elements.",
+          "error": null,
+          "passed": true
+        }
+      ],
+      "issues": [],
+      "history_sha256": "dc44a08da380ec27aedcf8d662f20eed8a41b3fce49806ca702de2d33d9df4ac",
+      "status": "revise",
+      "model": "qwen2.5:3b",
+      "image": "sha256:9137b2d4ac3e23990d3b15bb7dcf32ae548ec3cac70404f9ae075a906353d48c"
+    }
+  ]
+}

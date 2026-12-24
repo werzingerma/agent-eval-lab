@@ -6,7 +6,7 @@ Wie gut muss ein Test sein, damit er eine schlechte Lösung erkennt? Das wollte 
 
 Für den ersten Versuch habe ich einen Fehler aus meiner [Wiki-Suche](https://werzingerma.github.io/#suchprojekt) genommen. Suche ich nach „F1“, finde ich den Artikel zur Klassifikation. Gebe ich „F1-Score“ ein, bleibt die Liste leer. Mit einer einzelnen `if`-Abfrage kann ich genau dieses Beispiel reparieren. Bei „kNN“ habe ich dann aber immer noch dasselbe Problem.
 
-In [Phase 08](#phase-08--was-bringt-die-korrektur) vergleiche ich fünf Strategien auf den sieben Aufgaben aus [Phase 07](#phase-07--sieben-aufgaben-rund-um-die-suche).
+In [Phase 09](#phase-09--welche-rückmeldung-hilft) bekommen fünf Kopien desselben Chats unterschiedliche Hinweise auf einen Fehler. Die Aufgaben stammen aus [Phase 07](#phase-07--sieben-aufgaben-rund-um-die-suche).
 
 ## Phase 01 · Drei bekannte Lösungen
 
@@ -305,6 +305,44 @@ agentlab workshop-report phase08-coder-small-direct.zip phase08-coder-small-feed
 ```
 
 Für den Bericht brauche ich pro Modell einmal `direct` und dieselben weiteren Strategien. Jede Aufgabe muss genau einmal vorkommen. Bei unterschiedlichen Modellständen unter demselben Namen, anderen Aufgaben, veränderten Tests oder abweichenden Budgets bricht die Auswertung ab.
+
+## Phase 09 · Welche Rückmeldung hilft?
+
+In [Phase 08](results/phase-08/README.md) hat das kleine Modell den Seitenzähler nach einem kurzen Hinweis repariert. Mit zusätzlichen Werkzeugen kam dreimal derselbe Fehler zurück. Diesmal möchte ich genauer wissen, was in der Rückmeldung stehen sollte.
+
+Im [Versuchsbericht](results/phase-09/README.md) zeige ich unter anderem, wie das größere Coder-Modell zwei fehlende Funktionen wieder eingebaut und dabei den Export der dritten entfernt hat. Mit drei Beispielen oder einer automatischen Diagnose bekam es das ganze Modul hin.
+
+Ich lasse jedes Modell pro Aufgabe genau einen ersten Entwurf schreiben. Dann prüfe ich das Beispiel aus der Aufgabenstellung und zwei weitere öffentliche Fälle. Sobald mindestens einer fehlschlägt, kopiere ich den bisherigen Chat fünfmal. Jeder Chat bekommt eine Rückmeldung und genau eine Gelegenheit, die Dateien zu überarbeiten.
+
+| Variante | Was im Chat ankommt |
+| --- | --- |
+| `basic` | Nur die Meldung, dass ein Test fehlgeschlagen ist |
+| `values` | Eingabe, Soll und Ist des ersten fehlgeschlagenen Beispiels |
+| `rule` | Dieselben Werte und ein passender Satz aus den Anforderungen, den ich pro Beispiel vorbereitet habe |
+| `examples` | Eingaben, Soll und Ist aller drei Beispiele, auch der bestandenen |
+| `diagnosis` | Dieselben Werte wie bei `values` und eine automatisch ermittelte Diagnose, etwa ein fehlender Export oder die erste abweichende Zeichenposition |
+
+Bestehen alle drei Beispiele, bleibt der Entwurf in allen Varianten stehen. Die zusätzlichen Beispiele fließen nicht in die Wertung ein. Nach der letzten Korrektur prüft der Runner die ursprünglichen 51 Fälle. Sieben davon kennt das Modell aus den Aufgabenstellungen. Für die anderen 44 kann ich separat nachsehen, ob eine Korrektur auch bei unbekannten Eingaben hilft.
+
+### Selbst ausprobieren
+
+Mit Docker und lokal installiertem Ollama kann ich den Vergleich erst einmal auf den Seitenzähler und das Refactoring beschränken.
+
+```sh
+docker build -t agentlab-node:phase09 .
+agentlab feedback-lab --model qwen2.5-coder:1.5b --tasks page,format
+```
+
+Ohne `--tasks` läuft der ganze Workshop. Der [GitHub-Workflow](https://github.com/werzingerma/agent-eval-lab/actions/workflows/model.yml) verteilt bei `workshop-feedback` die sieben Aufgaben pro Modell auf vier Jobs. Die fünf Korrekturen einer Aufgabe bleiben zusammen. In den Laufordnern stehen die Entwürfe als JSON, die Protokolle der Modellaufrufe und das Ergebnis.
+
+Für den Gesamtbericht übergebe ich `agentlab feedback-report` die Laufordner oder ZIP-Archive. Pro Modell brauche ich alle sieben Aufgaben genau einmal. Das folgende Beispiel liest die heruntergeladenen Archive in PowerShell.
+
+```powershell
+$archives = (Get-ChildItem -File -Filter 'phase09-*.zip').FullName
+agentlab feedback-report @archives
+```
+
+Der Befehl prüft die Entwürfe und Protokolle, führt dabei keinen Modellcode aus und legt die Ergebnisse in einem neuen Ordner unter `runs` ab.
 
 ## Woher der Code kommt
 

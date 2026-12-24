@@ -14,6 +14,7 @@ from rich.table import Table
 from .benchmark import compare
 from .coding import Strategy
 from .feedback import run_lab
+from .feedback_report import collect, save_comparison
 from .ollama import OPTIONS, Ollama
 from .runner import check_runtime, save_report, trial
 from .sandbox import Backend, Runtime, resolve_image
@@ -86,6 +87,23 @@ def feedback_lab(
         typer.echo(f"Feedback-Vergleich fehlgeschlagen: {exc}", err=True)
         raise typer.Exit(2) from exc
     typer.echo(f"Ergebnis: {output / 'feedback.md'}")
+
+
+@app.command("feedback-report")
+def feedback_report(
+    sources: Annotated[
+        list[Path], typer.Argument(exists=True, help="Laufordner oder Workflow-Archive")
+    ],
+    output: Annotated[Path | None, typer.Option(help="Neuer Ausgabeordner")] = None,
+):
+    """Vollständige Feedback-Läufe prüfen und zusammenfassen."""
+    destination = output or Path("runs") / ("feedback-report-" + uuid4().hex[:8])
+    try:
+        save_comparison(destination, collect(sources, load_tasks()))
+    except (OSError, ValueError, TypeError, KeyError, BadZipFile) as exc:
+        typer.echo(f"Auswertung fehlgeschlagen: {exc}", err=True)
+        raise typer.Exit(2) from exc
+    typer.echo(f"Vergleich: {destination / 'comparison.md'}")
 
 
 @app.command("workshop-report")
