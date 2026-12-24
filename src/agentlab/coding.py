@@ -52,12 +52,21 @@ def generate(
     strategy: Strategy = Strategy.FEEDBACK,
     *,
     first_draft: dict[str, str] | None = None,
+    conversation: list[dict] | None = None,
+    feedback: str | None = None,
 ) -> str | dict[str, str]:
     if backend.runtime != Runtime.DOCKER:
         raise ValueError("Modellcode darf nur im Docker-Modus laufen")
     start = time.perf_counter()
     deadline = start + model.seconds
     messages = [{"role": "system", "content": SYSTEM}]
+    if conversation is not None or feedback is not None:
+        if not task.workshop or strategy != Strategy.DIRECT or conversation is None:
+            raise ValueError("Geteilte Entwürfe erfordern den direkten Workshop-Modus")
+        if feedback is not None:
+            if not conversation or conversation[-1]["role"] != "assistant":
+                raise ValueError("Erster Entwurf fehlt")
+            messages = [dict(message) for message in conversation]
 
     def log(action, **info):
         event = {
@@ -190,7 +199,9 @@ def generate(
             min(task.spec.timeout_seconds, deadline - time.perf_counter()),
         )["result"]
 
-    code = write(context)
+    code = write(feedback if feedback is not None else context)
+    if conversation is not None and feedback is None:
+        conversation[:] = messages
     if task.workshop and first_draft is not None:
         first_draft.update(unpack(code))
     if strategy == Strategy.TOOLS:

@@ -13,6 +13,7 @@ from rich.table import Table
 
 from .benchmark import compare
 from .coding import Strategy
+from .feedback import run_lab
 from .ollama import OPTIONS, Ollama
 from .runner import check_runtime, save_report, trial
 from .sandbox import Backend, Runtime, resolve_image
@@ -55,6 +56,36 @@ def show(task_id: str):
             typer.echo(task.prompt)
             return
     raise typer.BadParameter(f"Unbekannte Aufgabe: {task_id}")
+
+
+@app.command("feedback-lab")
+def feedback_lab(
+    model: Annotated[str, typer.Option(help="Lokales Ollama-Modell")],
+    tasks: Annotated[str | None, typer.Option(help="Optional eine Auswahl wie page,format")] = None,
+    agent_seconds: Annotated[int, typer.Option(min=1, max=1800)] = 600,
+):
+    """Fünf Rückmeldungen zum selben Erstentwurf in Docker vergleichen."""
+    catalog = {t.spec.id.removeprefix("workshop-"): t for t in load_tasks() if t.workshop}
+    names = list(catalog) if tasks is None else [name.strip() for name in tasks.split(",")]
+    if not names or len(set(names)) != len(names) or set(names) - catalog.keys():
+        raise typer.BadParameter("Unbekannte oder doppelte Aufgabe. Auswahl: " + ", ".join(catalog))
+    root = Path.cwd()
+    output = root / "runs" / ("feedback-" + uuid4().hex[:8])
+    try:
+        backend = Backend(root, Runtime.DOCKER, resolve_image())
+        service = Ollama.connect(model, agent_seconds)
+        run_lab(backend, [catalog[name] for name in names], service, output)
+    except (
+        OSError,
+        ValueError,
+        TypeError,
+        KeyError,
+        RuntimeError,
+        subprocess.SubprocessError,
+    ) as exc:
+        typer.echo(f"Feedback-Vergleich fehlgeschlagen: {exc}", err=True)
+        raise typer.Exit(2) from exc
+    typer.echo(f"Ergebnis: {output / 'feedback.md'}")
 
 
 @app.command("workshop-report")

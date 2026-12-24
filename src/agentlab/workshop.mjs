@@ -43,6 +43,9 @@ async function probeHelper(source) {
 }
 
 const variants = {
+  // Extra public probes for the feedback experiment, outside the scored cases.
+  prefix: (ids, n) => Array.from({ length: Math.min(ids.length, n) }, (_, i) => ids[i]),
+  suffix: (ids, n) => ids.slice(Math.max(0, ids.length - n)),
   slice: (ids, n) => ids.slice(0, n),
   filter: (ids, n) => ids.filter((_, i) => i < n),
   unlimited: ids => ids.slice(),

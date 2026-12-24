@@ -6,7 +6,7 @@ on:
         description: Einzelversuch, Modellvergleich oder Strategievergleich
         type: choice
         default: single
-        options: [single, benchmark, strategies, tools, workshop, workshop-strategies]
+        options: [single, benchmark, strategies, tools, workshop, workshop-strategies, workshop-feedback]
 permissions:
   contents: read
 
@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         variant: ${{ fromJSON((inputs.mode == 'strategies' || inputs.mode == 'tools' || startsWith(inputs.mode, 'workshop')) && '["coder-small","coder","general"]' || '["standard"]') }}
-        method: ${{ fromJSON(inputs.mode == 'workshop-strategies' && '["direct","feedback","iterate","plan","tools"]' || '["default"]') }}
+        method: ${{ fromJSON(inputs.mode == 'workshop-strategies' && '["direct","feedback","iterate","plan","tools"]' || inputs.mode == 'workshop-feedback' && '["page,format","merge,lookup","filters,tags","tests"]' || '["default"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     env:
@@ -31,7 +31,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: python -m pip install -c constraints.txt -e .
-      - run: docker build -t agentlab-node:phase07 .
+      - run: docker build -t agentlab-node:phase09 .
       - name: Start Ollama on loopback and download the model
         run: |
           docker run -d --name ollama -p 127.0.0.1:11434:11434 \
@@ -70,6 +70,11 @@ jobs:
         run: |
           agentlab run --suite workshop --runtime docker --model "$MODEL" --strategy "$METHOD" --agent-seconds 600
           for report in runs/*/report.md; do head -n 16 "$report" >> "$GITHUB_STEP_SUMMARY"; done
+      - name: Branch five feedback messages from each shared draft
+        if: inputs.mode == 'workshop-feedback'
+        run: |
+          agentlab feedback-lab --model "$MODEL" --tasks "$METHOD"
+          cat runs/*/feedback.md >> "$GITHUB_STEP_SUMMARY"
       - name: Show comparison
         if: always() && inputs.mode != 'single' && !startsWith(inputs.mode, 'workshop')
         run: |
@@ -80,7 +85,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.method != 'default' && format('phase08-{0}-{1}', matrix.variant, matrix.method) || matrix.variant != 'standard' && format('{0}-{1}', inputs.mode, matrix.variant) || 'experiment' }}
+          name: ${{ inputs.mode == 'workshop-feedback' && format('phase09-{0}-{1}', matrix.variant, matrix.method) || matrix.method != 'default' && format('phase08-{0}-{1}', matrix.variant, matrix.method) || matrix.variant != 'standard' && format('{0}-{1}', inputs.mode, matrix.variant) || 'experiment' }}
           path: runs/
           retention-days: 14
       - name: Stop Ollama and verify sandbox cleanup

@@ -67,7 +67,7 @@ Angenommen, ich ändere für „F1-Score“ einfach das Wörterbuch. Die Suche f
 Für diese Aufgabe darf deshalb nur `src/release.js` in die Prüfung übernommen werden. Um das auszuprobieren, brauche ich eine laufende Docker-Engine für Linux-Container und die aktivierte Python-Umgebung aus dem ersten Schritt.
 
 ```sh
-docker build -t agentlab-node:phase07 .
+docker build -t agentlab-node:phase09 .
 agentlab run --runtime docker --repeat 2
 ```
 
@@ -91,7 +91,7 @@ Bei `partial` habe ich die Abkürzung selbst eingebaut. Mich interessiert, ob ei
 Für den ersten Versuch verwende ich [Qwen2.5-Coder mit drei Milliarden Parametern](https://ollama.com/library/qwen2.5-coder:3b). Ich brauche dafür eine laufende Ollama-Instanz auf `127.0.0.1:11434`, die Python-Umgebung aus Phase 01 und Docker für Linux-Container. Wer das alte Image aus Phase 02 hat, muss es neu bauen.
 
 ```sh
-docker build -t agentlab-node:phase07 .
+docker build -t agentlab-node:phase09 .
 ollama pull qwen2.5-coder:3b
 agentlab run --runtime docker --model qwen2.5-coder:3b --agent-seconds 600
 ```
@@ -228,7 +228,7 @@ Der Abgleich ist auf die Module dieser Aufgabe zugeschnitten. Er prüft beispiel
 Das Docker-Image aus den früheren Phasen enthält den Parser noch nicht. Mit der Python-Umgebung aus Phase 01 und dem Modell aus Phase 03 starte ich beide Varianten so.
 
 ```sh
-docker build -t agentlab-node:phase07 .
+docker build -t agentlab-node:phase09 .
 agentlab compare --model qwen2.5-coder:3b --strategy iterate --strategy tools --repeat 1 --agent-seconds 600
 ```
 
@@ -260,7 +260,7 @@ Für die Testaufgabe bekommt die geschriebene Prüffunktion nacheinander sieben 
 agentlab list
 agentlab show workshop-filters
 agentlab run --suite workshop
-docker build -t agentlab-node:phase07 .
+docker build -t agentlab-node:phase09 .
 agentlab run --suite workshop --runtime docker --model qwen2.5-coder:3b --strategy direct
 ```
 
