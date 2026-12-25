@@ -1,6 +1,6 @@
 # Was soll in einer Fehlermeldung stehen?
 
-In [Phase 08](../phase-08/README.md) hat ein Modell beim Aufräumen eines Moduls zwei Funktionen gelöscht. Mit einem Hinweis auf die fehlenden Exporte hat es beide wieder eingebaut. Mich hat interessiert, ob dazu wirklich eine statische Codeprüfung nötig war. Hätte ein zweites Beispiel ausgereicht?
+Beim [Vergleich der Strategien](../strategies/README.md) hat ein Modell beim Aufräumen eines Moduls zwei Funktionen gelöscht. Mit einem Hinweis auf die fehlenden Exporte hat es beide wieder eingebaut. Mich hat interessiert, ob dazu wirklich eine statische Codeprüfung nötig war. Hätte ein zweites Beispiel ausgereicht?
 
 ## Was ich beim nächsten Versuch verwenden würde
 
@@ -20,7 +20,7 @@ Vor der Korrektur waren zwei der 21 Aufgaben gelöst. Die letzten beiden Spalten
 
 Die Aufgabe ist klein. Aus `anchor` und `path` soll die gemeinsame Formatierung in eine dritte Funktion namens `slug` wandern. Alle drei Funktionen sollen danach von außen aufrufbar sein.
 
-Der erste Entwurf von Qwen2.5-Coder 3B war wieder derselbe wie in Phase 08.
+Der erste Entwurf von Qwen2.5-Coder 3B war wieder derselbe wie beim Strategievergleich.
 
 ```js
 export function slug(text) {
@@ -75,13 +75,13 @@ Eine wichtige Information stand schon in der ursprünglichen Aufgabe. Bei 20 Tre
 
 Bei der [Testaufgabe](../../tasks/workshop/tests/prompt.md) akzeptierte das kleine Modell eine korrekte Implementierung und erkannte beide absichtlich fehlerhaften Varianten aus der Vorschau. Damit war die Bearbeitung vorbei.
 
-Im vollständigen Testlauf blieben zwei Fehler. Die Tests übersahen, wenn die Eingabeliste verändert wurde. Außerdem stellten sie Anforderungen an negative Limits, obwohl nur Werte ab null erlaubt waren. Dadurch lehnten sie eine andere korrekte Implementierung ab. Das ist derselbe [Grenzfall wie in Phase 07](../phase-07/README.md#ein-test-der-zu-viel-verlangt). Eine bessere Formulierung der Fehlermeldung kann hier wenig ändern, solange die Vorschau den Fehler gar nicht sieht.
+Im vollständigen Testlauf blieben zwei Fehler. Die Tests übersahen, wenn die Eingabeliste verändert wurde. Außerdem stellten sie Anforderungen an negative Limits, obwohl nur Werte ab null erlaubt waren. Dadurch lehnten sie eine andere korrekte Implementierung ab. Das ist derselbe [Grenzfall wie bei der ursprünglichen Testaufgabe](../workshop/README.md#ein-test-der-zu-viel-verlangt). Eine bessere Formulierung der Fehlermeldung kann hier wenig ändern, solange die Vorschau den Fehler gar nicht sieht.
 
 ## Wie die Zahlen zustande kommen
 
 Im [GitHub-Lauf](https://github.com/werzingerma/agent-eval-lab/actions/runs/51489011357) haben drei lokale Ollama-Modelle jeweils dieselben sieben Aufgaben bearbeitet. Pro Kombination gab es einen ersten Versuch. Qwen2.5-Coder 3B erreichte bei der Testaufgabe das Limit von 1.536 Ausgabetokens. Dieser Versuch blieb ungelöst. Drei Entwürfe bestanden alle öffentlichen Beispiele, darunter die zwei vollständig richtigen Seitenzähler. Bei den übrigen 17 Entwürfen gab es je fünf Korrekturen, also 85 insgesamt.
 
-Jede Korrektur startete mit einer Kopie desselben Chats inklusive des ersten Entwurfs. Nur der Hinweis wurde ausgetauscht. Pro Entwurf standen 600 Sekunden zur Verfügung. Die Temperatur war 0, der Seed 42. Für die Schlussprüfung habe ich die 51 Fälle aus Phase 07 beibehalten. Das Beispiel aus jeder Aufgabenstellung zählt zur Gesamtwertung. Für die Auswertung der verdeckten Fälle lasse ich diese sieben Beispiele weg. Die 14 zusätzlichen öffentlichen Beispiele gehören nur zur Vorschau.
+Jede Korrektur startete mit einer Kopie desselben Chats inklusive des ersten Entwurfs. Nur der Hinweis wurde ausgetauscht. Pro Entwurf standen 600 Sekunden zur Verfügung. Die Temperatur war 0, der Seed 42. Für die Schlussprüfung habe ich die 51 Fälle aus den sieben Übungen beibehalten. Das Beispiel aus jeder Aufgabenstellung zählt zur Gesamtwertung. Für die Auswertung der verdeckten Fälle lasse ich diese sieben Beispiele weg. Die 14 zusätzlichen öffentlichen Beispiele gehören nur zur Vorschau.
 
 Bei der Filteraufgabe von Qwen2.5-Coder 3B brach der Code nach dem Hinweis auf die Anforderung ab. Das zählt als ungelöste Aufgabe. Für den Vergleich einzelner verdeckter Fälle habe ich diese Kombination aus Modell und Aufgabe bei allen fünf Varianten weggelassen. Dadurch bleiben 16 statt 17 Entwürfe.
 
@@ -89,4 +89,42 @@ Ich habe die Prüfsummen der Archive und der vollständigen Entwürfe kontrollie
 
 Der Unterschied zwischen drei und vier gelösten Aufgaben hängt an einem einzigen Refactoring. Ich würde das Ergebnis deshalb mit weiteren Aufgaben überprüfen, bevor ich daraus eine allgemeine Empfehlung ableite.
 
-Die [Einzeltabellen](comparison.md) zeigen jede Aufgabe. In den [Messwerten](comparison.json) stehen die Rückmeldungen, die fehlgeschlagenen Fälle und die Tokenzahlen. Die [Anleitung](../../README.md#phase-09--welche-rückmeldung-hilft) beschreibt, wie ich den [Versuch](https://github.com/werzingerma/agent-eval-lab/tree/f81d5045944c4ecf74aa8b6def7f11fd52220dc5) wiederholen kann.
+Die [Einzeltabellen](comparison.md) zeigen jede Aufgabe. In den [Messwerten](comparison.json) stehen die Rückmeldungen, die fehlgeschlagenen Fälle und die Tokenzahlen. Die [Anleitung](#selbst-ausprobieren) beschreibt, wie ich den [Versuch](https://github.com/werzingerma/agent-eval-lab/tree/f81d5045944c4ecf74aa8b6def7f11fd52220dc5) wiederholen kann.
+
+## Die fünf Varianten im Detail
+
+Ich lasse jedes Modell pro Aufgabe genau einen ersten Entwurf schreiben. Dann prüfe ich das Beispiel aus der Aufgabenstellung und zwei weitere öffentliche Fälle. Sobald mindestens einer fehlschlägt, kopiere ich den bisherigen Chat fünfmal. Jeder Chat bekommt eine Rückmeldung und genau eine Gelegenheit, die Dateien zu überarbeiten.
+
+| Variante | Was im Chat ankommt |
+| --- | --- |
+| `basic` | Nur die Meldung, dass ein Test fehlgeschlagen ist |
+| `values` | Eingabe, Soll und Ist des ersten fehlgeschlagenen Beispiels |
+| `rule` | Dieselben Werte und ein passender Satz aus den Anforderungen, den ich pro Beispiel vorbereitet habe |
+| `examples` | Eingaben, Soll und Ist aller drei Beispiele, auch der bestandenen |
+| `diagnosis` | Dieselben Werte wie bei `values` und eine automatisch ermittelte Diagnose, etwa ein fehlender Export oder die erste abweichende Zeichenposition |
+
+Bestehen alle drei Beispiele, bleibt der Entwurf in allen Varianten stehen. Die zusätzlichen Beispiele fließen nicht in die Wertung ein. Nach der letzten Korrektur prüft der Runner die ursprünglichen 51 Fälle. Sieben davon kennt das Modell aus den Aufgabenstellungen. Für die anderen 44 kann ich separat nachsehen, ob eine Korrektur auch bei unbekannten Eingaben hilft.
+
+## Selbst ausprobieren
+
+[Python-Umgebung, Docker und Ollama einrichten](../../docs/setup.md#mit-einem-lokalen-modell)
+
+Mit Docker und lokal installiertem Ollama kann ich den Vergleich erst einmal auf den Seitenzähler und das Refactoring beschränken.
+
+```sh
+docker build -t agentlab-node:local .
+agentlab feedback-lab --model qwen2.5-coder:1.5b --tasks page,format
+```
+
+Ohne `--tasks` läuft der ganze Workshop. Der [GitHub-Workflow](https://github.com/werzingerma/agent-eval-lab/actions/workflows/model.yml) verteilt bei `workshop-feedback` die sieben Aufgaben pro Modell auf vier Jobs. Die fünf Korrekturen einer Aufgabe bleiben zusammen. In den Laufordnern stehen die Entwürfe als JSON, die Protokolle der Modellaufrufe und das Ergebnis.
+
+Für den Gesamtbericht übergebe ich `agentlab feedback-report` die Laufordner oder ZIP-Archive. Pro Modell brauche ich alle sieben Aufgaben genau einmal. Das folgende Beispiel liest die heruntergeladenen Archive in PowerShell.
+
+```powershell
+$archives = (Get-ChildItem -File -Filter 'workshop-feedback-*.zip').FullName
+agentlab feedback-report @archives
+```
+
+Der Befehl prüft die Entwürfe und Protokolle, führt dabei keinen Modellcode aus und legt die Ergebnisse in einem neuen Ordner unter `runs` ab.
+
+[Alle Versuche](../../README.md#versuche) · [Umgebung einrichten](../../docs/setup.md)

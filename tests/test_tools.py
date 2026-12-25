@@ -12,11 +12,11 @@ from agentlab.tasks import discover
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_archived_submissions_match_phase_five_and_replay_without_execution():
-    results = ROOT / "results"
-    previous = json.loads((results / "phase-05/comparison.json").read_bytes())
-    drafts = json.loads((results / "phase-06/drafts.json").read_bytes())
-    report = json.loads((results / "phase-06/replay.json").read_bytes())
+def test_archived_submissions_match_retry_trials_and_replay_without_execution():
+    experiments = ROOT / "experiments"
+    previous = json.loads((experiments / "retries/comparison.json").read_bytes())
+    drafts = json.loads((experiments / "tools/drafts.json").read_bytes())
+    report = json.loads((experiments / "tools/replay.json").read_bytes())
     original = {
         (model["name"], t["strategy"]): t for model in previous["models"] for t in model["trials"]
     }

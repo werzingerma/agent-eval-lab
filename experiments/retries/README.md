@@ -63,4 +63,38 @@ Die fünf Strategien liefen pro Modell nacheinander in jeweils einem neuen Chat.
 
 Als Nächstes würde ich eine einfache Regel testen. Sobald ein Entwurf mit demselben Fehler zum zweiten Mal auftaucht, fordert der Agent gezielt eine weitere Datei an. Bei dem fehlenden `profiles.js` wäre zum Beispiel die Suche nach dem tatsächlichen Export von `profiles` interessant.
 
-[Workflow-Lauf](https://github.com/werzingerma/agent-eval-lab/actions/runs/51346917154) · [Code zum Messzeitpunkt](https://github.com/werzingerma/agent-eval-lab/tree/63a93ad897845e3ac3320258cb187ded66f34d40) · [Daten aus den drei Berichten und Protokollen](comparison.json) · [Selbst ausprobieren](../../README.md#phase-05--was-bringt-ein-weiterer-versuch)
+[Workflow-Lauf](https://github.com/werzingerma/agent-eval-lab/actions/runs/51346917154) · [Code zum Messzeitpunkt](https://github.com/werzingerma/agent-eval-lab/tree/63a93ad897845e3ac3320258cb187ded66f34d40) · [Daten aus den drei Berichten und Protokollen](comparison.json) · [Selbst ausprobieren](#selbst-ausprobieren)
+
+## Wann höre ich mit der Korrektur auf?
+
+Beim [Modellvergleich](../models/README.md) hat jedes Modell den Fehlerbericht zu „F1-Score“ bekommen und durfte einmal nachbessern. Am Ende hatte ich drei kaputte Lösungen. Aber waren die ersten Entwürfe vielleicht besser? Und was passiert, wenn ich das Modell nach dem zweiten Fehler weiterarbeiten lasse?
+
+| Strategie | Was vor der Abgabe passiert | Max. Entwürfe |
+| --- | --- | ---: |
+| `direct` | Das Modell bekommt die Aufgabe und den Inhalt der zu ändernden Datei. | 1 |
+| `inspect` | Es darf zusätzlich bis zu drei Dateien aus dem Snapshot auswählen und lesen. | 1 |
+| `feedback` | Das öffentliche Beispiel läuft einmal. Bei einem Fehler darf das Modell nachbessern. | 2 |
+| `iterate` | Der Runner wiederholt den Test nach einer Korrektur, solange noch ein weiterer Entwurf erlaubt ist. | 4 |
+| `plan` | Wie bei `iterate`, zusätzlich schreibt das Modell vor dem ersten Entwurf bis zu drei kurze Umsetzungsschritte auf. | 4 |
+
+Bei `inspect` und `feedback` vergleiche ich zuerst die Prüfsummen der ersten Entwürfe. Stimmen sie überein, zeigen mir die Unterschiede zwischen den beiden abgegebenen Patches, was sich nach der Fehlermeldung geändert hat. In der JSON-Auswertung stehen die Prüfsummen unter `drafts` und die Ergebnisse des öffentlichen Beispiels unter `previews`.
+
+Im Vergleichsbericht steht zum Beispiel **A → B → A → B**. Das bedeutet, dass der dritte Entwurf wieder mit dem ersten übereinstimmt und der vierte mit dem zweiten. Die Buchstaben beginnen bei jedem Versuch von vorn.
+
+Sobald das Beispiel klappt, endet die Korrekturschleife. Das kann zu früh sein. Die [Teillösung](../../tasks/wiki-search/001-alias-fallback/solutions/partial.js) schafft „F1-Score“ und fällt bei „  f1-SCORE  “ durch. Im [Docker-Test](../../tests/test_docker.py) lasse ich deshalb nach einer kaputten ersten Fassung genau diese Teillösung abgeben. Der Agent soll aufhören, obwohl erst sieben der zwölf Verhaltensprüfungen bestehen. Die Ergebnisse der vollständigen Prüfung bekommt er erst gar nicht in den Chat.
+
+## Selbst ausprobieren
+
+[Python-Umgebung, Docker und Ollama einrichten](../../docs/setup.md#mit-einem-lokalen-modell)
+
+```sh
+agentlab compare --model qwen2.5-coder:3b --strategy direct --strategy inspect --strategy feedback --strategy iterate --strategy plan --repeat 1
+agentlab compare --model qwen2.5-coder:3b --strategy inspect --strategy feedback --repeat 2
+agentlab run --runtime docker --model qwen2.5-coder:3b --strategy plan --agent-seconds 600
+```
+
+Mit mehreren `--model`-Angaben läuft jede ausgewählte Strategie mit jedem Modell. Ohne Strategie bleibt `feedback` voreingestellt. Auf [GitHub](https://github.com/werzingerma/agent-eval-lab/actions/workflows/model.yml) wähle ich **Run workflow → strategies**. Jedes der drei Modelle bekommt einen eigenen Linux-Runner, auf dem alle fünf Varianten nacheinander laufen. Die drei Artefakte enthalten jeweils einen Vergleich und die zugehörigen Patches und Protokolle.
+
+Jede Variante hat insgesamt 600 Sekunden für die Arbeit am Code. Das Zeitbudget startet bei einer Korrektur nicht neu. Die zusätzlichen Modellaufrufe kosten Tokens und Zeit. Für die Schlussprüfung gelten immer dieselben 30 Sekunden. In der Spalte **Testwerte** sehe ich, wie viele Abgaben überhaupt vollständige Zahlen für beide Testgruppen geliefert haben.
+
+[Alle Versuche](../../README.md#versuche) · [Umgebung einrichten](../../docs/setup.md)

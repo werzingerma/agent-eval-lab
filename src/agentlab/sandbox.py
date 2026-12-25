@@ -13,7 +13,7 @@ from uuid import uuid4
 
 from .tasks import Limits
 
-IMAGE = "agentlab-node:phase10"
+IMAGE = "agentlab-node:local"
 WORKER = Path(__file__).with_name("worker.mjs")
 
 

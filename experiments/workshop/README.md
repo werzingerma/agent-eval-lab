@@ -1,6 +1,6 @@
 # Was können die Modelle, wenn alle Dateien schon offen sind?
 
-Bei der [Wiki-Aufgabe](../phase-06/README.md) musste das Modell erst herausfinden, wie meine Suche aufgebaut ist. Für diesen Versuch habe ich die Aufgaben so klein gemacht, dass der gesamte Ausgangscode in den ersten Prompt passt. Eine der Übungen besteht sogar nur aus einer Funktion mit einer einzigen Zeile.
+Bei der [Wiki-Aufgabe](../tools/README.md) musste das Modell erst herausfinden, wie meine Suche aufgebaut ist. Für diesen Versuch habe ich die Aufgaben so klein gemacht, dass der gesamte Ausgangscode in den ersten Prompt passt. Eine der Übungen besteht sogar nur aus einer Funktion mit einer einzigen Zeile.
 
 ## Der erste Durchgang
 
@@ -78,3 +78,41 @@ new Map(rows.map(row => [row.id, row.title])).get(1) // "C"
 ```
 
 `find` hört beim ersten Treffer auf. In der Map überschreibt der zweite Eintrag den ersten. Die [Referenzlösung](../../tasks/workshop/lookup/solutions/reference/src/lookup.js) prüft deshalb vor dem Einfügen, ob die ID bereits vorhanden ist.
+
+## Aufgaben und Testfälle
+
+| Aufgabe | Was ich prüfen will | Fälle |
+| --- | --- | ---: |
+| [Seiten zählen](../../tasks/workshop/page/prompt.md) | Bei 20 Treffern und 10 pro Seite brauche ich zwei Seiten. Was passiert bei null Treffern? | 7 |
+| [Markierungen zusammenführen](../../tasks/workshop/merge/prompt.md) | Zwei Treffer können direkt aneinandergrenzen. Erst bei einer echten Überschneidung darf ich sie zusammenfassen. | 8 |
+| [Tags ergänzen](../../tasks/workshop/tags/prompt.md) | „AI“ und „ai“ meinen dasselbe. Die erste Schreibweise soll im Filter stehen bleiben. | 7 |
+| [Formatierung auslagern](../../tasks/workshop/format/prompt.md) | Verwenden Link und Anker nach dem Umbau wirklich dieselbe Funktion? | 7 |
+| [Tests schreiben](../../tasks/workshop/tests/prompt.md) | Erkennen die Tests auch, wenn die richtige Liste zurückkommt und die Eingabe dabei verändert wird? | 7 |
+| [Titel nachladen](../../tasks/workshop/lookup/prompt.md) | Wie oft muss ich durch die Tabelle gehen, wenn dieselbe ID dreimal auftaucht? | 7 |
+| [Filter in Links speichern](../../tasks/workshop/filters/prompt.md) | Zwei Dateien müssen zusammenpassen. Aus „C++“ wird im Link „C%2B%2B“ und beim Öffnen wieder „C++“. | 8 |
+
+Beim Refactoring könnte ich an beiden Stellen denselben Ausdruck stehen lassen. Die normalen Beispiele wären trotzdem grün. Deshalb ersetze ich in einer Kopie die neue Funktion durch eine, die immer denselben Testwert liefert. Taucht der Wert im Link und im Anker auf, verwenden beide den Helfer. Der Versuch setzt die in der Aufgabe verlangten Funktionsdeklarationen voraus.
+
+Für die Testaufgabe bekommt die geschriebene Prüffunktion nacheinander sieben Varianten von `take`. Fünf haben jeweils einen Fehler. Zwei sind korrekt, einmal mit `slice` und einmal mit `filter`. Damit fällt auch ein Test auf, der grundsätzlich alles ablehnt. Bei der Performance-Aufgabe zähle ich mit einem Proxy die Lesezugriffe auf die Zeilen. Das prüft das vorgegebene Zugriffslimit für diese Eingaben. Wie viel Zeit eine große Tabelle spart, müsste ich separat messen.
+
+## Selbst ausprobieren
+
+Für die ersten drei Befehle reicht die [lokale Installation](../../docs/setup.md). Für den letzten lade ich vorab das [Modell mit Ollama](../../docs/setup.md#mit-einem-lokalen-modell).
+
+```sh
+agentlab list
+agentlab show workshop-filters
+agentlab run --suite workshop
+docker build -t agentlab-node:local .
+agentlab run --suite workshop --runtime docker --model qwen2.5-coder:3b --strategy direct
+```
+
+Ohne Modell erwarte ich 21 Kontrollläufe. Pro Aufgabe müssen die Ausgangsversion und die Teillösung an den vorher festgelegten Fällen scheitern. Die Referenz muss alle Fälle bestehen. Im Bericht stehen die einzelnen Fehler und der Patch. Für die Übungen liegen alle Ausgangsdateien mit Prüfsummen im [Katalog](../../tasks/workshop). Die Option `--repo` gehört zur ursprünglichen Wiki-Aufgabe.
+
+Auf GitHub startet **Run workflow → workshop** im [Ollama-Experiment](../../.github/workflows/model.yml) drei getrennte Läufe. Jedes Modell hat pro Aufgabe 300 Sekunden und einen Entwurf. Bei den Filtern frage ich beide Dateien nacheinander im selben Chat ab. Zum Schluss prüft der Runner beide zusammen. Die Zeiten verschiedener Runner sind nur bedingt vergleichbar.
+
+Bei diesen Übungen sind alle Quelldateien schon im ersten Prompt. Deshalb haben `inspect` und `direct` hier dieselben Informationen. Die Strategien mit Feedback sehen vor der Abgabe nur das erste Beispiel aus der Aufgabenstellung. Bei `tools` prüfe ich zusätzlich Syntax und Exportnamen. Die Schwierigkeitsgrade im Katalog sind meine Einschätzung.
+
+Bei den Modellversuchen unterscheide ich zwei Fälle. Meldet Ollama am Ende der Antwort ausdrücklich `done_reason: length`, hat das Modell sein Budget aufgebraucht. Der Versuch zählt als ungelöst und bekommt keine Testwerte. Der Runner verwirft den unvollständigen Code. Bricht die Übertragung ab oder fehlt die Abschlussmeldung, bleibt das ein Lauffehler.
+
+[Alle Versuche](../../README.md#versuche) · [Umgebung einrichten](../../docs/setup.md)

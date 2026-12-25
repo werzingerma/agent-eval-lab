@@ -14,7 +14,7 @@ from agentlab.tasks import discover
 from agentlab.workshop import score
 
 ROOT = Path(__file__).resolve().parents[1]
-ARCHIVE = ROOT / "results/phase-10"
+ARCHIVE = ROOT / "experiments/edit-scope"
 
 
 def apply_git(files, path, patch):
@@ -53,7 +53,7 @@ def git_results(backend):
 
 def filter_results(backend):
     archive = json.loads((ARCHIVE / "filters.json").read_bytes())
-    old = json.loads((ROOT / "results/phase-09/comparison.json").read_bytes())
+    old = json.loads((ROOT / "experiments/feedback/comparison.json").read_bytes())
     row = next(
         r for r in old["rows"] if r["model"] == "qwen2.5:3b" and r["task"] == "workshop-filters"
     )
@@ -78,7 +78,7 @@ def filter_results(backend):
     grades = {key: grade(files) for key, files in archive.items()}
     for entry in [row["initial"], *row["branches"].values()]:
         if grades[entry["draft"]] != entry["score"]:
-            raise ValueError("Abweichendes Ergebnis beim Nachspielen von Phase 09")
+            raise ValueError("Abweichendes Ergebnis beim Nachspielen des Feedback-Experiments")
     results = {}
     for mode, decision in decisions.items():
         key = row["branches"][mode]["draft"]

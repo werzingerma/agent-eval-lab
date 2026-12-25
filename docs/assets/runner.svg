@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="362" viewBox="0 0 900 362" role="img" aria-labelledby="runner-title runner-desc">
+  <title id="runner-title">Was zwischen Modell, Runner und Test passiert</title>
+  <desc id="runner-desc">Der Python-Runner schickt die Aufgabe und optionales Feedback an Ollama. Den zurückgegebenen Entwurf führt Node.js in Docker mit den übergebenen Eingaben aus. Python vergleicht die Ergebnisse mit den Sollwerten und speichert den Bericht.</desc>
+  <defs>
+    <marker id="head-out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#006858"/></marker>
+    <marker id="head-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="#465a71"/></marker>
+  </defs>
+  <style>
+    .flow text { font: 17px "Segoe UI", "DejaVu Sans", sans-serif; text-anchor: middle; fill: #364e62 }
+    .flow .name { font-weight: bold; font-size: 22px; fill: #15222f }
+    .flow .host { fill: #f5f8fa }
+    .flow .out { fill: #006858 }
+    .flow .tag { font: 16px "Consolas", "DejaVu Sans Mono", monospace; letter-spacing: 1px }
+  </style>
+  <g class="flow">
+    <rect width="900" height="362" rx="14" fill="#f3f5f6"/>
+    <g stroke="#c1cdd4" stroke-width="1.5" fill="#fff">
+      <rect x="24" y="44" width="184" height="162" rx="10"/>
+      <rect x="692" y="44" width="184" height="162" rx="10"/>
+      <rect x="239" y="270" width="422" height="66" rx="10"/>
+    </g>
+    <rect x="353" y="44" width="194" height="162" rx="10" fill="#15222f"/>
+    <text x="116" y="82" class="tag">OLLAMA</text>
+    <text x="116" y="127" class="name">Modell</text>
+    <text x="116" y="163">schreibt Code</text>
+    <text x="450" y="82" class="tag host">PYTHON</text>
+    <text x="450" y="127" class="name host">Runner</text>
+    <text x="450" y="163" class="host">prüft Soll und Ist</text>
+    <text x="784" y="82" class="tag">DOCKER</text>
+    <text x="784" y="127" class="name">Node.js</text>
+    <text x="784" y="163">führt Code aus</text>
+    <g fill="none" stroke-width="2">
+      <path stroke="#006858" d="M353 100H211" marker-end="url(#head-out)"/>
+      <path stroke="#006858" d="M547 100H689" marker-end="url(#head-out)"/>
+      <path stroke="#465a71" d="M208 149H350" marker-end="url(#head-in)"/>
+      <path stroke="#465a71" d="M692 149H550" marker-end="url(#head-in)"/>
+      <path stroke="#465a71" d="M450 206V267" marker-end="url(#head-in)"/>
+    </g>
+    <text class="out" x="280" y="62">Aufgabe</text>
+    <text class="out" x="280" y="84">und Feedback</text>
+    <text class="out" x="620" y="62">Code und</text>
+    <text class="out" x="620" y="84">Eingaben</text>
+    <text x="280" y="181">Entwurf</text>
+    <text x="620" y="181">Ergebnisse</text>
+    <text x="450" y="310" class="name">Bericht, Patch und Protokoll</text>
+  </g>
+</svg>

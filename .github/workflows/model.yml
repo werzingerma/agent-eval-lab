@@ -31,7 +31,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: python -m pip install -c constraints.txt -e .
-      - run: docker build -t agentlab-node:phase10 .
+      - run: docker build -t agentlab-node:local .
       - name: Start Ollama on loopback and download the model
         run: |
           docker run -d --name ollama -p 127.0.0.1:11434:11434 \
@@ -88,7 +88,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.mode == 'workshop-edits' && format('phase10-{0}-{1}', matrix.variant, matrix.method) || inputs.mode == 'workshop-feedback' && format('phase09-{0}-{1}', matrix.variant, matrix.method) || matrix.method != 'default' && format('phase08-{0}-{1}', matrix.variant, matrix.method) || matrix.variant != 'standard' && format('{0}-{1}', inputs.mode, matrix.variant) || 'experiment' }}
+          name: ${{ matrix.method != 'default' && format('{0}-{1}-{2}', inputs.mode, matrix.variant, matrix.method) || matrix.variant != 'standard' && format('{0}-{1}', inputs.mode, matrix.variant) || 'experiment' }}
           path: runs/
           retention-days: 14
       - name: Stop Ollama and verify sandbox cleanup

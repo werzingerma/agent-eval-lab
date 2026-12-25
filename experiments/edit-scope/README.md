@@ -1,6 +1,6 @@
 # Muss ich für eine Zeile zwei Dateien neu schreiben?
 
-In [Phase 09](../phase-09/README.md) sollte ein Modell beim Schreiben eines Links ein Leerzeichen anders kodieren. Danach konnte die Suche die Tags nicht mehr richtig auslesen. Die Funktion zum Lesen war vorher in Ordnung. Ich hatte das Modell aber aufgefordert, auch diese Datei neu auszugeben.
+Beim [Versuch mit verschiedenen Fehlermeldungen](../feedback/README.md) sollte ein Modell beim Schreiben eines Links ein Leerzeichen anders kodieren. Danach konnte die Suche die Tags nicht mehr richtig auslesen. Die Funktion zum Lesen war vorher in Ordnung. Ich hatte das Modell aber aufgefordert, auch diese Datei neu auszugeben.
 
 Was wäre passiert, wenn ich nur die Funktion zum Schreiben ersetzt hätte?
 
@@ -46,11 +46,11 @@ Git nahm sieben der 17 vollständigen Antworten an. Bei drei blieb der Dateiinha
 
 Damit kam beim Lesen der Filter ein einzelner Wert zurück, obwohl der Aufrufer eine Liste erwartet. Alle vier Fälle für den Decoder scheiterten. Die eigentliche Funktion `lookup` stand im Text der Modellantwort weiter unten, außerhalb des angegebenen Änderungsblocks. Git ließ sie unverändert. Deshalb würde ich mir bei einem generierten Patch immer den tatsächlich übernommenen Diff ansehen.
 
-## Zurück zum Fehler aus Phase 09
+## Was passiert mit dem kaputten Filter?
 
-Im Hauptversuch gab es bei den vollständigen Dateien keine neuen Fehler. Die Rücknahme hatte dort also nichts zu tun. Für einen gezielten Gegencheck habe ich die [damaligen Antworten](filters.json) von Qwen2.5 3B noch einmal durch die Tests aus Phase 09 geschickt. Der Ausgangscode bestand sieben von acht Fällen. Nur das Leerzeichen wurde anders kodiert als gefordert.
+Im Hauptversuch gab es bei den vollständigen Dateien keine neuen Fehler. Die Rücknahme hatte dort also nichts zu tun. Für einen gezielten Gegencheck habe ich die [damaligen Antworten](filters.json) von Qwen2.5 3B noch einmal durch die ursprünglichen Filtertests geschickt. Der Ausgangscode bestand sieben von acht Fällen. Nur das Leerzeichen wurde anders kodiert als gefordert.
 
-| Rückmeldung aus Phase 09 | Beide Dateien übernommen | Nur Encoder übernommen | Mit Rücknahme |
+| Ursprüngliche Rückmeldung | Beide Dateien übernommen | Nur Encoder übernommen | Mit Rücknahme |
 | --- | ---: | ---: | ---: |
 | Kurze Fehlermeldung | 4/8 | 7/8 | 7/8 |
 | Soll und Ist | 3/8 | 4/8 | 7/8 |
@@ -70,4 +70,38 @@ Bei einer gezielten Reparatur würde ich zuerst nur die betroffene Datei freigeb
 
 Für den [Hauptversuch](https://github.com/werzingerma/agent-eval-lab/tree/cfddb2887f33070bfe034e6ca722a37a371656f8) gab es pro Modell und Aufgabe einen Durchgang mit Temperatur 0, Seed 42 und maximal 1.536 Ausgabetokens pro Antwort. Die Modelle kannten die Fehlerstelle. Bei `full`, `file` und `rollback` ist die erste Modellantwort identisch. Für die Funktionsdeklaration und den Patch gab es jeweils eine neue Anfrage mit denselben Ausgangsdateien. Die fünf Tabellenzeilen sind deshalb keine unabhängigen Modellläufe.
 
-Die [Einzelwerte](comparison.md), die [Messdaten des Modelllaufs](comparison.json) und die [Ergebnisse der Wiederholung](replay.json) stehen hier im Ordner. Der [Docker-Test](https://github.com/werzingerma/agent-eval-lab/actions/runs/51697738931) hat außerdem die ursprünglichen Punktzahlen aus Phase 09 wiederhergestellt. Die [Anleitung](../../README.md#phase-10--wie-viel-code-darf-sich-ändern) beschreibt, wie sich beide Versuche wiederholen lassen.
+Die [Einzelwerte](comparison.md), die [Messdaten des Modelllaufs](comparison.json) und die [Ergebnisse der Wiederholung](replay.json) stehen hier im Ordner. Der [Docker-Test](https://github.com/werzingerma/agent-eval-lab/actions/runs/51697738931) hat außerdem die Punktzahlen aus dem Feedback-Versuch wiederhergestellt. Die [Anleitung](#selbst-ausprobieren) beschreibt, wie sich beide Versuche wiederholen lassen.
+
+## Welche Änderungen ich übernehme
+
+Für den Versuch habe ich sechs Funktionen aus der Suche auf [zwei Dateien](../../tasks/edits/src) verteilt. In jede Aufgabe baue ich genau einen [Fehler](../../tasks/edits/cases.json) ein. Zum Beispiel gewinnt beim Nachladen eines Titels plötzlich die letzte Zeile mit derselben ID. Das Modell bekommt beide Dateien, die betroffene Funktion, die Anforderung und einen fehlgeschlagenen Beispielaufruf. Die Fehlersuche nach der richtigen Datei ist hier schon erledigt.
+
+| Variante | Was der Runner übernimmt |
+| --- | --- |
+| `full` | Erst die komplette betroffene Datei und dann die zweite Datei aus demselben Chat |
+| `file` | Nur die erste Datei aus genau diesem Vorschlag |
+| `function` | Eine einzeln angeforderte Funktionsdeklaration. Acorn prüft den Namen und bestimmt die Stelle zum Einsetzen. |
+| `diff` | Einen separat angeforderten Unified Diff für die betroffene Datei. Der Runner prüft Pfade, Zeilennummern, Kontext und Zeilenzahlen im Speicher. |
+| `rollback` | Den Vorschlag aus `full`, solange kein zuvor grünes öffentliches Beispiel fehlschlägt. Sonst bleiben beide Dateien im Ausgangszustand. |
+
+Pro Funktion gibt es ein öffentliches Beispiel und drei weitere Fälle. Von den sechs öffentlichen Beispielen ist vor der Reparatur genau eines rot. Für die Rücknahme zählt jeder neu aufgetretene Fehler, auch wenn das Modell dafür den ursprünglichen behoben hat. Die 18 weiteren Fälle laufen erst nach dieser Entscheidung. Vollständig gelöst ist eine Aufgabe bei 24 bestandenen Fällen.
+
+## Selbst ausprobieren
+
+[Python-Umgebung, Docker und Ollama einrichten](../../docs/setup.md#mit-einem-lokalen-modell)
+
+```sh
+docker build -t agentlab-node:local .
+agentlab edit-lab --model qwen2.5-coder:3b --task encodeTags
+```
+
+Ohne `--task` läuft das ganze Paket. Ein Laufordner enthält die Modellantworten, die tatsächlich geprüften Dateien und die Ergebnisse. Mit `agentlab edit-report` kann ich vollständige Laufordner oder mehrere ZIP-Archive zusammenfassen. Auf GitHub startet `workshop-edits` im [Workflow](https://github.com/werzingerma/agent-eval-lab/actions/workflows/model.yml) sechs Aufgaben für jedes der drei Modelle. So lese ich die heruntergeladenen Archive in PowerShell ein.
+
+```powershell
+$archives = (Get-ChildItem -File -Filter 'workshop-edits-*.zip').FullName
+agentlab edit-report @archives
+```
+
+Mit `python scripts/replay_edits.py` kann ich die archivierten Diffs zusätzlich mit Git prüfen und die Filteraufgabe aus dem [Feedback-Versuch](../feedback/README.md) nachspielen. Git arbeitet dabei in einem temporären Verzeichnis. Die abgegebenen JavaScript-Module laufen in Docker. Für diese Wiederholung brauche ich kein Modell.
+
+[Alle Versuche](../../README.md#versuche) · [Umgebung einrichten](../../docs/setup.md)

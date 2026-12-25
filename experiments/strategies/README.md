@@ -1,6 +1,6 @@
 # Was hat das Modell nach der Rückmeldung geändert?
 
-Für den Vergleich nehme ich die [sieben Aufgaben aus Phase 07](../phase-07/README.md). Diesmal interessiert mich vor allem der Unterschied zwischen dem ersten Entwurf und der Fassung, die das Modell am Ende abgibt. Denn wenn der erste Entwurf schon stimmt, kann ich den Erfolg schlecht der anschließenden Testausgabe zuschreiben.
+Für den Vergleich nehme ich die [sieben Übungen zur Suche](../workshop/README.md). Diesmal interessiert mich vor allem der Unterschied zwischen dem ersten Entwurf und der Fassung, die das Modell am Ende abgibt. Denn wenn der erste Entwurf schon stimmt, kann ich den Erfolg schlecht der anschließenden Testausgabe zuschreiben.
 
 ## Kann das kleine Modell mit den größeren mithalten?
 
@@ -68,7 +68,7 @@ Die Testausgabe zeigte die zwei überzähligen Listeneinträge. Sie sagte dem Mo
 
 ## Wie ich gemessen habe
 
-Im [GitHub-Lauf](https://github.com/werzingerma/agent-eval-lab/actions/runs/51486624189) mit [diesem Stand des Runners](https://github.com/werzingerma/agent-eval-lab/tree/3c93bf8abaed8a0f95b2b4d085ed64bac95a0fe3) hatte jede Kombination einen eigenen Linux-Runner. Das Modell lief dort lokal in Ollama, die Codeprüfung in separaten Docker-Containern. Wie in Phase 07 waren Temperatur 0, Seed 42 und maximal 1.536 Ausgabetokens pro Antwort eingestellt. Für die zusätzlichen Schritte habe ich das Zeitbudget pro Aufgabe für alle Varianten von 300 auf 600 Sekunden angehoben. Die direkte Variante lief deshalb ebenfalls neu.
+Im [GitHub-Lauf](https://github.com/werzingerma/agent-eval-lab/actions/runs/51486624189) mit [diesem Stand des Runners](https://github.com/werzingerma/agent-eval-lab/tree/3c93bf8abaed8a0f95b2b4d085ed64bac95a0fe3) hatte jede Kombination einen eigenen Linux-Runner. Das Modell lief dort lokal in Ollama, die Codeprüfung in separaten Docker-Containern. Wie im ersten Durchlauf waren Temperatur 0, Seed 42 und maximal 1.536 Ausgabetokens pro Antwort eingestellt. Für die zusätzlichen Schritte habe ich das Zeitbudget pro Aufgabe für alle Varianten von 300 auf 600 Sekunden angehoben. Die direkte Variante lief deshalb ebenfalls neu.
 
 Jede Kombination aus Modell, Strategie und Aufgabe kam einmal dran. Vor der Abgabe dürfen die Modelle nur das erste Beispiel aus der Aufgabenstellung ausprobieren. Bei `tools` kommen statische Prüfungen hinzu. Erst nach der letzten Modellantwort prüfe ich alle Fälle. Für die 101 vollständigen Abgaben habe ich die Dateien aus den Patches rekonstruiert und die Prüfsummen mit den Protokollen verglichen. Alle stimmten überein.
 
@@ -76,4 +76,40 @@ Viermal erreichte Qwen2.5-Coder 3B bei der Testaufgabe das Tokenlimit. Das zähl
 
 Mit nur einem Durchgang pro Kombination kann schon ein anderer erster Entwurf das Ergebnis verschieben. Und bei fünf der sieben Aufgaben gab es gar keine vollständige Lösung. Daraus würde ich keine allgemeine Rangliste für Coding-Modelle ableiten.
 
-Die [Einzeltabellen](comparison.md) zeigen die Veränderungen pro Aufgabe. In den [Messwerten](comparison.json) stehen auch die fehlerhaften Fälle, Prüfsummen, Beispielergebnisse, Neustarts und Tokenzahlen. Die [Anleitung im Hauptverzeichnis](../../README.md#phase-08--was-bringt-die-korrektur) beschreibt, wie ich den Vergleich wiederhole.
+Die [Einzeltabellen](comparison.md) zeigen die Veränderungen pro Aufgabe. In den [Messwerten](comparison.json) stehen auch die fehlerhaften Fälle, Prüfsummen, Beispielergebnisse, Neustarts und Tokenzahlen. Die [Anleitung unten](#selbst-ausprobieren) beschreibt, wie ich den Vergleich wiederhole.
+
+## Wie ich den Effekt der Korrektur prüfe
+
+Wenn ein Modell mit drei Versuchen mehr Aufgaben löst als mit einem, würde ich erst mal sagen, dass die Korrektur geholfen hat. Bei den [ersten sieben Übungen](../workshop/README.md) kamen aber schon beim Wiederholen desselben Prompts unterschiedliche Lösungen heraus. Vielleicht war der erste Entwurf beim zweiten Durchgang einfach besser.
+
+Deshalb merke ich mir jetzt den ersten vollständigen Entwurf pro Versuch. Erst wenn der Chat vorbei ist, lasse ich die ganze Testsuite auf die Abgabe und auf den ersten Entwurf los. Bei identischem Code reicht eine Auswertung. So kann ich zum Beispiel sehen, ob eine Korrektur zwar den öffentlichen Beispielfall repariert, aber einen anderen Test kaputt macht. Die zusätzliche Prüfung zählt nicht zur gemessenen Laufzeit.
+
+| Strategie | Vor dem ersten Entwurf | Danach |
+| --- | --- | --- |
+| `direct` | Aufgabe und alle Ausgangsdateien | Sofort abgeben |
+| `feedback` | Wie bei `direct` | Bei einem Fehler im öffentlichen Beispiel einmal korrigieren |
+| `iterate` | Wie bei `direct` | Bis zu drei Korrekturen am selben Beispiel |
+| `plan` | Erst ein bis drei Schritte aufschreiben | Wie bei `iterate` |
+| `tools` | Wie bei `direct` | Syntax und Exportnamen prüfen, dann das Beispiel ausführen. Bis zu drei Korrekturen, bei wiederholten Fehlern kann der Chat neu starten |
+
+Wenn das Beispiel passt, endet die Korrektur. Ein grünes Beispiel sagt also noch nichts darüber aus, ob der Rest funktioniert. Die Werkzeuge dürfen bei einem kaputten letzten Entwurf auf eine frühere, statisch gültige Fassung zurückgreifen. Die Dateiauswahl aus `inspect` entfällt, weil bei diesen Aufgaben alle Dateien schon offen sind.
+
+## Selbst ausprobieren
+
+[Python-Umgebung, Docker und Ollama einrichten](../../docs/setup.md#mit-einem-lokalen-modell)
+
+Im [Workflow](https://github.com/werzingerma/agent-eval-lab/actions/workflows/model.yml) startet `workshop-strategies` alle 15 Kombinationen aus drei Modellen und fünf Strategien. Jeder Job bearbeitet alle sieben Aufgaben. Lokal kann ich mit einem Modell anfangen.
+
+```sh
+agentlab compare --suite workshop --model qwen2.5-coder:1.5b --strategy direct --strategy feedback --strategy iterate --strategy plan --strategy tools --repeat 1 --agent-seconds 600
+```
+
+An `agentlab workshop-report` übergebe ich den erzeugten Vergleichsordner, mehrere einzelne Laufordner oder die heruntergeladenen ZIP-Archive. Der Befehl erzeugt einen neuen Ordner mit einer Tabelle und allen Einzelwerten. Für den Vergleich mit einer einzigen Korrekturrunde reichen diese zwei Archive aus demselben Lauf.
+
+```sh
+agentlab workshop-report workshop-strategies-coder-small-direct.zip workshop-strategies-coder-small-feedback.zip
+```
+
+Für den Bericht brauche ich pro Modell einmal `direct` und dieselben weiteren Strategien. Jede Aufgabe muss genau einmal vorkommen. Bei unterschiedlichen Modellständen unter demselben Namen, anderen Aufgaben, veränderten Tests oder abweichenden Budgets bricht die Auswertung ab.
+
+[Alle Versuche](../../README.md#versuche) · [Umgebung einrichten](../../docs/setup.md)

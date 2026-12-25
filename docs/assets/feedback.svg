@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="368" viewBox="0 0 900 368" role="img" aria-labelledby="chart-title chart-desc">
+  <title id="chart-title">Ein Entwurf, fünf verschiedene Rückmeldungen</title>
+  <desc id="chart-desc">Qwen2.5-Coder 3B löst beim Refactoring zuerst zwei von sieben Fällen. Nach je einer Korrektur sind es mit einer Fehlermeldung einer, mit Soll und Ist drei, mit zusätzlicher Regel drei, mit drei Beispielen sieben und mit einer Exportdiagnose sieben.</desc>
+  <style>
+    .feedback text { font: 19px "Segoe UI", "DejaVu Sans", sans-serif; fill: #f5f6f7 }
+    .feedback .meta { font: 15px "Consolas", "DejaVu Sans Mono", monospace; letter-spacing: 1px; fill: #afc1d2 }
+    .feedback .value { font: bold 20px "Consolas", "DejaVu Sans Mono", monospace }
+    .feedback .full { fill: #75e3bd }
+  </style>
+  <g class="feedback">
+    <rect width="900" height="368" rx="14" fill="#15222f"/>
+    <text class="meta" x="30" y="39">Qwen2.5-Coder 3B</text>
+    <text class="meta" x="305" y="39">RÜCKMELDUNG</text>
+    <text class="meta" x="627" y="39">BESTANDENE TESTS</text>
+    <path d="M30 60H870" stroke="#394a59"/>
+    <path d="M207 211H246 M284 103H262Q246 103 246 119V303Q246 319 262 319H284 M246 157H284 M246 211H284 M246 265H284" fill="none" stroke="#7692a6" stroke-width="2"/>
+    <g fill="#7692a6"><circle cx="284" cy="103" r="4"/><circle cx="284" cy="157" r="4"/><circle cx="284" cy="211" r="4"/><circle cx="284" cy="265" r="4"/><circle cx="284" cy="319" r="4"/></g>
+    <rect x="28" y="148" width="183" height="126" rx="9" stroke="#576878" fill="#203446"/>
+    <text x="119" y="184" text-anchor="middle">Erster Entwurf</text>
+    <text class="value" x="119" y="222" text-anchor="middle">2 / 7</text>
+    <path d="M52 247h135" stroke="#40576c" stroke-width="10" stroke-dasharray="15 5"/>
+    <path d="M52 247h35" stroke="#ffbf78" stroke-width="10" stroke-dasharray="15 5"/>
+    <g transform="translate(0 103)">
+      <text x="305" y="7">Nur „Test fehlgeschlagen“</text>
+      <path d="M628 0h170" stroke="#40576c" stroke-width="18" stroke-dasharray="20 5"/>
+      <path d="M628 0h20" stroke="#ffbf78" stroke-width="18" stroke-dasharray="20 5"/>
+      <text x="871" y="7" text-anchor="end" class="value">1/7</text>
+    </g>
+    <g transform="translate(0 157)">
+      <text x="305" y="7">Soll- und Istwert</text>
+      <path d="M628 0h170" stroke="#40576c" stroke-width="18" stroke-dasharray="20 5"/>
+      <path d="M628 0h70" stroke="#ffbf78" stroke-width="18" stroke-dasharray="20 5"/>
+      <text x="871" y="7" text-anchor="end" class="value">3/7</text>
+    </g>
+    <g transform="translate(0 211)">
+      <text x="305" y="7">Werte und passende Regel</text>
+      <path d="M628 0h170" stroke="#40576c" stroke-width="18" stroke-dasharray="20 5"/>
+      <path d="M628 0h70" stroke="#ffbf78" stroke-width="18" stroke-dasharray="20 5"/>
+      <text x="871" y="7" text-anchor="end" class="value">3/7</text>
+    </g>
+    <g transform="translate(0 265)">
+      <text x="305" y="7">Alle drei Beispiele</text>
+      <path d="M628 0h170" stroke="#40576c" stroke-width="18" stroke-dasharray="20 5"/>
+      <path d="M628 0h170" stroke="#75e3bd" stroke-width="18" stroke-dasharray="20 5"/>
+      <text x="871" y="7" text-anchor="end" class="value full">7/7</text>
+    </g>
+    <g transform="translate(0 319)">
+      <text x="305" y="7">Werte und fehlende Exporte</text>
+      <path d="M628 0h170" stroke="#40576c" stroke-width="18" stroke-dasharray="20 5"/>
+      <path d="M628 0h170" stroke="#75e3bd" stroke-width="18" stroke-dasharray="20 5"/>
+      <text x="871" y="7" text-anchor="end" class="value full">7/7</text>
+    </g>
+  </g>
+</svg>
