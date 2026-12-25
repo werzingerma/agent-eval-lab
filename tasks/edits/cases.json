@@ -1,0 +1,74 @@
+{
+  "pageCount": {
+    "file": "src/links.js",
+    "rule": "Report the number of pages, including zero for no results. Page size is a positive integer.",
+    "original": "Math.ceil(total / size)",
+    "bug": "Math.floor(total / size) + 1",
+    "public": [[20,10],2],
+    "hidden": [
+      [[0,5],0],
+      [[6,3],2],
+      [[21,10],3]
+    ]
+  },
+  "encodeTags": {
+    "file": "src/links.js",
+    "rule": "Encode every tag in order as a repeated tag key using URLSearchParams, without a question mark. Spaces become +.",
+    "original": "return new URLSearchParams(tags.map(tag => [\"tag\", tag])).toString()",
+    "bug": "return tags.map(tag => \"tag=\" + encodeURIComponent(tag)).join(\"&\")",
+    "public": [[["x y","a,b"]],"tag=x+y&tag=a%2Cb"],
+    "hidden": [
+      [[["AI","C++"]],"tag=AI&tag=C%2B%2B"],
+      [[["a b",""]],"tag=a+b&tag="],
+      [[[]],""]
+    ]
+  },
+  "slug": {
+    "file": "src/links.js",
+    "rule": "Trim outer whitespace, lowercase and replace each individual space with one hyphen. Keep consecutive spaces distinct.",
+    "original": "replaceAll(\" \", \"-\")",
+    "bug": "replace(/ +/g, \"-\")",
+    "public": [[" A  B "],"a--b"],
+    "hidden": [
+      [["C   D"],"c---d"],
+      [[" ML "],"ml"],
+      [["Über mich"],"über-mich"]
+    ]
+  },
+  "decodeTags": {
+    "file": "src/search.js",
+    "rule": "Decode all tag values in original order. Ignore other query keys. Preserve duplicates and empty values.",
+    "original": "new URLSearchParams(query).getAll(\"tag\")",
+    "bug": "[...new Set(new URLSearchParams(query).getAll(\"tag\"))]",
+    "public": [["tag=X&lang=en&tag=X"],["X","X"]],
+    "hidden": [
+      [["tag=&tag="],["",""]],
+      [["tag=C%2B%2B&tag=a+b"],["C++","a b"]],
+      [["q=x"],[]]
+    ]
+  },
+  "uniqueTags": {
+    "file": "src/search.js",
+    "rule": "Trim each tag, skip blanks and deduplicate case-insensitively. Preserve the first spelling and order.",
+    "original": "if (!tags.has(key)) tags.set(key, tag)",
+    "bug": "tags.set(key, tag)",
+    "public": [[[" AI ","ai","Java"]],["AI","Java"]],
+    "hidden": [
+      [[["Öl","ÖL"," Go "]],["Öl","Go"]],
+      [[[" ","Z","A"]],["Z","A"]],
+      [[["T","t","T"]],["T"]]
+    ]
+  },
+  "lookup": {
+    "file": "src/search.js",
+    "rule": "For each numeric ID return its title or null. Preserve the requested order. For duplicate rows the first title wins.",
+    "original": "if (!index.has(row.id)) index.set(row.id, row.title)",
+    "bug": "index.set(row.id, row.title)",
+    "public": [[[{"id":7,"title":"Red"},{"id":7,"title":"Blue"}],[7]],["Red"]],
+    "hidden": [
+      [[[{"id":1,"title":"A"},{"id":1,"title":"B"}],[2,1,1]],[null,"A","A"]],
+      [[[],[9]],[null]],
+      [[[{"id":2,"title":""}],[2]],[""]]
+    ]
+  }
+}

@@ -13,6 +13,7 @@ from rich.table import Table
 
 from .benchmark import compare
 from .coding import Strategy
+from .edits import load_edits, run_edits
 from .feedback import run_lab
 from .feedback_report import collect, save_comparison
 from .ollama import OPTIONS, Ollama
@@ -57,6 +58,36 @@ def show(task_id: str):
             typer.echo(task.prompt)
             return
     raise typer.BadParameter(f"Unbekannte Aufgabe: {task_id}")
+
+
+@app.command("edit-lab")
+def edit_lab(
+    model: Annotated[str, typer.Option(help="Lokales Ollama-Modell")],
+    task: Annotated[str | None, typer.Option(help="Nur diese Funktion reparieren")] = None,
+    seconds: Annotated[int, typer.Option(min=1, max=1800)] = 600,
+):
+    """Fünf Bearbeitungsstrategien mit denselben Dateien in Docker vergleichen."""
+    root = Path.cwd()
+    output = root / "runs" / ("edits-" + uuid4().hex[:8])
+    try:
+        catalog, _ = load_edits(root)
+        if task is not None and task not in catalog:
+            raise ValueError("Erlaubte Funktionen: " + ", ".join(catalog))
+        backend = Backend(root, Runtime.DOCKER, resolve_image())
+        run_edits(
+            backend, Ollama.connect(model, seconds), [task] if task else list(catalog), output
+        )
+    except (
+        OSError,
+        ValueError,
+        TypeError,
+        KeyError,
+        RuntimeError,
+        subprocess.SubprocessError,
+    ) as exc:
+        typer.echo(f"Bearbeitungsvergleich fehlgeschlagen: {exc}", err=True)
+        raise typer.Exit(2) from exc
+    typer.echo(f"Ergebnis: {output / 'edits.json'}")
 
 
 @app.command("feedback-lab")

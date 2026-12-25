@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 
 const payload = JSON.parse(readFileSync(0, 'utf8'))
-if (!['agent', 'preview', 'evaluate', 'diagnose'].includes(payload.stage)) throw Error('Unknown stage')
+if (!['agent', 'preview', 'evaluate', 'diagnose', 'splice'].includes(payload.stage)) throw Error('Unknown stage')
 mkdirSync('src')
 mkdirSync('data')
 for (const [path, content] of Object.entries(payload.files)) {
@@ -51,6 +51,10 @@ function runCases(engine, empty, keywordSearch, completeEmpty) {
 }
 
 async function run() {
+  if (payload.exercise === 'edits') {
+    const { edits } = await import('./edits.mjs')
+    return edits(payload)
+  }
   if (payload.exercise) {
     const { workshop } = await import('./workshop.mjs')
     return workshop(payload)
