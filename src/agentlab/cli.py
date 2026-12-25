@@ -13,6 +13,7 @@ from rich.table import Table
 
 from .benchmark import compare
 from .coding import Strategy
+from .edit_report import compare_edits, save_edits
 from .edits import load_edits, run_edits
 from .feedback import run_lab
 from .feedback_report import collect, save_comparison
@@ -88,6 +89,23 @@ def edit_lab(
         typer.echo(f"Bearbeitungsvergleich fehlgeschlagen: {exc}", err=True)
         raise typer.Exit(2) from exc
     typer.echo(f"Ergebnis: {output / 'edits.json'}")
+
+
+@app.command("edit-report")
+def edit_report(
+    sources: Annotated[
+        list[Path], typer.Argument(exists=True, help="Laufordner oder Workflow-Archive")
+    ],
+    output: Annotated[Path | None, typer.Option(help="Neuer Ausgabeordner")] = None,
+):
+    """Reparaturen und Regressionen pro Bearbeitungsstrategie auswerten."""
+    destination = output or Path("runs") / ("edit-report-" + uuid4().hex[:8])
+    try:
+        save_edits(destination, compare_edits(sources, Path.cwd()))
+    except (OSError, ValueError, TypeError, KeyError, BadZipFile) as exc:
+        typer.echo(f"Auswertung fehlgeschlagen: {exc}", err=True)
+        raise typer.Exit(2) from exc
+    typer.echo(f"Vergleich: {destination / 'comparison.md'}")
 
 
 @app.command("feedback-lab")

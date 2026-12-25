@@ -1,0 +1,1673 @@
+{
+  "settings": {
+    "suite": "05633e31f1d1287d6f91beee25469260d0b75685fe79e92be73d6318920078d9",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 1536
+    },
+    "seconds": 600
+  },
+  "models": {
+    "qwen2.5-coder:3b": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+    "qwen2.5-coder:1.5b": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+    "qwen2.5:3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+  },
+  "summary": {
+    "full": {
+      "attempts": 18,
+      "solved": 1,
+      "rejected": 0,
+      "restored": 0,
+      "regressions": 0,
+      "broken_cases": 0,
+      "hidden_broken": 0,
+      "unchanged": 11,
+      "states": {
+        "applied": 18
+      },
+      "output_tokens": 4074
+    },
+    "function": {
+      "attempts": 18,
+      "solved": 1,
+      "rejected": 0,
+      "restored": 0,
+      "regressions": 0,
+      "broken_cases": 0,
+      "hidden_broken": 0,
+      "unchanged": 16,
+      "states": {
+        "applied": 18
+      },
+      "output_tokens": 675
+    },
+    "diff": {
+      "attempts": 18,
+      "solved": 1,
+      "rejected": 17,
+      "restored": 0,
+      "regressions": 0,
+      "broken_cases": 0,
+      "hidden_broken": 0,
+      "unchanged": 0,
+      "states": {
+        "applied": 1,
+        "counts": 6,
+        "line": 8,
+        "context": 2,
+        "limit": 1
+      },
+      "output_tokens": 4093
+    },
+    "file": {
+      "attempts": 18,
+      "solved": 1,
+      "rejected": 0,
+      "restored": 0,
+      "regressions": 0,
+      "broken_cases": 0,
+      "hidden_broken": 0,
+      "unchanged": 11,
+      "states": {
+        "applied": 18
+      },
+      "output_tokens": 2289
+    },
+    "rollback": {
+      "attempts": 18,
+      "solved": 1,
+      "rejected": 0,
+      "restored": 0,
+      "regressions": 0,
+      "broken_cases": 0,
+      "hidden_broken": 0,
+      "unchanged": 11,
+      "states": {
+        "applied": 18
+      },
+      "output_tokens": 4074
+    }
+  },
+  "rows": [
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "image": "sha256:e01d53a98c9f4a55217a01870431afe8cc67af2985384ec74395badd895338b8",
+      "task": "pageCount",
+      "prompt": "987d6b6fa0139b124386fa33bcb4d7b2cf0ae185acbf814cb8c30e1f6b2eb872",
+      "start": "743dc0ba2ebab7f966958a10ee1a58fb0d02d6636cad8c83f8d4ff41c1582983",
+      "failed": {
+        "743dc0ba2ebab7f966958a10ee1a58fb0d02d6636cad8c83f8d4ff41c1582983": [
+          "pageCount/public/0",
+          "pageCount/hidden/0",
+          "pageCount/hidden/1"
+        ],
+        "11fe24d7ee0288960e8bda730e305b1b150392130052fc43f976405737fd6f80": []
+      },
+      "methods": {
+        "file": {
+          "state": "applied",
+          "draft": "743dc0ba2ebab7f966958a10ee1a58fb0d02d6636cad8c83f8d4ff41c1582983",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "full": {
+          "state": "applied",
+          "draft": "743dc0ba2ebab7f966958a10ee1a58fb0d02d6636cad8c83f8d4ff41c1582983",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "function": {
+          "state": "applied",
+          "draft": "743dc0ba2ebab7f966958a10ee1a58fb0d02d6636cad8c83f8d4ff41c1582983",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "diff": {
+          "state": "applied",
+          "draft": "11fe24d7ee0288960e8bda730e305b1b150392130052fc43f976405737fd6f80",
+          "solved": true,
+          "fixed": [
+            "pageCount/hidden/0",
+            "pageCount/hidden/1",
+            "pageCount/public/0"
+          ],
+          "broken": [],
+          "changed": [
+            "src/links.js"
+          ]
+        },
+        "rollback": {
+          "state": "applied",
+          "draft": "743dc0ba2ebab7f966958a10ee1a58fb0d02d6636cad8c83f8d4ff41c1582983",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        }
+      },
+      "usage": {
+        "target": [
+          {
+            "prompt_eval_count": 324,
+            "eval_count": 69
+          }
+        ],
+        "companion": [
+          {
+            "prompt_eval_count": 419,
+            "eval_count": 136
+          }
+        ],
+        "function": [
+          {
+            "prompt_eval_count": 322,
+            "eval_count": 26
+          }
+        ],
+        "diff": [
+          {
+            "prompt_eval_count": 371,
+            "eval_count": 67
+          }
+        ]
+      },
+      "elapsed_ms": 23901
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "image": "sha256:59fa6538ca4fa39db4f5f8d291091911fa9aced381167da667a19975b174167b",
+      "task": "encodeTags",
+      "prompt": "37c4043685e740b29c51da1db3cb588895cda5bdd64c62b72a24ee5d4b6ae0fb",
+      "start": "b1febed9537a33f3b1d4f033a6d6d833caee93b1624a7896281862e215680a06",
+      "failed": {
+        "b1febed9537a33f3b1d4f033a6d6d833caee93b1624a7896281862e215680a06": [
+          "encodeTags/public/0",
+          "encodeTags/hidden/1"
+        ]
+      },
+      "methods": {
+        "file": {
+          "state": "applied",
+          "draft": "b1febed9537a33f3b1d4f033a6d6d833caee93b1624a7896281862e215680a06",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "full": {
+          "state": "applied",
+          "draft": "b1febed9537a33f3b1d4f033a6d6d833caee93b1624a7896281862e215680a06",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "function": {
+          "state": "applied",
+          "draft": "b1febed9537a33f3b1d4f033a6d6d833caee93b1624a7896281862e215680a06",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "diff": {
+          "state": "counts",
+          "draft": null,
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "rollback": {
+          "state": "applied",
+          "draft": "b1febed9537a33f3b1d4f033a6d6d833caee93b1624a7896281862e215680a06",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        }
+      },
+      "usage": {
+        "target": [
+          {
+            "prompt_eval_count": 334,
+            "eval_count": 65
+          }
+        ],
+        "companion": [
+          {
+            "prompt_eval_count": 425,
+            "eval_count": 136
+          }
+        ],
+        "function": [
+          {
+            "prompt_eval_count": 333,
+            "eval_count": 29
+          }
+        ],
+        "diff": [
+          {
+            "prompt_eval_count": 381,
+            "eval_count": 103
+          }
+        ]
+      },
+      "elapsed_ms": 26545
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "image": "sha256:2666cfd61d57b81c4d3d21030581f1afb66dddf203e405074a887fb9b794350c",
+      "task": "slug",
+      "prompt": "24d7a7d82c2a260e809ae1dff61f7e9b17010695370b7bb37a911047af622450",
+      "start": "0d4f64700134f96811c1f184712e8599202fd339961588fe0585bad0bca5a032",
+      "failed": {
+        "0d4f64700134f96811c1f184712e8599202fd339961588fe0585bad0bca5a032": [
+          "slug/public/0",
+          "slug/hidden/0"
+        ],
+        "6d34abf8c51381bbecc6e74ed970b4ef6ed431a6b5f3e2c0db1e5b69242ace3f": [
+          "slug/public/0",
+          "slug/hidden/0"
+        ]
+      },
+      "methods": {
+        "file": {
+          "state": "applied",
+          "draft": "6d34abf8c51381bbecc6e74ed970b4ef6ed431a6b5f3e2c0db1e5b69242ace3f",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": [
+            "src/links.js"
+          ]
+        },
+        "full": {
+          "state": "applied",
+          "draft": "6d34abf8c51381bbecc6e74ed970b4ef6ed431a6b5f3e2c0db1e5b69242ace3f",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": [
+            "src/links.js"
+          ]
+        },
+        "function": {
+          "state": "applied",
+          "draft": "0d4f64700134f96811c1f184712e8599202fd339961588fe0585bad0bca5a032",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "diff": {
+          "state": "line",
+          "draft": null,
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "rollback": {
+          "state": "applied",
+          "draft": "6d34abf8c51381bbecc6e74ed970b4ef6ed431a6b5f3e2c0db1e5b69242ace3f",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": [
+            "src/links.js"
+          ]
+        }
+      },
+      "usage": {
+        "target": [
+          {
+            "prompt_eval_count": 323,
+            "eval_count": 203
+          }
+        ],
+        "companion": [
+          {
+            "prompt_eval_count": 552,
+            "eval_count": 136
+          }
+        ],
+        "function": [
+          {
+            "prompt_eval_count": 321,
+            "eval_count": 27
+          }
+        ],
+        "diff": [
+          {
+            "prompt_eval_count": 370,
+            "eval_count": 106
+          }
+        ]
+      },
+      "elapsed_ms": 22336
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "image": "sha256:6f2d911f0d49dfce1499661127f70cb502ee51736c4ab9846007d4a8d30b4a63",
+      "task": "decodeTags",
+      "prompt": "1ae9ef7c16ba5773524f97c7e3da97cb6c11ea2c6feceff54517ec6f073e8038",
+      "start": "41dd625b61458aa6007820ce14b447782d4f4d4ed787b1a11202a2acf510f164",
+      "failed": {
+        "41dd625b61458aa6007820ce14b447782d4f4d4ed787b1a11202a2acf510f164": [
+          "decodeTags/public/0",
+          "decodeTags/hidden/0"
+        ]
+      },
+      "methods": {
+        "file": {
+          "state": "applied",
+          "draft": "41dd625b61458aa6007820ce14b447782d4f4d4ed787b1a11202a2acf510f164",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "full": {
+          "state": "applied",
+          "draft": "41dd625b61458aa6007820ce14b447782d4f4d4ed787b1a11202a2acf510f164",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "function": {
+          "state": "applied",
+          "draft": "41dd625b61458aa6007820ce14b447782d4f4d4ed787b1a11202a2acf510f164",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "diff": {
+          "state": "counts",
+          "draft": null,
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "rollback": {
+          "state": "applied",
+          "draft": "41dd625b61458aa6007820ce14b447782d4f4d4ed787b1a11202a2acf510f164",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        }
+      },
+      "usage": {
+        "target": [
+          {
+            "prompt_eval_count": 329,
+            "eval_count": 144
+          }
+        ],
+        "companion": [
+          {
+            "prompt_eval_count": 500,
+            "eval_count": 61
+          }
+        ],
+        "function": [
+          {
+            "prompt_eval_count": 329,
+            "eval_count": 28
+          }
+        ],
+        "diff": [
+          {
+            "prompt_eval_count": 374,
+            "eval_count": 185
+          }
+        ]
+      },
+      "elapsed_ms": 30793
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "image": "sha256:bd751ae6b709d576506ef7b5e7d8c5a8a1a8148fa1f37c36b29230b317173113",
+      "task": "uniqueTags",
+      "prompt": "684147f3ddd037bff099106f0ee0ac8ec656c939be7d3c991c043af76e69edd4",
+      "start": "ef32daee4949785937461f3a11492eb25483d78e321e4fdb9c5014073d85dcb7",
+      "failed": {
+        "ef32daee4949785937461f3a11492eb25483d78e321e4fdb9c5014073d85dcb7": [
+          "uniqueTags/public/0",
+          "uniqueTags/hidden/0"
+        ],
+        "f18cf728a8076a449dbc1531a6557a0ca10b451095cab48bfc497e9a5adfee00": [
+          "uniqueTags/public/0",
+          "uniqueTags/hidden/0"
+        ]
+      },
+      "methods": {
+        "file": {
+          "state": "applied",
+          "draft": "f18cf728a8076a449dbc1531a6557a0ca10b451095cab48bfc497e9a5adfee00",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": [
+            "src/search.js"
+          ]
+        },
+        "full": {
+          "state": "applied",
+          "draft": "f18cf728a8076a449dbc1531a6557a0ca10b451095cab48bfc497e9a5adfee00",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": [
+            "src/search.js"
+          ]
+        },
+        "function": {
+          "state": "applied",
+          "draft": "ef32daee4949785937461f3a11492eb25483d78e321e4fdb9c5014073d85dcb7",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "diff": {
+          "state": "line",
+          "draft": null,
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "rollback": {
+          "state": "applied",
+          "draft": "f18cf728a8076a449dbc1531a6557a0ca10b451095cab48bfc497e9a5adfee00",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": [
+            "src/search.js"
+          ]
+        }
+      },
+      "usage": {
+        "target": [
+          {
+            "prompt_eval_count": 321,
+            "eval_count": 194
+          }
+        ],
+        "companion": [
+          {
+            "prompt_eval_count": 542,
+            "eval_count": 61
+          }
+        ],
+        "function": [
+          {
+            "prompt_eval_count": 321,
+            "eval_count": 59
+          }
+        ],
+        "diff": [
+          {
+            "prompt_eval_count": 366,
+            "eval_count": 215
+          }
+        ]
+      },
+      "elapsed_ms": 37575
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "image": "sha256:d77a1fcbf9b473a8cdab977d265d7cbe3f8c4ccdc93bc0144cdc3351ae2fc01b",
+      "task": "lookup",
+      "prompt": "2a0c2ea1c84a98e616043b09769e52a9c32816ecc713bf69758aae8f4ce6bf63",
+      "start": "e74d0b6c110d568a131883abfe21bf51397fedc5a273047196ad1ac4c3442b3b",
+      "failed": {
+        "e74d0b6c110d568a131883abfe21bf51397fedc5a273047196ad1ac4c3442b3b": [
+          "lookup/public/0",
+          "lookup/hidden/0"
+        ]
+      },
+      "methods": {
+        "file": {
+          "state": "applied",
+          "draft": "e74d0b6c110d568a131883abfe21bf51397fedc5a273047196ad1ac4c3442b3b",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "full": {
+          "state": "applied",
+          "draft": "e74d0b6c110d568a131883abfe21bf51397fedc5a273047196ad1ac4c3442b3b",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "function": {
+          "state": "applied",
+          "draft": "e74d0b6c110d568a131883abfe21bf51397fedc5a273047196ad1ac4c3442b3b",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "diff": {
+          "state": "line",
+          "draft": null,
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "rollback": {
+          "state": "applied",
+          "draft": "e74d0b6c110d568a131883abfe21bf51397fedc5a273047196ad1ac4c3442b3b",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        }
+      },
+      "usage": {
+        "target": [
+          {
+            "prompt_eval_count": 336,
+            "eval_count": 133
+          }
+        ],
+        "companion": [
+          {
+            "prompt_eval_count": 496,
+            "eval_count": 61
+          }
+        ],
+        "function": [
+          {
+            "prompt_eval_count": 335,
+            "eval_count": 54
+          }
+        ],
+        "diff": [
+          {
+            "prompt_eval_count": 381,
+            "eval_count": 171
+          }
+        ]
+      },
+      "elapsed_ms": 29267
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "image": "sha256:b2dd164dc646fe63051087c9909e3c1bda5e8ec64fcd24b9f71ac26373487be3",
+      "task": "pageCount",
+      "prompt": "987d6b6fa0139b124386fa33bcb4d7b2cf0ae185acbf814cb8c30e1f6b2eb872",
+      "start": "743dc0ba2ebab7f966958a10ee1a58fb0d02d6636cad8c83f8d4ff41c1582983",
+      "failed": {
+        "743dc0ba2ebab7f966958a10ee1a58fb0d02d6636cad8c83f8d4ff41c1582983": [
+          "pageCount/public/0",
+          "pageCount/hidden/0",
+          "pageCount/hidden/1"
+        ],
+        "11fe24d7ee0288960e8bda730e305b1b150392130052fc43f976405737fd6f80": [],
+        "a6c570e1c0add5e3a0202e24f7723bdc9464a83d617c1aa6c0805641cca0b2e3": []
+      },
+      "methods": {
+        "file": {
+          "state": "applied",
+          "draft": "11fe24d7ee0288960e8bda730e305b1b150392130052fc43f976405737fd6f80",
+          "solved": true,
+          "fixed": [
+            "pageCount/hidden/0",
+            "pageCount/hidden/1",
+            "pageCount/public/0"
+          ],
+          "broken": [],
+          "changed": [
+            "src/links.js"
+          ]
+        },
+        "full": {
+          "state": "applied",
+          "draft": "11fe24d7ee0288960e8bda730e305b1b150392130052fc43f976405737fd6f80",
+          "solved": true,
+          "fixed": [
+            "pageCount/hidden/0",
+            "pageCount/hidden/1",
+            "pageCount/public/0"
+          ],
+          "broken": [],
+          "changed": [
+            "src/links.js"
+          ]
+        },
+        "function": {
+          "state": "applied",
+          "draft": "a6c570e1c0add5e3a0202e24f7723bdc9464a83d617c1aa6c0805641cca0b2e3",
+          "solved": true,
+          "fixed": [
+            "pageCount/hidden/0",
+            "pageCount/hidden/1",
+            "pageCount/public/0"
+          ],
+          "broken": [],
+          "changed": [
+            "src/links.js"
+          ]
+        },
+        "diff": {
+          "state": "context",
+          "draft": null,
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "rollback": {
+          "state": "applied",
+          "draft": "11fe24d7ee0288960e8bda730e305b1b150392130052fc43f976405737fd6f80",
+          "solved": true,
+          "fixed": [
+            "pageCount/hidden/0",
+            "pageCount/hidden/1",
+            "pageCount/public/0"
+          ],
+          "broken": [],
+          "changed": [
+            "src/links.js"
+          ]
+        }
+      },
+      "usage": {
+        "target": [
+          {
+            "prompt_eval_count": 324,
+            "eval_count": 65
+          }
+        ],
+        "companion": [
+          {
+            "prompt_eval_count": 415,
+            "eval_count": 136
+          }
+        ],
+        "function": [
+          {
+            "prompt_eval_count": 322,
+            "eval_count": 37
+          }
+        ],
+        "diff": [
+          {
+            "prompt_eval_count": 371,
+            "eval_count": 77
+          }
+        ]
+      },
+      "elapsed_ms": 29738
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "image": "sha256:1c53f7a065e878377b609851cec41a3606ad9edcd4c10ea294fd5c4365ed50b6",
+      "task": "encodeTags",
+      "prompt": "37c4043685e740b29c51da1db3cb588895cda5bdd64c62b72a24ee5d4b6ae0fb",
+      "start": "b1febed9537a33f3b1d4f033a6d6d833caee93b1624a7896281862e215680a06",
+      "failed": {
+        "b1febed9537a33f3b1d4f033a6d6d833caee93b1624a7896281862e215680a06": [
+          "encodeTags/public/0",
+          "encodeTags/hidden/1"
+        ]
+      },
+      "methods": {
+        "file": {
+          "state": "applied",
+          "draft": "b1febed9537a33f3b1d4f033a6d6d833caee93b1624a7896281862e215680a06",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "full": {
+          "state": "applied",
+          "draft": "b1febed9537a33f3b1d4f033a6d6d833caee93b1624a7896281862e215680a06",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "function": {
+          "state": "applied",
+          "draft": "b1febed9537a33f3b1d4f033a6d6d833caee93b1624a7896281862e215680a06",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "diff": {
+          "state": "line",
+          "draft": null,
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "rollback": {
+          "state": "applied",
+          "draft": "b1febed9537a33f3b1d4f033a6d6d833caee93b1624a7896281862e215680a06",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        }
+      },
+      "usage": {
+        "target": [
+          {
+            "prompt_eval_count": 334,
+            "eval_count": 65
+          }
+        ],
+        "companion": [
+          {
+            "prompt_eval_count": 425,
+            "eval_count": 136
+          }
+        ],
+        "function": [
+          {
+            "prompt_eval_count": 333,
+            "eval_count": 29
+          }
+        ],
+        "diff": [
+          {
+            "prompt_eval_count": 381,
+            "eval_count": 124
+          }
+        ]
+      },
+      "elapsed_ms": 44577
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "image": "sha256:e4dae71fa74517e3ba3832fe19415d87c25ee8c919c3a9e0c1a324ebb530cc24",
+      "task": "slug",
+      "prompt": "24d7a7d82c2a260e809ae1dff61f7e9b17010695370b7bb37a911047af622450",
+      "start": "0d4f64700134f96811c1f184712e8599202fd339961588fe0585bad0bca5a032",
+      "failed": {
+        "0d4f64700134f96811c1f184712e8599202fd339961588fe0585bad0bca5a032": [
+          "slug/public/0",
+          "slug/hidden/0"
+        ]
+      },
+      "methods": {
+        "file": {
+          "state": "applied",
+          "draft": "0d4f64700134f96811c1f184712e8599202fd339961588fe0585bad0bca5a032",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "full": {
+          "state": "applied",
+          "draft": "0d4f64700134f96811c1f184712e8599202fd339961588fe0585bad0bca5a032",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "function": {
+          "state": "applied",
+          "draft": "0d4f64700134f96811c1f184712e8599202fd339961588fe0585bad0bca5a032",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "diff": {
+          "state": "line",
+          "draft": null,
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "rollback": {
+          "state": "applied",
+          "draft": "0d4f64700134f96811c1f184712e8599202fd339961588fe0585bad0bca5a032",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        }
+      },
+      "usage": {
+        "target": [
+          {
+            "prompt_eval_count": 323,
+            "eval_count": 68
+          }
+        ],
+        "companion": [
+          {
+            "prompt_eval_count": 417,
+            "eval_count": 136
+          }
+        ],
+        "function": [
+          {
+            "prompt_eval_count": 321,
+            "eval_count": 27
+          }
+        ],
+        "diff": [
+          {
+            "prompt_eval_count": 370,
+            "eval_count": 148
+          }
+        ]
+      },
+      "elapsed_ms": 38628
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "image": "sha256:fb78e5fc42cacdb8ce04afa6ff440c794c54bde4405c4d3ab42e401e7e4253e4",
+      "task": "decodeTags",
+      "prompt": "1ae9ef7c16ba5773524f97c7e3da97cb6c11ea2c6feceff54517ec6f073e8038",
+      "start": "41dd625b61458aa6007820ce14b447782d4f4d4ed787b1a11202a2acf510f164",
+      "failed": {
+        "41dd625b61458aa6007820ce14b447782d4f4d4ed787b1a11202a2acf510f164": [
+          "decodeTags/public/0",
+          "decodeTags/hidden/0"
+        ],
+        "a8c9a9bcd30579984948772c6f625d92cd4782b26e012879e13c5911939a9477": [
+          "decodeTags/public/0",
+          "decodeTags/hidden/0"
+        ]
+      },
+      "methods": {
+        "file": {
+          "state": "applied",
+          "draft": "a8c9a9bcd30579984948772c6f625d92cd4782b26e012879e13c5911939a9477",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": [
+            "src/search.js"
+          ]
+        },
+        "full": {
+          "state": "applied",
+          "draft": "a8c9a9bcd30579984948772c6f625d92cd4782b26e012879e13c5911939a9477",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": [
+            "src/search.js"
+          ]
+        },
+        "function": {
+          "state": "applied",
+          "draft": "41dd625b61458aa6007820ce14b447782d4f4d4ed787b1a11202a2acf510f164",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "diff": {
+          "state": "line",
+          "draft": null,
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "rollback": {
+          "state": "applied",
+          "draft": "a8c9a9bcd30579984948772c6f625d92cd4782b26e012879e13c5911939a9477",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": [
+            "src/search.js"
+          ]
+        }
+      },
+      "usage": {
+        "target": [
+          {
+            "prompt_eval_count": 329,
+            "eval_count": 204
+          }
+        ],
+        "companion": [
+          {
+            "prompt_eval_count": 560,
+            "eval_count": 61
+          }
+        ],
+        "function": [
+          {
+            "prompt_eval_count": 329,
+            "eval_count": 28
+          }
+        ],
+        "diff": [
+          {
+            "prompt_eval_count": 374,
+            "eval_count": 191
+          }
+        ]
+      },
+      "elapsed_ms": 69824
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "image": "sha256:7e78f2ba85108d954215d6fef01c1d41112c3db87afc9b7a3b4543f93fe9181f",
+      "task": "uniqueTags",
+      "prompt": "684147f3ddd037bff099106f0ee0ac8ec656c939be7d3c991c043af76e69edd4",
+      "start": "ef32daee4949785937461f3a11492eb25483d78e321e4fdb9c5014073d85dcb7",
+      "failed": {
+        "ef32daee4949785937461f3a11492eb25483d78e321e4fdb9c5014073d85dcb7": [
+          "uniqueTags/public/0",
+          "uniqueTags/hidden/0"
+        ],
+        "f18cf728a8076a449dbc1531a6557a0ca10b451095cab48bfc497e9a5adfee00": [
+          "uniqueTags/public/0",
+          "uniqueTags/hidden/0"
+        ]
+      },
+      "methods": {
+        "file": {
+          "state": "applied",
+          "draft": "f18cf728a8076a449dbc1531a6557a0ca10b451095cab48bfc497e9a5adfee00",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": [
+            "src/search.js"
+          ]
+        },
+        "full": {
+          "state": "applied",
+          "draft": "f18cf728a8076a449dbc1531a6557a0ca10b451095cab48bfc497e9a5adfee00",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": [
+            "src/search.js"
+          ]
+        },
+        "function": {
+          "state": "applied",
+          "draft": "ef32daee4949785937461f3a11492eb25483d78e321e4fdb9c5014073d85dcb7",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "diff": {
+          "state": "line",
+          "draft": null,
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "rollback": {
+          "state": "applied",
+          "draft": "f18cf728a8076a449dbc1531a6557a0ca10b451095cab48bfc497e9a5adfee00",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": [
+            "src/search.js"
+          ]
+        }
+      },
+      "usage": {
+        "target": [
+          {
+            "prompt_eval_count": 321,
+            "eval_count": 194
+          }
+        ],
+        "companion": [
+          {
+            "prompt_eval_count": 542,
+            "eval_count": 61
+          }
+        ],
+        "function": [
+          {
+            "prompt_eval_count": 321,
+            "eval_count": 59
+          }
+        ],
+        "diff": [
+          {
+            "prompt_eval_count": 366,
+            "eval_count": 217
+          }
+        ]
+      },
+      "elapsed_ms": 51389
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "image": "sha256:ade5a5b36eb8e63a73403392e39d0519f3f045c6576f57aa851954cf3659edf1",
+      "task": "lookup",
+      "prompt": "2a0c2ea1c84a98e616043b09769e52a9c32816ecc713bf69758aae8f4ce6bf63",
+      "start": "e74d0b6c110d568a131883abfe21bf51397fedc5a273047196ad1ac4c3442b3b",
+      "failed": {
+        "e74d0b6c110d568a131883abfe21bf51397fedc5a273047196ad1ac4c3442b3b": [
+          "lookup/public/0",
+          "lookup/hidden/0"
+        ]
+      },
+      "methods": {
+        "file": {
+          "state": "applied",
+          "draft": "e74d0b6c110d568a131883abfe21bf51397fedc5a273047196ad1ac4c3442b3b",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "full": {
+          "state": "applied",
+          "draft": "e74d0b6c110d568a131883abfe21bf51397fedc5a273047196ad1ac4c3442b3b",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "function": {
+          "state": "applied",
+          "draft": "e74d0b6c110d568a131883abfe21bf51397fedc5a273047196ad1ac4c3442b3b",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "diff": {
+          "state": "line",
+          "draft": null,
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "rollback": {
+          "state": "applied",
+          "draft": "e74d0b6c110d568a131883abfe21bf51397fedc5a273047196ad1ac4c3442b3b",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        }
+      },
+      "usage": {
+        "target": [
+          {
+            "prompt_eval_count": 336,
+            "eval_count": 133
+          }
+        ],
+        "companion": [
+          {
+            "prompt_eval_count": 496,
+            "eval_count": 61
+          }
+        ],
+        "function": [
+          {
+            "prompt_eval_count": 335,
+            "eval_count": 54
+          }
+        ],
+        "diff": [
+          {
+            "prompt_eval_count": 381,
+            "eval_count": 232
+          }
+        ]
+      },
+      "elapsed_ms": 64676
+    },
+    {
+      "model": "qwen2.5:3b",
+      "image": "sha256:59857bf55a3d4376a24ad739328f7252bfdac731c9578b55d45213cc76a4159a",
+      "task": "pageCount",
+      "prompt": "987d6b6fa0139b124386fa33bcb4d7b2cf0ae185acbf814cb8c30e1f6b2eb872",
+      "start": "743dc0ba2ebab7f966958a10ee1a58fb0d02d6636cad8c83f8d4ff41c1582983",
+      "failed": {
+        "743dc0ba2ebab7f966958a10ee1a58fb0d02d6636cad8c83f8d4ff41c1582983": [
+          "pageCount/public/0",
+          "pageCount/hidden/0",
+          "pageCount/hidden/1"
+        ]
+      },
+      "methods": {
+        "file": {
+          "state": "applied",
+          "draft": "743dc0ba2ebab7f966958a10ee1a58fb0d02d6636cad8c83f8d4ff41c1582983",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "full": {
+          "state": "applied",
+          "draft": "743dc0ba2ebab7f966958a10ee1a58fb0d02d6636cad8c83f8d4ff41c1582983",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "function": {
+          "state": "applied",
+          "draft": "743dc0ba2ebab7f966958a10ee1a58fb0d02d6636cad8c83f8d4ff41c1582983",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "diff": {
+          "state": "counts",
+          "draft": null,
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "rollback": {
+          "state": "applied",
+          "draft": "743dc0ba2ebab7f966958a10ee1a58fb0d02d6636cad8c83f8d4ff41c1582983",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        }
+      },
+      "usage": {
+        "target": [
+          {
+            "prompt_eval_count": 324,
+            "eval_count": 69
+          }
+        ],
+        "companion": [
+          {
+            "prompt_eval_count": 419,
+            "eval_count": 136
+          }
+        ],
+        "function": [
+          {
+            "prompt_eval_count": 322,
+            "eval_count": 22
+          }
+        ],
+        "diff": [
+          {
+            "prompt_eval_count": 371,
+            "eval_count": 56
+          }
+        ]
+      },
+      "elapsed_ms": 37546
+    },
+    {
+      "model": "qwen2.5:3b",
+      "image": "sha256:9d2f2e66b22a9b013e08477787f40eaeecf617e051f02ebd855e3173a655a8cf",
+      "task": "encodeTags",
+      "prompt": "37c4043685e740b29c51da1db3cb588895cda5bdd64c62b72a24ee5d4b6ae0fb",
+      "start": "b1febed9537a33f3b1d4f033a6d6d833caee93b1624a7896281862e215680a06",
+      "failed": {
+        "b1febed9537a33f3b1d4f033a6d6d833caee93b1624a7896281862e215680a06": [
+          "encodeTags/public/0",
+          "encodeTags/hidden/1"
+        ],
+        "446ef6c5a9fed9d20ec28b49449d3b9ad4c7c6713ad2dfa65198372108a2240d": [
+          "encodeTags/public/0",
+          "encodeTags/hidden/1"
+        ],
+        "bf7138d0433ed3e893592a83bfa4ef6d4feeac0c0010167577d18dd1da2e6dce": [
+          "encodeTags/public/0",
+          "encodeTags/hidden/1"
+        ]
+      },
+      "methods": {
+        "file": {
+          "state": "applied",
+          "draft": "446ef6c5a9fed9d20ec28b49449d3b9ad4c7c6713ad2dfa65198372108a2240d",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": [
+            "src/links.js"
+          ]
+        },
+        "full": {
+          "state": "applied",
+          "draft": "446ef6c5a9fed9d20ec28b49449d3b9ad4c7c6713ad2dfa65198372108a2240d",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": [
+            "src/links.js"
+          ]
+        },
+        "function": {
+          "state": "applied",
+          "draft": "bf7138d0433ed3e893592a83bfa4ef6d4feeac0c0010167577d18dd1da2e6dce",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": [
+            "src/links.js"
+          ]
+        },
+        "diff": {
+          "state": "counts",
+          "draft": null,
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "rollback": {
+          "state": "applied",
+          "draft": "446ef6c5a9fed9d20ec28b49449d3b9ad4c7c6713ad2dfa65198372108a2240d",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": [
+            "src/links.js"
+          ]
+        }
+      },
+      "usage": {
+        "target": [
+          {
+            "prompt_eval_count": 334,
+            "eval_count": 65
+          }
+        ],
+        "companion": [
+          {
+            "prompt_eval_count": 425,
+            "eval_count": 136
+          }
+        ],
+        "function": [
+          {
+            "prompt_eval_count": 333,
+            "eval_count": 40
+          }
+        ],
+        "diff": [
+          {
+            "prompt_eval_count": 381,
+            "eval_count": 117
+          }
+        ]
+      },
+      "elapsed_ms": 32612
+    },
+    {
+      "model": "qwen2.5:3b",
+      "image": "sha256:1818ac334ce99a48983a73d219dce05170810f2f07b62012a51cb05633601604",
+      "task": "slug",
+      "prompt": "24d7a7d82c2a260e809ae1dff61f7e9b17010695370b7bb37a911047af622450",
+      "start": "0d4f64700134f96811c1f184712e8599202fd339961588fe0585bad0bca5a032",
+      "failed": {
+        "0d4f64700134f96811c1f184712e8599202fd339961588fe0585bad0bca5a032": [
+          "slug/public/0",
+          "slug/hidden/0"
+        ],
+        "260597e31799b663b67d44c150aa1ab9532fc16fc9bd44ef72706a5ab3b99500": [
+          "slug/public/0",
+          "slug/hidden/0"
+        ]
+      },
+      "methods": {
+        "file": {
+          "state": "applied",
+          "draft": "260597e31799b663b67d44c150aa1ab9532fc16fc9bd44ef72706a5ab3b99500",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": [
+            "src/links.js"
+          ]
+        },
+        "full": {
+          "state": "applied",
+          "draft": "260597e31799b663b67d44c150aa1ab9532fc16fc9bd44ef72706a5ab3b99500",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": [
+            "src/links.js"
+          ]
+        },
+        "function": {
+          "state": "applied",
+          "draft": "0d4f64700134f96811c1f184712e8599202fd339961588fe0585bad0bca5a032",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "diff": {
+          "state": "counts",
+          "draft": null,
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "rollback": {
+          "state": "applied",
+          "draft": "260597e31799b663b67d44c150aa1ab9532fc16fc9bd44ef72706a5ab3b99500",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": [
+            "src/links.js"
+          ]
+        }
+      },
+      "usage": {
+        "target": [
+          {
+            "prompt_eval_count": 323,
+            "eval_count": 207
+          }
+        ],
+        "companion": [
+          {
+            "prompt_eval_count": 416,
+            "eval_count": 136
+          }
+        ],
+        "function": [
+          {
+            "prompt_eval_count": 321,
+            "eval_count": 23
+          }
+        ],
+        "diff": [
+          {
+            "prompt_eval_count": 370,
+            "eval_count": 135
+          }
+        ]
+      },
+      "elapsed_ms": 51444
+    },
+    {
+      "model": "qwen2.5:3b",
+      "image": "sha256:976f878d0832efb464c326c39c8689cb87b5a7e4f204c7215ea211249752c826",
+      "task": "decodeTags",
+      "prompt": "1ae9ef7c16ba5773524f97c7e3da97cb6c11ea2c6feceff54517ec6f073e8038",
+      "start": "41dd625b61458aa6007820ce14b447782d4f4d4ed787b1a11202a2acf510f164",
+      "failed": {
+        "41dd625b61458aa6007820ce14b447782d4f4d4ed787b1a11202a2acf510f164": [
+          "decodeTags/public/0",
+          "decodeTags/hidden/0"
+        ]
+      },
+      "methods": {
+        "file": {
+          "state": "applied",
+          "draft": "41dd625b61458aa6007820ce14b447782d4f4d4ed787b1a11202a2acf510f164",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "full": {
+          "state": "applied",
+          "draft": "41dd625b61458aa6007820ce14b447782d4f4d4ed787b1a11202a2acf510f164",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "function": {
+          "state": "applied",
+          "draft": "41dd625b61458aa6007820ce14b447782d4f4d4ed787b1a11202a2acf510f164",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "diff": {
+          "state": "limit",
+          "draft": null,
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "rollback": {
+          "state": "applied",
+          "draft": "41dd625b61458aa6007820ce14b447782d4f4d4ed787b1a11202a2acf510f164",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        }
+      },
+      "usage": {
+        "target": [
+          {
+            "prompt_eval_count": 329,
+            "eval_count": 144
+          }
+        ],
+        "companion": [
+          {
+            "prompt_eval_count": 500,
+            "eval_count": 65
+          }
+        ],
+        "function": [
+          {
+            "prompt_eval_count": 329,
+            "eval_count": 28
+          }
+        ],
+        "diff": [
+          {
+            "prompt_eval_count": 374,
+            "eval_count": 1536
+          }
+        ]
+      },
+      "elapsed_ms": 239543
+    },
+    {
+      "model": "qwen2.5:3b",
+      "image": "sha256:c63c5878f129a3c3fe1d312031a80fe9b5e0a683f63454b3caeb69cca23174d1",
+      "task": "uniqueTags",
+      "prompt": "684147f3ddd037bff099106f0ee0ac8ec656c939be7d3c991c043af76e69edd4",
+      "start": "ef32daee4949785937461f3a11492eb25483d78e321e4fdb9c5014073d85dcb7",
+      "failed": {
+        "ef32daee4949785937461f3a11492eb25483d78e321e4fdb9c5014073d85dcb7": [
+          "uniqueTags/public/0",
+          "uniqueTags/hidden/0"
+        ]
+      },
+      "methods": {
+        "file": {
+          "state": "applied",
+          "draft": "ef32daee4949785937461f3a11492eb25483d78e321e4fdb9c5014073d85dcb7",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "full": {
+          "state": "applied",
+          "draft": "ef32daee4949785937461f3a11492eb25483d78e321e4fdb9c5014073d85dcb7",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "function": {
+          "state": "applied",
+          "draft": "ef32daee4949785937461f3a11492eb25483d78e321e4fdb9c5014073d85dcb7",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "diff": {
+          "state": "context",
+          "draft": null,
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "rollback": {
+          "state": "applied",
+          "draft": "ef32daee4949785937461f3a11492eb25483d78e321e4fdb9c5014073d85dcb7",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        }
+      },
+      "usage": {
+        "target": [
+          {
+            "prompt_eval_count": 321,
+            "eval_count": 134
+          }
+        ],
+        "companion": [
+          {
+            "prompt_eval_count": 482,
+            "eval_count": 65
+          }
+        ],
+        "function": [
+          {
+            "prompt_eval_count": 321,
+            "eval_count": 55
+          }
+        ],
+        "diff": [
+          {
+            "prompt_eval_count": 366,
+            "eval_count": 208
+          }
+        ]
+      },
+      "elapsed_ms": 64445
+    },
+    {
+      "model": "qwen2.5:3b",
+      "image": "sha256:89810e03148e9998b05a7c4687e790b32c878b839be5e4d60263283580f413c9",
+      "task": "lookup",
+      "prompt": "2a0c2ea1c84a98e616043b09769e52a9c32816ecc713bf69758aae8f4ce6bf63",
+      "start": "e74d0b6c110d568a131883abfe21bf51397fedc5a273047196ad1ac4c3442b3b",
+      "failed": {
+        "e74d0b6c110d568a131883abfe21bf51397fedc5a273047196ad1ac4c3442b3b": [
+          "lookup/public/0",
+          "lookup/hidden/0"
+        ]
+      },
+      "methods": {
+        "file": {
+          "state": "applied",
+          "draft": "e74d0b6c110d568a131883abfe21bf51397fedc5a273047196ad1ac4c3442b3b",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "full": {
+          "state": "applied",
+          "draft": "e74d0b6c110d568a131883abfe21bf51397fedc5a273047196ad1ac4c3442b3b",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "function": {
+          "state": "applied",
+          "draft": "e74d0b6c110d568a131883abfe21bf51397fedc5a273047196ad1ac4c3442b3b",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "diff": {
+          "state": "counts",
+          "draft": null,
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        },
+        "rollback": {
+          "state": "applied",
+          "draft": "e74d0b6c110d568a131883abfe21bf51397fedc5a273047196ad1ac4c3442b3b",
+          "solved": false,
+          "fixed": [],
+          "broken": [],
+          "changed": []
+        }
+      },
+      "usage": {
+        "target": [
+          {
+            "prompt_eval_count": 336,
+            "eval_count": 133
+          }
+        ],
+        "companion": [
+          {
+            "prompt_eval_count": 496,
+            "eval_count": 65
+          }
+        ],
+        "function": [
+          {
+            "prompt_eval_count": 335,
+            "eval_count": 50
+          }
+        ],
+        "diff": [
+          {
+            "prompt_eval_count": 381,
+            "eval_count": 205
+          }
+        ]
+      },
+      "elapsed_ms": 48808
+    }
+  ]
+}

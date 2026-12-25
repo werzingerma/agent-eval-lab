@@ -6,7 +6,7 @@ Wie gut muss ein Test sein, damit er eine schlechte Lösung erkennt? Das wollte 
 
 Für den ersten Versuch habe ich einen Fehler aus meiner [Wiki-Suche](https://werzingerma.github.io/#suchprojekt) genommen. Suche ich nach „F1“, finde ich den Artikel zur Klassifikation. Gebe ich „F1-Score“ ein, bleibt die Liste leer. Mit einer einzelnen `if`-Abfrage kann ich genau dieses Beispiel reparieren. Bei „kNN“ habe ich dann aber immer noch dasselbe Problem.
 
-In [Phase 09](#phase-09--welche-rückmeldung-hilft) bekommen fünf Kopien desselben Chats unterschiedliche Hinweise auf einen Fehler. Die Aufgaben stammen aus [Phase 07](#phase-07--sieben-aufgaben-rund-um-die-suche).
+Mit [Phase 10](#phase-10--wie-viel-code-darf-sich-ändern) ist die Versuchsreihe abgeschlossen. Dort geht es um eine Frage, die beim Reparieren der Suchfilter aufkam. Warum soll das Modell eigentlich den Decoder neu schreiben, wenn nur der Encoder ein Leerzeichen falsch behandelt?
 
 ## Phase 01 · Drei bekannte Lösungen
 
@@ -343,6 +343,38 @@ agentlab feedback-report @archives
 ```
 
 Der Befehl prüft die Entwürfe und Protokolle, führt dabei keinen Modellcode aus und legt die Ergebnisse in einem neuen Ordner unter `runs` ab.
+
+## Phase 10 · Wie viel Code darf sich ändern?
+
+In [Phase 09](results/phase-09/README.md) hat das Modell aus einem kleinen Fehler beim Schreiben eines Links einen zweiten Fehler beim Lesen gemacht. Darum schaue ich mir zum Abschluss an, was passiert, wenn ich den Bereich einschränke, den das Modell bearbeiten darf.
+
+Für den Versuch habe ich sechs Funktionen aus der Suche auf [zwei Dateien](tasks/edits/src) verteilt. In jede Aufgabe baue ich genau einen [Fehler](tasks/edits/cases.json) ein. Zum Beispiel gewinnt beim Nachladen eines Titels plötzlich die letzte Zeile mit derselben ID. Das Modell bekommt beide Dateien, die betroffene Funktion, die Anforderung und einen fehlgeschlagenen Beispielaufruf. Die Fehlersuche nach der richtigen Datei ist hier schon erledigt.
+
+| Variante | Was der Runner übernimmt |
+| --- | --- |
+| `full` | Erst die komplette betroffene Datei und dann die zweite Datei aus demselben Chat |
+| `file` | Nur die erste Datei aus genau diesem Vorschlag |
+| `function` | Eine einzeln angeforderte Funktionsdeklaration. Acorn prüft den Namen und bestimmt die Stelle zum Einsetzen. |
+| `diff` | Einen separat angeforderten Unified Diff für die betroffene Datei. Der Runner prüft Pfade, Zeilennummern, Kontext und Zeilenzahlen im Speicher. |
+| `rollback` | Den Vorschlag aus `full`, solange kein zuvor grünes öffentliches Beispiel fehlschlägt. Sonst bleiben beide Dateien im Ausgangszustand. |
+
+Pro Funktion gibt es ein öffentliches Beispiel und drei weitere Fälle. Von den sechs öffentlichen Beispielen ist vor der Reparatur genau eines rot. Für die Rücknahme zählt jeder neu aufgetretene Fehler, auch wenn das Modell dafür den ursprünglichen behoben hat. Die 18 weiteren Fälle laufen erst nach dieser Entscheidung. Vollständig gelöst ist eine Aufgabe bei 24 bestandenen Fällen.
+
+### Selbst ausprobieren
+
+```sh
+docker build -t agentlab-node:phase10 .
+agentlab edit-lab --model qwen2.5-coder:3b --task encodeTags
+```
+
+Ohne `--task` läuft das ganze Paket. Ein Laufordner enthält die Modellantworten, die tatsächlich geprüften Dateien und die Ergebnisse. Mit `agentlab edit-report` kann ich vollständige Laufordner oder mehrere ZIP-Archive zusammenfassen. Auf GitHub startet `workshop-edits` im [Workflow](https://github.com/werzingerma/agent-eval-lab/actions/workflows/model.yml) sechs Aufgaben für jedes der drei Modelle. So lese ich die heruntergeladenen Archive in PowerShell ein.
+
+```powershell
+$archives = (Get-ChildItem -File -Filter 'phase10-*.zip').FullName
+agentlab edit-report @archives
+```
+
+Mit `python scripts/replay_edits.py` kann ich die archivierten Diffs zusätzlich mit Git prüfen und die Filteraufgabe aus Phase 09 nachspielen. Git arbeitet dabei in einem temporären Verzeichnis. Die abgegebenen JavaScript-Module laufen in Docker. Für diese Wiederholung brauche ich kein Modell.
 
 ## Woher der Code kommt
 

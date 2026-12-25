@@ -1,9 +1,12 @@
 import difflib
+import json
 from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
 
-from agentlab.edits import LIMITS, check, guard, inject, load_edits, patch_file, run_task
+from agentlab.edit_report import compare_edits, save_edits
+from agentlab.edits import LIMITS, check, guard, inject, load_edits, patch_file, run_edits, run_task
 from agentlab.ollama import Ollama
 from agentlab.sandbox import Backend, Runtime
 
@@ -123,3 +126,52 @@ def test_replay_one_write_and_public_only_guard(monkeypatch, tmp_path, local):
     assert row["methods"]["rollback"]["state"] == "restored"
     assert row["methods"]["rollback"]["draft"] == row["start"]
     assert row["failed"][row["methods"]["full"]["draft"]]
+
+
+def test_report_rechecks_archives_and_rejects_bad_inputs(tmp_path, monkeypatch, local):
+    execute = Backend.execute
+
+    def fake_backend(self, payload, limits, seconds):
+        return execute(local, payload, limits, seconds)
+
+    def chat(self, messages, schema, timeout):
+        instruction = messages[-1]["content"]
+        if "entire updated" in instruction:
+            path = next(p for p in GOOD if p in instruction)
+            text = GOOD[path]
+        elif "declaration" in instruction:
+            text = "export function wrong() {}"
+        else:
+            text = "not a patch"
+        return {"content": text}, {"eval_count": 7, "prompt_eval_count": 22}
+
+    monkeypatch.setattr(Backend, "execute", fake_backend)
+    monkeypatch.setattr(Ollama, "chat", chat)
+    folder = tmp_path / "run"
+    run_edits(Backend(ROOT, Runtime.DOCKER, "test"), Ollama("local", "hash", 60), SPEC, folder)
+    archive = tmp_path / "report.zip"
+    with ZipFile(archive, "w") as z:
+        for f in folder.rglob("*"):
+            if f.is_file():
+                z.write(f, f.relative_to(tmp_path))
+    data = compare_edits([archive], ROOT)
+    assert data == compare_edits([folder], ROOT)
+    assert data["summary"]["file"]["solved"] == 6
+    assert data["summary"]["full"]["output_tokens"] == 84
+    assert data["summary"]["file"]["output_tokens"] == 42
+    assert data["summary"]["function"]["rejected"] == 6
+    assert data["summary"]["diff"]["solved"] == 0
+    save_edits(tmp_path / "out", data)
+    assert (tmp_path / "out/comparison.md").exists()
+    with pytest.raises(ValueError, match="doppelte"):
+        compare_edits([folder, archive], ROOT)
+    report = folder / "edits.json"
+    raw = json.loads(report.read_bytes())
+    raw["rows"][0]["methods"]["rollback"]["state"] = "restored"
+    report.write_text(json.dumps(raw))
+    with pytest.raises(ValueError, match="Rücknahme"):
+        compare_edits([folder], ROOT)
+    raw["rows"].pop(0)
+    report.write_text(json.dumps(raw))
+    with pytest.raises(ValueError, match="Sechs"):
+        compare_edits([folder], ROOT)

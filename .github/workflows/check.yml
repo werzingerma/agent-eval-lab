@@ -46,6 +46,8 @@ jobs:
           AGENTLAB_DOCKER_TESTS: '1'
       - run: agentlab run --runtime docker --repo .agentlab/wiki-search --repeat 2
       - run: agentlab run --suite workshop --runtime docker
+      - name: Replay archived edits with Git and Docker
+        run: python scripts/replay_edits.py
       - name: Check for leftover containers
         if: always()
         run: |

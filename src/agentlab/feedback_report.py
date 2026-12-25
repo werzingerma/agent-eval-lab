@@ -15,14 +15,14 @@ from .workshop import display
 
 
 @contextmanager
-def open_run(path):
+def open_run(path, filename="feedback.json"):
     if path.is_dir():
         yield path
         return
     with ZipFile(path) as archive:
-        names = [name for name in archive.namelist() if name.endswith("/feedback.json")]
+        names = [name for name in archive.namelist() if name.endswith("/" + filename)]
         if len(names) != 1:
-            raise ValueError(f"Genau ein Feedback-Lauf pro ZIP erwartet: {path}")
+            raise ValueError(f"Genau ein Lauf mit {filename} pro ZIP erwartet: {path}")
         yield ZipPath(archive, names[0]).parent
 
 

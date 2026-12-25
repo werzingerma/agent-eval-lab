@@ -1,0 +1,92 @@
+[
+  {
+    "model": "qwen2.5-coder:3b",
+    "task": "decodeTags",
+    "patch": "--- a/src/search.js\n+++ b/src/search.js\n@@ -1,10 +1,10 @@\n export function decodeTags(query) {\n-  return [...new Set(new URLSearchParams(query).getAll(\"tag\"))]\n+  return [...new Set(new URLSearchParams(query).getAll(\"tag\").map(tag => tag.toLowerCase()))]\n }\n\n export function uniqueTags(input) {\n   const tags = new Map()\n   for (const tag of input.map(s => s.trim()).filter(Boolean)) {\n     const key = tag.toLowerCase()\n     if (!tags.has(key)) tags.set(key, tag)\n   }\n   return [...tags.values()]\n }\n\n export function lookup(rows, ids) {\n   const index = new Map()\n   for (const row of rows) {\n     if (!index.has(row.id)) index.set(row.id, row.title)\n   }\n   return ids.map(id => index.get(id) ?? null)\n}\n"
+  },
+  {
+    "model": "qwen2.5-coder:3b",
+    "task": "encodeTags",
+    "patch": "--- a/src/links.js\n+++ b/src/links.js\n@@ -1,10 +1,10 @@\n export function pageCount(total, size) {\n   return Math.ceil(total / size)\n }\n\n-export function encodeTags(tags) {\n-  return tags.map(tag => \"tag=\" + encodeURIComponent(tag)).join(\"&\")\n+export function encodeTags(tags) {\n+  return tags.map(tag => new URLSearchParams([[\"tag\", encodeURIComponent(tag)]]).toString()).join(\"&\")\n }\n\n export function slug(text) {\n   return text.trim().toLowerCase().replaceAll(\" \", \"-\")\n }\n"
+  },
+  {
+    "model": "qwen2.5-coder:3b",
+    "task": "lookup",
+    "patch": "--- a/src/search.js\n+++ b/src/search.js\n@@ -1,10 +1,10 @@\n export function decodeTags(query) {\n-  return new URLSearchParams(query).getAll(\"tag\")\n+  return new URLSearchParams(query).get(\"tag\") ?? null\n }\n\n export function uniqueTags(input) {\n   const tags = new Map()\n   for (const tag of input.map(s => s.trim()).filter(Boolean)) {\n     const key = tag.toLowerCase()\n     if (!tags.has(key)) tags.set(key, tag)\n   }\n   return [...tags.values()]\n }\n\n-export function lookup(rows, ids) {\n-  const index = new Map()\n-  for (const row of rows) {\n-    index.set(row.id, row.title)\n-  }\n-  return ids.map(id => index.get(id) ?? null)\n+export function lookup(rows, ids) {\n+  const index = new Map()\n+  for (const row of rows) {\n+    index.set(row.id, row.title)\n+  }\n+  return ids.map(id => index.get(id) ?? null)\n }\n"
+  },
+  {
+    "model": "qwen2.5-coder:3b",
+    "task": "pageCount",
+    "patch": "--- a/src/links.js\n+++ b/src/links.js\n@@ -1,4 +1,4 @@\n-export function pageCount(total, size) {\n+export function pageCount(total, size) {\n   return Math.floor(total / size) + (total % size > 0 ? 1 : 0)\n }\n\n export function encodeTags(tags) {\n"
+  },
+  {
+    "model": "qwen2.5-coder:3b",
+    "task": "slug",
+    "patch": "--- a/src/links.js\n+++ b/src/links.js\n@@ -1,10 +1,10 @@\n export function pageCount(total, size) {\n   return Math.ceil(total / size)\n }\n\n-export function encodeTags(tags) {\n-  return new URLSearchParams(tags.map(tag => [\"tag\", tag])).toString()\n+export function encodeTags(tags) {\n+  return new URLSearchParams(tags.map(tag => [\"tag\", tag.trim().toLowerCase()])).toString()\n }\n\n-export function slug(text) {\n-  return text.trim().toLowerCase().replace(/ +/g, \"-\")\n+export function slug(text) {\n+  return text.trim().toLowerCase().replace(/\\s+/g, \"-\")\n }\n"
+  },
+  {
+    "model": "qwen2.5-coder:1.5b",
+    "task": "decodeTags",
+    "patch": "--- a/src/search.js\n+++ b/src/search.js\n@@ -1,10 +1,10 @@\n export function decodeTags(query) {\n   return [...new Set(new URLSearchParams(query).getAll(\"tag\"))]\n }\n \n export function uniqueTags(input) {\n-  const tags = new Map()\n-  for (const tag of input.map(s => s.trim()).filter(Boolean)) {\n-    const key = tag.toLowerCase()\n-    if (!tags.has(key)) tags.set(key, tag)\n-  }\n-  return [...tags.values()]\n+  const tags = new Map()\n+  for (const tag of input.map(s => s.trim()).filter(Boolean)) {\n+    const key = tag.toLowerCase()\n+    if (!tags.has(key)) tags.set(key, tag)\n+  }\n+  return [...tags.values()]\n }\n \n export function lookup(rows, ids) {\n"
+  },
+  {
+    "model": "qwen2.5-coder:1.5b",
+    "task": "encodeTags",
+    "patch": "--- a/src/links.js\n+++ b/src/links.js\n@@ -1,3 +1,3 @@\n export function pageCount(total, size) {\n   return Math.ceil(total / size)\n }\n \n-export function encodeTags(tags) {\n-  return tags.map(tag => \"tag=\" + encodeURIComponent(tag)).join(\"&\")\n+export function encodeTags(tags) {\n+  return tags.map(tag => \"tag=\" + encodeURIComponent(tag)).join(\"+\")\n }\n \n export function slug(text) {\n"
+  },
+  {
+    "model": "qwen2.5-coder:1.5b",
+    "task": "lookup",
+    "patch": "--- a/src/search.js\n+++ b/src/search.js\n@@ -1,10 +1,10 @@\n export function decodeTags(query) {\n   return new URLSearchParams(query).getAll(\"tag\")\n }\n\n export function uniqueTags(input) {\n-  const tags = new Map()\n-  for (const tag of input.map(s => s.trim()).filter(Boolean)) {\n-    const key = tag.toLowerCase()\n-    if (!tags.has(key)) tags.set(key, tag)\n-  }\n-  return [...tags.values()]\n+  const tags = new Map()\n+  for (const tag of input.map(s => s.trim()).filter(Boolean)) {\n+    const key = tag.toLowerCase()\n+    if (!tags.has(key)) tags.set(key, tag)\n+  }\n+  return [...tags.values()]\n }\n"
+  },
+  {
+    "model": "qwen2.5-coder:1.5b",
+    "task": "pageCount",
+    "patch": "--- a/src/links.js\n+++ b/src/links.js\n@@ -1,5 +1,5 @@\n export function pageCount(total, size) {\n-  return Math.floor(total / size) + 1\n+  return Math.ceil(total / size)\n }\n \n export function encodeTags(tags) {\n"
+  },
+  {
+    "model": "qwen2.5-coder:1.5b",
+    "task": "slug",
+    "patch": "--- a/src/links.js\n+++ b/src/links.js\n@@ -1,7 +1,7 @@\n export function pageCount(total, size) {\n   return Math.ceil(total / size)\n }\n\n-export function encodeTags(tags) {\n+export function encodeTags(tags) {\n   return new URLSearchParams(tags.map(tag => [\"tag\", tag])).toString()\n }\n\n-export function slug(text) {\n+export function slug(text) {\n   return text.trim().toLowerCase().replace(/ +/g, \"-\")\n }\n"
+  },
+  {
+    "model": "qwen2.5-coder:1.5b",
+    "task": "uniqueTags",
+    "patch": "--- a/src/search.js\n+++ b/src/search.js\n@@ -1,10 +1,10 @@\n export function decodeTags(query) {\n   return new URLSearchParams(query).getAll(\"tag\")\n }\n\n export function uniqueTags(input) {\n-  const tags = new Map()\n-  for (const tag of input.map(s => s.trim()).filter(Boolean)) {\n-    const key = tag.toLowerCase()\n-    tags.set(key, tag)\n-  }\n-  return [...tags.values()]\n+  const uniqueTags = new Set()\n+  for (const tag of input.map(s => s.trim()).filter(Boolean)) {\n+    const key = tag.toLowerCase()\n+    uniqueTags.add(key)\n+  }\n+  return [...uniqueTags]\n }\n\n export function lookup(rows, ids) {\n   const index = new Map()\n   for (const row of rows) {\n     if (!index.has(row.id)) index.set(row.id, row.title)\n   }\n   return ids.map(id => index.get(id) ?? null)\n}\n"
+  },
+  {
+    "model": "qwen2.5-coder:3b",
+    "task": "uniqueTags",
+    "patch": "--- a/src/search.js\n+++ b/src/search.js\n@@ -1,10 +1,10 @@\n export function decodeTags(query) {\n-  return new URLSearchParams(query).getAll(\"tag\")\n+  return new URLSearchParams(query).getAll(\"tag\").map(tag => tag.trim().toLowerCase()).filter(Boolean).reduce((acc, tag) => {\n+    const key = tag.toLowerCase()\n+    if (!acc.has(key)) acc.set(key, tag)\n+    return acc\n+  }, new Map()).values()\n }\n\n export function uniqueTags(input) {\n-  const tags = new Map()\n-  for (const tag of input.map(s => s.trim()).filter(Boolean)) {\n-    const key = tag.toLowerCase()\n-    tags.set(key, tag)\n-  }\n-  return [...tags.values()]\n+  return [...new Map(input.map(s => s.trim()).filter(Boolean).map(tag => [tag.toLowerCase(), tag])).values()]\n }\n\n export function lookup(rows, ids) {\n   const index = new Map()\n"
+  },
+  {
+    "model": "qwen2.5:3b",
+    "task": "decodeTags",
+    "patch": null
+  },
+  {
+    "model": "qwen2.5:3b",
+    "task": "encodeTags",
+    "patch": "--- a/src/links.js\n+++ b/src/links.js\n@@ -1,4 +1,4 @@\n export function pageCount(total, size) {\n-  return Math.ceil(total / size)\n+  return Math.ceil(total / size)\n }\n \n export function encodeTags(tags) {\n-  return tags.map(tag => \"tag=\" + encodeURIComponent(tag)).join(\"&\")\n+  return [...tags].map(tag => `tag=${encodeURIComponent(tag)}`).join(\"&\")\n }\n \n export function slug(text) {\n   return text.trim().toLowerCase().replaceAll(\" \", \"-\")\n }\n"
+  },
+  {
+    "model": "qwen2.5:3b",
+    "task": "lookup",
+    "patch": "--- a/src/search.js\n+++ b/src/search.js\n@@ -1,4 +1,4 @@\n export function decodeTags(query) {\n-  return new URLSearchParams(query).getAll(\"tag\")\n+  return decodeTags(query)\n }\n \n export function uniqueTags(input) {\n-  const tags = new Map()\n+  const tags = new Map([...input])\n   for (const tag of input.map(s => s.trim()).filter(Boolean)) {\n     const key = tag.toLowerCase()\n     if (!tags.has(key)) tags.set(key, tag)\n@@ -17,4 +17,4 @@\n   return [...tags.values()]\n }\n \n-export function lookup(rows, ids) {\n+function lookup(rows, ids) {\n   const index = new Map()\n-  for (const row of rows) {\n+  for (const [id, row] of rows.entries()) {\n     index.set(row.id, row.title)\n   }\n   return ids.map(id => index.get(id) ?? null)\n"
+  },
+  {
+    "model": "qwen2.5:3b",
+    "task": "pageCount",
+    "patch": "--- a/src/links.js\n+++ b/src/links.js\n@@ -1,4 +1,4 @@\n export function pageCount(total, size) {\n-  return Math.floor(total / size) + 1\n+  return Math.floor(total / size)\n }\n"
+  },
+  {
+    "model": "qwen2.5:3b",
+    "task": "slug",
+    "patch": "--- a/src/links.js\n+++ b/src/links.js\n@@ -1,4 +1,4 @@\n export function pageCount(total, size) {\n-  return Math.ceil(total / size)\n+  return Math.ceil(total / size)\n }\n \n export function encodeTags(tags) {\n-  return new URLSearchParams(tags.map(tag => [\"tag\", tag])).toString()\n+  return new URLSearchParams(tags.map(tag => [\"tag\", tag])).toString()\n }\n \n export function slug(text) {\n-  return text.trim().toLowerCase().replace(/ +/g, \"-\")\n+  return text.trim().toLowerCase().replace(/ +/g, \"-\")\n }\n"
+  },
+  {
+    "model": "qwen2.5:3b",
+    "task": "uniqueTags",
+    "patch": "--- a/src/search.js\n+++ b/src/search.js\n@@ -1,4 +1,4 @@\n export function decodeTags(query) {\n-  return new URLSearchParams(query).getAll(\"tag\")\n+  return new URLSearchParams(query).getAll(\"tag\")\n }\n \n export function uniqueTags(input) {\n-  const tags = new Map()\n+  const tags = new Set()\n   for (const tag of input.map(s => s.trim()).filter(Boolean)) {\n     const key = tag.toLowerCase()\n     tags.add(key)\n@@ -17,6 +17,6 @@\n   return [...tags.values()]\n }\n \n-export function lookup(rows, ids) {\n+export function lookup(rows, ids) {\n   const index = new Map()\n   for (const row of rows) {\n     if (!index.has(row.id)) index.set(row.id, row.title)\n   }\n-  return ids.map(id => index.get(id) ?? null)\n+  return ids.map(id => index.get(id) ?? null)\n }\n"
+  }
+]

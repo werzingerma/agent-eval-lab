@@ -1,0 +1,18 @@
+{
+  "8ec301735baa7afa4af364481649f5f6d89a2d40b74f63dd461474464bda79a2": {
+    "src/decode.js": "export function decodeTags(query) {\n  const params = new URLSearchParams(query);\n  return Array.from(params.entries()).filter(([key, value]) => key === \"tag\").map(entry => entry[1]);\n}\n",
+    "src/encode.js": "export function encodeTags(tags) {\n  return tags.length ? \"tag=\" + tags.map(tag => encodeURIComponent(tag)).join(\"&tag=\") : \"\"\n}\n"
+  },
+  "cf77ce22e7a4236973f30b29b5f42c546131dcc196a7d5a6b1e2bd01f9b52e4b": {
+    "src/decode.js": "export function decodeTags(query) {\n  const params = new URLSearchParams(query);\n  return Array.from(params.entries()).filter(([key, value]) => key === \"tag\").map(([tag]) => tag);\n}\n",
+    "src/encode.js": "export function encodeTags(tags) {\n  return tags.length ? \"tag=\" + tags.map(tag => encodeURIComponent(tag)).join(\"&tag=\") : \"\";\n}\n"
+  },
+  "f7f97928c65eb992ef2dac58cd23b02aa492527d5c297b85da610fbac5ace166": {
+    "src/decode.js": "export function decodeTags(query) {\n  const params = new URLSearchParams(query);\n  return Array.from(params.entries()).filter(([key, value]) => key === \"tag\").map(([tag]) => tag);\n}\n",
+    "src/encode.js": "export function encodeTags(tags) {\n  return tags.map(tag => encodeURIComponent(tag)).join(\"&tag=\")\n}\n"
+  },
+  "b48ddc77f1166eb72ed78beee0cee7f8e81f1b77d56d463581c03722e99adc89": {
+    "src/decode.js": "export function decodeTags(query) {\n  const params = new URLSearchParams(query);\n  return Array.from(params.entries()).filter(([key, value]) => key === \"tag\").map(([tag]) => tag);\n}\n",
+    "src/encode.js": "export function encodeTags(tags) {\n  return tags.map(tag => `tag=${encodeURIComponent(tag)}`).join(\"&tag=\");\n}\n"
+  }
+}
