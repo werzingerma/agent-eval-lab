@@ -1,0 +1,164 @@
+{
+  "git": [
+    {
+      "model": "qwen2.5-coder:3b",
+      "task": "decodeTags",
+      "applied": true,
+      "changed": true,
+      "failed": [
+        "decodeTags/public/0",
+        "decodeTags/hidden/0",
+        "decodeTags/hidden/1"
+      ]
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "task": "encodeTags",
+      "applied": true,
+      "changed": true,
+      "failed": [
+        "encodeTags/public/0",
+        "encodeTags/hidden/0",
+        "encodeTags/hidden/1"
+      ]
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "task": "lookup",
+      "applied": true,
+      "changed": true,
+      "failed": [
+        "decodeTags/public/0",
+        "lookup/public/0",
+        "decodeTags/hidden/0",
+        "decodeTags/hidden/1",
+        "decodeTags/hidden/2",
+        "lookup/hidden/0"
+      ]
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "task": "pageCount",
+      "applied": false
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "task": "slug",
+      "applied": false
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "task": "decodeTags",
+      "applied": false
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "task": "encodeTags",
+      "applied": false
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "task": "lookup",
+      "applied": false
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "task": "pageCount",
+      "applied": true,
+      "changed": true,
+      "failed": []
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "task": "slug",
+      "applied": true,
+      "changed": false,
+      "failed": [
+        "slug/public/0",
+        "slug/hidden/0"
+      ]
+    },
+    {
+      "model": "qwen2.5-coder:1.5b",
+      "task": "uniqueTags",
+      "applied": false
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "task": "uniqueTags",
+      "applied": false
+    },
+    {
+      "model": "qwen2.5:3b",
+      "task": "decodeTags",
+      "applied": false
+    },
+    {
+      "model": "qwen2.5:3b",
+      "task": "encodeTags",
+      "applied": true,
+      "changed": false,
+      "failed": [
+        "encodeTags/public/0",
+        "encodeTags/hidden/1"
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "task": "lookup",
+      "applied": false
+    },
+    {
+      "model": "qwen2.5:3b",
+      "task": "pageCount",
+      "applied": false
+    },
+    {
+      "model": "qwen2.5:3b",
+      "task": "slug",
+      "applied": true,
+      "changed": false,
+      "failed": [
+        "slug/public/0",
+        "slug/hidden/0"
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "task": "uniqueTags",
+      "applied": false
+    }
+  ],
+  "filters": {
+    "basic": {
+      "full": 4,
+      "file": 7,
+      "rollback": 7,
+      "state": "restored"
+    },
+    "values": {
+      "full": 3,
+      "file": 4,
+      "rollback": 7,
+      "state": "restored"
+    },
+    "rule": {
+      "full": 4,
+      "file": 7,
+      "rollback": 7,
+      "state": "restored"
+    },
+    "examples": {
+      "full": 3,
+      "file": 5,
+      "rollback": 7,
+      "state": "restored"
+    },
+    "diagnosis": {
+      "full": 3,
+      "file": 5,
+      "rollback": 7,
+      "state": "restored"
+    }
+  }
+}

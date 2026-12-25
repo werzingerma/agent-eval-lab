@@ -8,6 +8,17 @@ Für den ersten Versuch habe ich einen Fehler aus meiner [Wiki-Suche](https://we
 
 Mit [Phase 10](#phase-10--wie-viel-code-darf-sich-ändern) ist die Versuchsreihe abgeschlossen. Dort geht es um eine Frage, die beim Reparieren der Suchfilter aufkam. Warum soll das Modell eigentlich den Decoder neu schreiben, wenn nur der Encoder ein Leerzeichen falsch behandelt?
 
+### Was ich aus den zehn Versuchen mitnehme
+
+Wenn ich heute einen Fehler mit einem Coding-Agenten bearbeiten würde, würde ich zuerst einen Test schreiben, der den Fehler zeigt. Dann einen zweiten für etwas, das schon funktioniert und beim Umbau leicht kaputtgehen kann. Bei der Suche wäre das zum Beispiel der Rückweg vom fertigen Link zur Liste der Tags.
+
+- [Bei der Wiki-Suche](#phase-01--drei-bekannte-lösungen) reicht ein Sonderfall für „F1-Score“, damit das Beispiel grün wird. Andere Schreibweisen bleiben liegen.
+- [Beim Strategievergleich](results/phase-08/README.md) kam in 27 von 54 Versuchen mit Korrekturen jedes Mal derselbe Code zurück. Spätestens beim zweiten identischen Entwurf würde ich mir die Fehlermeldung ansehen.
+- [Beim Feedback](results/phase-09/README.md) hat der Hinweis auf zwei fehlende Exporte eine Reparatur ermöglicht. Dasselbe Beispiel hat auch gezeigt, wie leicht eine einzelne grüne Prüfung den Verlust anderer Funktionen verdeckt.
+- [Beim Bearbeitungsumfang](results/phase-10/README.md) habe ich die zweite Datei 18-mal neu ausgeben lassen. Kein einziges Mal änderte sich ihr Inhalt.
+
+Die Modelle sind klein und die Aufgaben auf meine Suche zugeschnitten. Was ich davon direkt in andere Projekte mitnehmen kann, ist der Vergleich mit dem Ausgangszustand. Welche Tests waren schon vorher rot, welche hat die Änderung repariert und welche sind erst danach fehlgeschlagen?
+
 ## Phase 01 · Drei bekannte Lösungen
 
 Ich lasse dieselbe Aufgabe mit drei kleinen Skriptlösungen laufen. Dadurch weiß ich schon vorher, welche Tests fehlschlagen müssen. Ein Sprachmodell brauche ich für diesen Schritt noch nicht.
@@ -345,6 +356,8 @@ agentlab feedback-report @archives
 Der Befehl prüft die Entwürfe und Protokolle, führt dabei keinen Modellcode aus und legt die Ergebnisse in einem neuen Ordner unter `runs` ab.
 
 ## Phase 10 · Wie viel Code darf sich ändern?
+
+Im [Abschlussbericht](results/phase-10/README.md) stehen der Modellvergleich, der Gegencheck mit Git und der erneute Versuch mit den kaputten Filtern aus Phase 09. Die [Einzeltabellen](results/phase-10/comparison.md) zeigen jede Aufgabe pro Modell.
 
 In [Phase 09](results/phase-09/README.md) hat das Modell aus einem kleinen Fehler beim Schreiben eines Links einen zweiten Fehler beim Lesen gemacht. Darum schaue ich mir zum Abschluss an, was passiert, wenn ich den Bereich einschränke, den das Modell bearbeiten darf.
 
