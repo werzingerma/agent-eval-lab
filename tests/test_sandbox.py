@@ -96,6 +96,29 @@ def test_cleanup_targets_only_own_container(monkeypatch, error):
     assert not {"--mount", "--volume", "-v", "--privileged"} & set(start)
 
 
+@pytest.mark.parametrize("scenario", ["removed", "stuck", "daemon_error"])
+def test_cleanup_racing_auto_remove(monkeypatch, scenario):
+    calls = []
+
+    def run(args, **kwargs):
+        if args[1] == "run":
+            raise subprocess.TimeoutExpired("docker", 2)
+        calls.append(args)
+        error = b"removal of container: removal already in progress"
+        if scenario == "removed" and len(calls) > 1:
+            error = b"No such container"
+        if scenario == "daemon_error":
+            error = b"Cannot connect to the Docker daemon"
+        return subprocess.CompletedProcess(args, 1, stderr=error)
+
+    monkeypatch.setattr(subprocess, "run", run)
+    monkeypatch.setattr("agentlab.sandbox.time.sleep", lambda seconds: None)
+    with pytest.raises(subprocess.TimeoutExpired if scenario == "removed" else RuntimeError):
+        docker_run("test-image", LIMITS, 2, ["node"], b"")
+    assert len(calls) == {"removed": 2, "stuck": 6, "daemon_error": 1}[scenario]
+    assert all(call == calls[0] for call in calls)
+
+
 def test_exhausted_budget_starts_no_process(tmp_path):
     with pytest.raises(TimeoutError):
         Backend(tmp_path, Runtime.DOCKER).execute({}, LIMITS, 0)

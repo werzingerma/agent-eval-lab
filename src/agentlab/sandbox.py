@@ -5,6 +5,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
@@ -98,14 +99,24 @@ def docker_run(
         return proc.stdout
     except BaseException as exc:
         # Killing the client alone may leave a container running.
-        cleanup = subprocess.run(
-            ["docker", "rm", "--force", name], capture_output=True, timeout=10, check=False
-        )
-        if cleanup.returncode and b"No such container" not in cleanup.stderr:
-            raise RuntimeError(
-                f"Aufräumen von {name} fehlgeschlagen: {cleanup.stderr[:400]!r}"
-            ) from exc
-        raise
+        # Docker's --rm may already be removing the same container. Wait for
+        # confirmation before propagating the original timeout or interruption.
+        for delay in (0, 0.1, 0.2, 0.4, 0.8, 1.6):
+            if delay:
+                time.sleep(delay)
+            cleanup = subprocess.run(
+                ["docker", "rm", "--force", name], capture_output=True, timeout=10, check=False
+            )
+            if cleanup.returncode == 0 or b"No such container" in cleanup.stderr:
+                raise
+            if (
+                b"removal of container" not in cleanup.stderr
+                or b"already in progress" not in cleanup.stderr
+            ):
+                break
+        raise RuntimeError(
+            f"Aufräumen von {name} fehlgeschlagen: {cleanup.stderr[:400]!r}"
+        ) from exc
 
 
 @dataclass(frozen=True)
